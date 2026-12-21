@@ -114,10 +114,24 @@ const handleSubmit = async () => {
     }
   } catch (error) {
     isError.value = true;
-    if (error.response?.status === 401 || error.response?.status === 400) {
-      message.value = error.response.data?.message || "Sai email hoặc mật khẩu";
+
+    if (error.response) {
+      const status = error.response.status;
+      message.value =
+        error.response.data?.message ||
+        (status === 401
+          ? "Tài khoản hoặc mật khẩu không chính xác."
+          : status === 403
+            ? "Tài khoản không có quyền đăng nhập."
+            : status === 404
+              ? "Không tìm thấy API đăng nhập (/api/login)."
+              : `Máy chủ trả về lỗi (HTTP ${status}). Vui lòng kiểm tra log backend.`);
+    } else if (error.code === "ECONNABORTED") {
+      message.value = "Máy chủ phản hồi quá lâu. Vui lòng thử lại.";
+    } else if (error.request || error.code === "ERR_NETWORK") {
+      message.value = "Không nhận được phản hồi từ API. Kiểm tra backend tại cổng 8080 và cấu hình Vite proxy.";
     } else {
-      message.value = "Không thể kết nối tới máy chủ. Hãy chắc chắn backend đang chạy.";
+      message.value = error.message || "Đã xảy ra lỗi khi đăng nhập.";
     }
   } finally {
     loading.value = false;
