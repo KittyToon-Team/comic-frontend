@@ -114,10 +114,20 @@ const handleSubmit = async () => {
     }
   } catch (error) {
     isError.value = true;
-    if (error.response?.status === 401 || error.response?.status === 400) {
-      message.value = error.response.data?.message || "Sai email hoặc mật khẩu";
+
+    if (error.response) {
+      const status = error.response.status;
+      message.value =
+        error.response.data?.message ||
+        (status === 401
+          ? "Sai email hoặc mật khẩu."
+          : status === 403
+            ? "Tài khoản không có quyền thực hiện thao tác này."
+            : "Máy chủ gặp lỗi khi xử lý đăng nhập. Vui lòng thử lại.");
+    } else if (error.code === "ERR_NETWORK") {
+      message.value = "Không thể kết nối tới máy chủ. Hãy kiểm tra backend và cấu hình API.";
     } else {
-      message.value = "Không thể kết nối tới máy chủ. Hãy chắc chắn backend đang chạy.";
+      message.value = "Đã xảy ra lỗi khi đăng nhập. Vui lòng thử lại.";
     }
   } finally {
     loading.value = false;
