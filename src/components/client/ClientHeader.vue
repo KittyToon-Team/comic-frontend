@@ -20,7 +20,7 @@
           <button type="button" @click="goToLogin">Đăng nhập</button>
         </div>
         <div class="user-profile" v-if="currentUser">
-          <router-link :to="{ name: 'Topup' }" class="point-pill" title="Bấm để nạp thêm point">
+          <router-link v-if="!isAdmin" :to="{ name: 'Topup' }" class="point-pill" title="Bấm để nạp thêm point">
             <span class="point-icon"><ClassicIcon name="coin" /></span>
             <span class="point-value">{{ walletStore.points.toLocaleString('vi-VN') }} pt</span>
           </router-link>
@@ -65,7 +65,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import api from "../../api/axios";
 import { useWalletStore } from "../../stores/wallet";
@@ -74,6 +74,7 @@ import logoUrl from "../../images/Logo.png";
 const router = useRouter();
 const walletStore = useWalletStore();
 const currentUser = ref(null);
+const isAdmin = computed(() => ["ADMIN", "ROLE_ADMIN"].includes(currentUser.value?.role));
 const searchInput = ref(null);
 const searchQuery = ref('');
 const categories = ref([]);
@@ -82,7 +83,7 @@ onMounted(async () => {
   const raw = localStorage.getItem("currentUser");
   if (raw) {
     currentUser.value = JSON.parse(raw);
-    walletStore.fetchBalance();
+    if (!isAdmin.value) walletStore.fetchBalance();
   }
   try {
     const res = await api.get("/categories");
