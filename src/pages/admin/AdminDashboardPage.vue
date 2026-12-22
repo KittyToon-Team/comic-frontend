@@ -4,31 +4,31 @@
     <DashboardStats />
     <div class="dashboard-content">
       <div class="quick-actions">
-        <h3>🚀 Hành Động Nhanh</h3>
+        <h3><ClassicIcon name="rocket" /> Hành Động Nhanh</h3>
         <div class="action-buttons">
           <router-link
             :to="{ name: 'AdminStoryNew' }"
             class="action-btn primary"
           >
-            ➕ Thêm Truyện Mới
+            <ClassicIcon name="plus" /> Thêm Truyện Mới
           </router-link>
           <router-link
             :to="{ name: 'AdminStoryList' }"
             class="action-btn secondary"
           >
-            📚 Quản Lý Truyện
+            <ClassicIcon name="books" /> Quản Lý Truyện
           </router-link>
           <router-link
             :to="{ name: 'AdminCategoryList' }"
             class="action-btn secondary"
           >
-            🏷️ Quản Lý Thể Loại
+            <ClassicIcon name="tag" /> Quản Lý Thể Loại
           </router-link>
         </div>
       </div>
 
       <div class="info-box">
-        <div class="info-icon">ℹ️</div>
+        <div class="info-icon"><ClassicIcon name="info" /></div>
         <div class="info-content">
           <h4>Thông Tin Hữu Ích</h4>
           <p>

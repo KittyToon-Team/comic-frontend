@@ -2,7 +2,7 @@
   <div class="page-shell">
     <div class="header-section">
       <div class="title-block">
-        <h2>🏷️ Quản lý Thể loại</h2>
+        <h2><ClassicIcon name="tag" /> Quản lý Thể loại</h2>
         <p class="subtitle">Cấu hình danh mục thể loại truyện (Nhiều - Nhiều) hiển thị ngoài trang chủ.</p>
       </div>
       <button class="btn-primary" @click="openAddModal">
@@ -34,14 +34,14 @@
           <td>
             <div class="actions">
               <button class="btn-action" :class="cat.isHidden ? 'show' : 'hide'" @click="toggleVisibility(cat)">
-                {{ cat.isHidden ? '👁️‍🗨️ Hiện' : '👁️ Ẩn' }}
+                <ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" /> {{ cat.isHidden ? "Hiện" : "Ẩn" }}
               </button>
             </div>
           </td>
         </tr>
         <tr v-if="categories.length === 0">
           <td colspan="5" class="empty-state">
-            <div class="empty-icon">🏷️</div>
+            <div class="empty-icon"><ClassicIcon name="tag" size="xl" /></div>
             <p>Chưa có thể loại nào trong hệ thống cơ sở dữ liệu.</p>
           </td>
         </tr>
@@ -51,7 +51,7 @@
 
     <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
       <div class="modal-box">
-        <h3>{{ isEdit ? '✏️ Cập nhật thể loại' : '✨ Thêm thể loại mới' }}</h3>
+        <h3><ClassicIcon :name="isEdit ? 'edit' : 'plus'" /> {{ isEdit ? "Cập nhật thể loại" : "Thêm thể loại mới" }}</h3>
 
         <div class="form-group">
           <label for="catName">Tên thể loại <span class="required">*</span></label>

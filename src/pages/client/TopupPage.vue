@@ -6,7 +6,7 @@
       <div class="container">
         <div class="topup-header">
           <div>
-            <h1>💎 Nạp Point Đọc Truyện</h1>
+            <h1><ClassicIcon name="coin" /> Nạp Point Đọc Truyện</h1>
             <p class="subtitle">
               Chọn gói nạp phù hợp để mở khóa vĩnh viễn các chương truyện yêu thích.
             </p>
@@ -20,7 +20,7 @@
         </div>
 
         <div class="mock-notice">
-          <span>ℹ️</span>
+          <span><ClassicIcon name="info" /></span>
           <span>
             Hệ thống đang sử dụng <strong>cổng thanh toán giả lập (MOCK)</strong> phục vụ phát triển.
             Không có giao dịch tiền thật. Sau khi tạo đơn, bạn nhấn xác nhận để mô phỏng callback cộng point.
@@ -32,7 +32,7 @@
         </div>
         <div v-if="pendingOrder?.status === 'PAID' && returnToChapter" class="return-banner">
           <div><strong>Point đã được cộng vào ví!</strong><small>Bạn có thể quay lại chương vừa chọn để tiếp tục đọc.</small></div>
-          <button type="button" @click="router.push(returnToChapter)">Quay lại chương →</button>
+          <button type="button" @click="router.push(returnToChapter)">Quay lại chương <ClassicIcon name="arrow-right" /></button>
         </div>
 
         <!-- Step 1: Select Package -->
@@ -55,7 +55,7 @@
               </span>
               <div class="pkg-name">{{ pkg.name }}</div>
               <div class="pkg-points">
-                💎 {{ pkg.points.toLocaleString("vi-VN") }} <span>point</span>
+                <ClassicIcon name="coin" size="sm" /> {{ pkg.points.toLocaleString("vi-VN") }} <span>point</span>
               </div>
               <div class="pkg-price">
                 {{ pkg.amountVnd.toLocaleString("vi-VN") }} đ

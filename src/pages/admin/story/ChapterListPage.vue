@@ -2,7 +2,7 @@
   <section class="chapter-page">
     <header class="page-heading">
       <div>
-        <router-link :to="{ name: 'AdminStoryList' }" class="back-link">← Danh sách truyện</router-link>
+        <router-link :to="{ name: 'AdminStoryList' }" class="back-link"><ClassicIcon name="arrow-left" size="sm" /> Danh sách truyện</router-link>
         <p class="eyebrow">QUẢN LÝ NỘI DUNG</p>
         <h1>Danh sách chương</h1>
         <p class="subtitle">Theo dõi chương, quyền đọc và giá mở khóa bằng point.</p>
@@ -21,7 +21,7 @@
 
     <div class="toolbar">
       <label class="search-box">
-        <span>⌕</span>
+        <span><ClassicIcon name="search" /></span>
         <input v-model.trim="keyword" type="search" placeholder="Tìm theo số chương hoặc tiêu đề..." />
       </label>
       <button class="secondary-btn" type="button" :disabled="loading" @click="fetchChapters">↻ Làm mới</button>

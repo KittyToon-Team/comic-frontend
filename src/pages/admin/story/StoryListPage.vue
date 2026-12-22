@@ -25,7 +25,7 @@
       <span class="spinner"></span> Đang tải danh sách truyện...
     </div>
     <div v-else-if="errorMessage" class="status-message error">
-      ⚠️ {{ errorMessage }}
+      <ClassicIcon name="alert" /> {{ errorMessage }}
     </div>
 
     <div v-else class="table-responsive">
@@ -72,15 +72,15 @@
           <td>
             <div class="actions">
               <router-link :to="{ name: 'AdminStoryEdit', params: { id: s.id } }" class="btn-action edit">
-                ✏️ Sửa
+                <ClassicIcon name="edit" size="sm" /> Sửa
               </router-link>
 
               <router-link :to="{ name: 'AdminChapterList', params: { storyId: s.id } }" class="btn-action chapter">
-                📚 Chương
+                <ClassicIcon name="books" size="sm" /> Chương
               </router-link>
 
               <button class="btn-action delete" @click="handleDelete(s.id)">
-                🗑️ Xóa
+                <ClassicIcon name="trash" size="sm" /> Xóa
               </button>
             </div>
           </td>
@@ -88,7 +88,7 @@
 
         <tr v-if="stories.length === 0">
           <td colspan="7" class="empty-state">
-            <div class="empty-icon">📚</div>
+            <div class="empty-icon"><ClassicIcon name="books" size="xl" /></div>
             <p>Chưa có bộ truyện nào khớp với tìm kiếm hiện tại.</p>
           </td>
         </tr>

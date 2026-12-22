@@ -13,7 +13,7 @@
             <p class="email">{{ user.email }}</p>
             <div class="user-badges">
               <span class="role-badge">{{ user.role === 'ADMIN' ? 'Quản trị viên' : 'Thành viên' }}</span>
-              <span class="points-badge">💎 {{ walletStore.points.toLocaleString('vi-VN') }} point</span>
+              <span class="points-badge"><ClassicIcon name="coin" size="sm" /> {{ walletStore.points.toLocaleString('vi-VN') }} point</span>
               <router-link :to="{ name: 'Topup' }" class="topup-link">+ Nạp point</router-link>
             </div>
           </div>

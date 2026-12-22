@@ -21,7 +21,7 @@
         </div>
         <div class="user-profile" v-if="currentUser">
           <router-link :to="{ name: 'Topup' }" class="point-pill" title="Bấm để nạp thêm point">
-            <span class="point-icon">💎</span>
+            <span class="point-icon"><ClassicIcon name="coin" /></span>
             <span class="point-value">{{ walletStore.points.toLocaleString('vi-VN') }} pt</span>
           </router-link>
           <router-link :to="{ name: 'Profile', params: { id: currentUser.id } }" class="avatar" style="text-decoration: none;">

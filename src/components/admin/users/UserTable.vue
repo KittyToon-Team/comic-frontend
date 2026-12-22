@@ -22,7 +22,7 @@
           <td>{{ u.email }}</td>
           <td>{{ formatDate(u.createdAt) }}</td>
           <td style="text-align: center">
-            <span class="badge badge-points">💎 {{ (u.points ?? 0).toLocaleString("vi-VN") }}</span>
+            <span class="badge badge-points"><ClassicIcon name="coin" size="sm" /> {{ (u.points ?? 0).toLocaleString("vi-VN") }}</span>
           </td>
           <td style="text-align: center">
             <span class="badge" :class="u.isLocked ? 'badge-locked' : 'badge-active'">
@@ -40,10 +40,10 @@
           <td style="text-align: center">
             <div class="action-group">
               <button class="btn-action points" @click="$emit('adjust-points', u)">
-                💎 Point
+                <ClassicIcon name="coin" size="sm" /> Point
               </button>
               <button v-if="u.username !== 'admin'" class="btn-action" :class="u.isLocked ? 'unlock' : 'lock'" @click="$emit('toggle-lock', u)" :disabled="lockingId === u.id">
-                  {{ u.isLocked ? '🔓 Mở' : '🔒 Khóa' }}
+                  <ClassicIcon :name="u.isLocked ? 'unlock' : 'lock'" size="sm" /> {{ u.isLocked ? "Mở" : "Khóa" }}
               </button>
             </div>
           </td>
@@ -51,7 +51,7 @@
 
         <tr v-if="users.length === 0">
           <td colspan="9" class="empty-state">
-            <div class="empty-icon">👤</div>
+            <div class="empty-icon"><ClassicIcon name="user" size="xl" /></div>
             <p>Không tìm thấy tài khoản nào khớp với tìm kiếm hiện tại.</p>
           </td>
         </tr>
