@@ -13,8 +13,8 @@
             <p class="email">{{ user.email }}</p>
             <div class="user-badges">
               <span class="role-badge">{{ user.role === 'ADMIN' ? 'Quản trị viên' : 'Thành viên' }}</span>
-              <span class="points-badge"><ClassicIcon name="coin" size="sm" /> {{ walletStore.points.toLocaleString('vi-VN') }} point</span>
-              <router-link :to="{ name: 'Topup' }" class="topup-link">+ Nạp point</router-link>
+              <span v-if="!isAdmin" class="points-badge"><ClassicIcon name="coin" size="sm" /> {{ walletStore.points.toLocaleString('vi-VN') }} point</span>
+              <router-link v-if="!isAdmin" :to="{ name: 'Topup' }" class="topup-link">+ Nạp point</router-link>
             </div>
           </div>
         </div>
@@ -86,7 +86,7 @@
         </div>
 
         <!-- Transactions Tab -->
-        <div v-else-if="activeTab === 'transactions'" class="transactions-box">
+        <div v-else-if="activeTab === 'transactions' && !isAdmin" class="transactions-box">
           <div v-if="transactions.length === 0" class="empty-state">
             Chưa có giao dịch point nào.
           </div>
@@ -116,7 +116,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { History, Heart, Wallet } from 'lucide-vue-next';
 import api, { resolveImageUrl } from '../../api/axios';
@@ -128,6 +128,7 @@ import ClientFooter from '../../components/client/ClientFooter.vue';
 const route = useRoute();
 const router = useRouter();
 const walletStore = useWalletStore();
+const isAdmin = computed(() => ["ADMIN", "ROLE_ADMIN"].includes(user.value?.role));
 
 const user = ref({});
 const activeTab = ref('history');
@@ -151,7 +152,7 @@ onMounted(async () => {
     user.value = { displayName: 'Người dùng ẩn danh', role: 'USER' };
   }
 
-  await walletStore.fetchBalance();
+  if (!isAdmin.value) await walletStore.fetchBalance();
   await fetchData(userId);
 });
 
@@ -167,7 +168,7 @@ const fetchData = async (userId) => {
     const [histRes, favRes, txRes] = await Promise.all([
       api.get(`/users/${userId}/reading-history`),
       api.get(`/users/${userId}/favorites`),
-      getWalletTransactions().catch(() => ({ data: [] }))
+      isAdmin.value ? Promise.resolve({ data: [] }) : getWalletTransactions().catch(() => ({ data: [] }))
     ]);
     history.value = histRes.data || [];
     favorites.value = favRes.data || [];
