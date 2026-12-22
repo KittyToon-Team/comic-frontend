@@ -35,7 +35,7 @@
         >
           <Heart class="tab-icon" /> Truyện yêu thích
         </button>
-        <button 
+        <button v-if="!isAdmin"
           class="tab-btn" 
           :class="{ active: activeTab === 'transactions' }"
           @click="activeTab = 'transactions'"
