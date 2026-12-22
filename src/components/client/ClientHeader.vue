@@ -10,11 +10,6 @@
           </div>
         </router-link>
 
-        <div class="search-box">
-          <input type="text" ref="searchInput" v-model="searchQuery" @keyup.enter="handleSearch" placeholder="Tìm truyện, tác giả, thể loại..." />
-          <button type="button" @click="handleSearch">Tìm</button>
-        </div>
-
         <div class="account-hint" v-if="!currentUser">
           <span>Tạo tài khoản để yêu thích truyện và nhận thông báo</span>
           <button type="button" @click="goToLogin">Đăng nhập</button>
@@ -42,7 +37,7 @@
     <nav class="main-nav">
       <div class="container nav-inner">
         <a href="#" @click.prevent="goToProfileTab('history')">Lịch sử</a>
-        <a href="#" @click.prevent="focusSearch">Tìm truyện</a>
+        <router-link :to="{ name: 'StoryFilter' }">Tìm truyện</router-link>
         <a href="#" @click.prevent="goToProfileTab('favorites')">Theo dõi</a>
         <div class="dropdown">
           <a href="#" @click.prevent class="dropbtn">Thể loại <ClassicIcon name="chevron-down" size="sm" /></a>
@@ -74,8 +69,6 @@ import logoUrl from "../../images/Logo.png";
 const router = useRouter();
 const walletStore = useWalletStore();
 const currentUser = ref(null);
-const searchInput = ref(null);
-const searchQuery = ref('');
 const categories = ref([]);
 
 onMounted(async () => {
@@ -112,19 +105,6 @@ const goToProfileTab = (tab) => {
   router.push({ name: 'Profile', params: { id: currentUser.value.id }, query: { tab } });
 };
 
-const focusSearch = () => {
-  if (searchInput.value) {
-    searchInput.value.focus();
-  }
-};
-
-const handleSearch = () => {
-  if (searchQuery.value.trim()) {
-    router.push({ name: 'Home', query: { search: searchQuery.value.trim() } });
-  } else {
-    router.push({ name: 'Home' });
-  }
-};
 </script>
 
 <style scoped>
@@ -140,7 +120,7 @@ const handleSearch = () => {
 
 .header-inner {
   display: grid;
-  grid-template-columns: 260px 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
 }
