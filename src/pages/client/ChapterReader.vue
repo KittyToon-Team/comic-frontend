@@ -47,7 +47,7 @@
             >
               {{ unlocking ? "Đang mở khóa..." : `Mở khóa bằng ${paywall.price} point` }}
             </button>
-            <button v-else class="btn-topup-prompt" @click="router.push({ name: 'Topup' })">
+            <button v-else class="btn-topup-prompt" @click="router.push({ name: 'Topup', query: { returnTo: route.fullPath } })">
               Nạp thêm point
             </button>
 
@@ -133,7 +133,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import api, { resolveImageUrl } from "../../api/axios";
 import { unlockChapter } from "../../api/walletApi";
 import { useWalletStore } from "../../stores/wallet";
@@ -145,6 +145,7 @@ const props = defineProps({
 });
 
 const router = useRouter();
+const route = useRoute();
 const walletStore = useWalletStore();
 
 const chapter = ref(null);
@@ -155,9 +156,13 @@ const unlocking = ref(false);
 const unlockError = ref("");
 
 const isLoggedIn = computed(() => {
-  const raw = localStorage.getItem("currentUser");
-  const user = raw ? JSON.parse(raw) : null;
-  return !!(user && user.token);
+  try {
+    const raw = localStorage.getItem("currentUser");
+    const user = raw ? JSON.parse(raw) : null;
+    return !!user?.token;
+  } catch {
+    return false;
+  }
 });
 
 const effectiveBalance = computed(() => {
@@ -214,7 +219,9 @@ async function handleUnlock() {
     walletStore.setPoints(res.data.remainingPoints);
     await fetchChapter(props.id);
   } catch (e) {
-    if (e.response?.status === 402) {
+    if (e.response?.status === 409) {
+      await fetchChapter(props.id);
+    } else if (e.response?.status === 402) {
       paywall.value = e.response.data;
       walletStore.setPoints(e.response.data?.currentPoints ?? walletStore.points);
       unlockError.value = e.response.data?.message || "Số dư point không đủ.";
@@ -227,9 +234,14 @@ async function handleUnlock() {
 }
 
 async function saveReadingHistory(storyId, chapterId) {
-  const raw = localStorage.getItem("currentUser");
-  const user = raw ? JSON.parse(raw) : null;
-  if (!user || !user.token) return;
+  let user = null;
+  try {
+    const raw = localStorage.getItem("currentUser");
+    user = raw ? JSON.parse(raw) : null;
+  } catch {
+    return;
+  }
+  if (!user?.token) return;
 
   try {
     await api.post("/reading-history", {
@@ -251,236 +263,23 @@ watch(() => props.id, (newId) => fetchChapter(newId));
 </script>
 
 <style scoped>
-.chapter-reader-page {
-  min-height: 100vh;
-  background: #111827;
-  color: #f9fafb;
-  display: flex;
-  flex-direction: column;
-}
-
-.main-content {
-  padding: 20px 0 60px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.loading, .error-message, .empty-images {
-  text-align: center;
-  padding: 40px;
-  font-size: 1.1rem;
-}
-
-.loading {
-  color: #fbcfe8;
-}
-
-.error-message {
-  color: #fda4af;
-  background: #881337;
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #be123c;
-}
-
-.reader-container {
-  width: 100%;
-  max-width: 800px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.chapter-header {
-  background: #1f2937;
-  padding: 20px;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  text-align: center;
-}
-
-.breadcrumb {
-  font-size: 14px;
-  color: #9ca3af;
-  margin-bottom: 10px;
-}
-
-.breadcrumb a {
-  color: #f472b6;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.breadcrumb a:hover {
-  text-decoration: underline;
-}
-
-.chapter-title {
-  margin: 0;
-  color: #f9fafb;
-  font-size: 24px;
-}
-
-.nav-buttons {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.nav-btn {
-  flex: 1;
-  padding: 14px 20px;
-  background: #374151;
-  color: #f9a8d4;
-  border: 1px solid #4b5563;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.nav-btn:hover:not(:disabled) {
-  background: #4b5563;
-  border-color: #6b7280;
-  transform: translateY(-2px);
-}
-
-.nav-btn:disabled {
-  background: #1f2937;
-  color: #4b5563;
-  border-color: #374151;
-  cursor: not-allowed;
-}
-
-.lock-banner {
-  background: #1e1b4b;
-  border: 2px dashed #a855f7;
-  border-radius: 20px;
-  padding: 50px 30px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.lock-icon {
-  font-size: 54px;
-}
-
-.lock-title {
-  margin: 0;
-  color: #e9d5ff;
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.lock-desc {
-  margin: 0;
-  color: #c4b5fd;
-  font-size: 15px;
-  max-width: 500px;
-  line-height: 1.6;
-}
-
-.wallet-status-box {
-  background: rgba(168, 85, 247, 0.16);
-  border: 1px solid rgba(216, 180, 254, 0.5);
-  border-radius: 12px;
-  padding: 10px 18px;
-  font-size: 14px;
-  color: #f3e8ff;
-}
-
-.shortfall-text {
-  margin-left: 6px;
-  color: #fda4af;
-  font-weight: 600;
-}
-
-.unlock-error {
-  color: #fecdd3;
-  background: rgba(225, 29, 72, 0.2);
-  border: 1px solid #fb7185;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 14px;
-}
-
-.lock-actions {
-  margin-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.btn-login-prompt,
-.btn-unlock-prompt,
-.btn-topup-prompt {
-  color: white;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-login-prompt,
-.btn-unlock-prompt {
-  background: linear-gradient(135deg, #d946ef 0%, #a855f7 100%);
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
-}
-
-.btn-topup-prompt {
-  background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
-  box-shadow: 0 4px 16px rgba(244, 63, 94, 0.35);
-}
-
-.btn-back-story {
-  display: inline-flex;
-  align-items: center;
-  padding: 14px 22px;
-  border-radius: 12px;
-  color: #e9d5ff;
-  text-decoration: none;
-  border: 1px solid #6b21a8;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.btn-back-story:hover {
-  background: rgba(168, 85, 247, 0.12);
-}
-
-.btn-unlock-prompt:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.images-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #000;
-  min-height: 500px;
-}
-
-.comic-page {
-  width: 100%;
-  max-width: 800px;
-  display: block;
-  object-fit: contain;
-  margin: 0;
-  padding: 0;
-}
+.chapter-reader-page{min-height:100vh;display:flex;flex-direction:column;background:#171321;color:#f7f2ff}
+.main-content{width:min(100% - 32px,1000px);margin:0 auto;padding:28px 0 64px;flex:1;display:flex;flex-direction:column;align-items:center}
+.loading,.error-message,.empty-images{width:100%;box-sizing:border-box;text-align:center;padding:42px 24px;font-size:14px;border-radius:16px}
+.loading{color:#d8c8ff;background:#211b30}.error-message{color:#ffd6df;background:#3a1d2c;border:1px solid #754052}.reader-container{width:100%;display:flex;flex-direction:column;gap:16px}
+.chapter-header{padding:22px 24px;border:1px solid #3b304c;border-radius:18px;background:linear-gradient(145deg,#282036,#211b2d);box-shadow:0 12px 30px #08061045;text-align:center}
+.breadcrumb{margin-bottom:11px;color:#a99bb9;font-size:12px}.breadcrumb a{color:#d4a8ff;text-decoration:none;font-weight:700}.breadcrumb a:hover{text-decoration:underline}
+.chapter-title{margin:0;color:#fff;font-size:clamp(20px,3vw,28px);line-height:1.35;font-weight:800}
+.nav-buttons{display:flex;justify-content:space-between;gap:12px}.nav-btn{flex:1;min-height:46px;padding:11px 16px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #4a3b60;border-radius:12px;background:#2b2338;color:#e2c8ff;font-size:13px;font-weight:750;cursor:pointer;transition:.18s}.nav-btn:hover:not(:disabled){background:#3b2d4e;border-color:#a77add;transform:translateY(-1px)}.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.lock-banner{display:flex;flex-direction:column;align-items:center;gap:14px;padding:clamp(26px,5vw,48px);border:1px solid #55406f;border-radius:20px;background:radial-gradient(circle at top,#3b2b51 0,#251d34 60%);text-align:center;box-shadow:0 18px 45px #09061055}
+.paid-banner{border-color:#74519a;background:radial-gradient(circle at top,#49315f 0,#251d34 65%)}
+.lock-icon{width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:#a56ce52a;font-size:32px}.lock-title{margin:0;color:#f5eaff;font-size:clamp(20px,3vw,25px);font-weight:850}.lock-desc{max-width:560px;margin:0;color:#c6b5d8;font-size:14px;line-height:1.7}
+.wallet-status-box{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 16px;border:1px solid #75589a;border-radius:12px;background:#a56ce51a;color:#f1e4ff;font-size:13px}.wallet-status-box strong{color:#e8caff}.shortfall-text{color:#ffb8c5;font-weight:750}
+.unlock-error{padding:11px 14px;border:1px solid #a74d65;border-radius:10px;background:#64283c;color:#ffd8e0;font-size:13px}
+.lock-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:5px}
+.btn-login-prompt,.btn-unlock-prompt,.btn-topup-prompt{padding:13px 20px;border:0;border-radius:11px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:.18s}
+.btn-login-prompt,.btn-unlock-prompt{background:linear-gradient(135deg,#9562e9,#c05bd7);box-shadow:0 8px 20px #9b5de538}.btn-topup-prompt{background:linear-gradient(135deg,#d95b9e,#a85ce2);box-shadow:0 8px 20px #b94da638}.btn-login-prompt:hover,.btn-unlock-prompt:hover,.btn-topup-prompt:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn-unlock-prompt:disabled{opacity:.55;cursor:wait}
+.btn-back-story{display:inline-flex;align-items:center;padding:12px 17px;border:1px solid #65517b;border-radius:11px;color:#e2d0f4;text-decoration:none;font-size:12px;font-weight:700}.btn-back-story:hover{background:#ffffff0b}
+.images-container{overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:260px;border:1px solid #332a40;border-radius:14px;background:#08070b}.empty-images{color:#a99bb9}.comic-page{display:block;width:100%;max-width:900px;height:auto;object-fit:contain;margin:0;padding:0}
+@media(max-width:600px){.main-content{width:calc(100% - 20px);padding:16px 0 38px}.chapter-header{padding:18px 14px}.nav-buttons{gap:8px}.nav-btn{padding:10px 7px;font-size:11px}.lock-banner{padding:27px 16px}.lock-actions{width:100%;flex-direction:column}.btn-login-prompt,.btn-unlock-prompt,.btn-topup-prompt,.btn-back-story{width:100%;box-sizing:border-box;justify-content:center}.wallet-status-box{font-size:12px}}
 </style>
