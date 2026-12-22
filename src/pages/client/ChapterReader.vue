@@ -18,7 +18,7 @@
         </div>
 
         <div class="lock-banner paid-banner">
-          <div class="lock-icon">💎</div>
+          <div class="lock-icon"><ClassicIcon name="coin" size="xl" /></div>
           <h2 class="lock-title">Mở khóa bằng {{ paywall.price }} point</h2>
           <p class="lock-desc">
             {{ paywall.message || `Chương này có giá ${paywall.price} point. Mua một lần để đọc vĩnh viễn.` }}
@@ -78,16 +78,16 @@
           <!-- Top Navigation -->
           <div class="nav-buttons top-nav">
             <button class="nav-btn" :disabled="!chapter.prevChapterId" @click="goToChapter(chapter.prevChapterId)">
-              <span class="icon">⬅️</span> Chương trước
+              <ClassicIcon name="arrow-left" class="icon" /> Chương trước
             </button>
             <button class="nav-btn" :disabled="!chapter.nextChapterId" @click="goToChapter(chapter.nextChapterId)">
-              Chương sau <span class="icon">➡️</span>
+              Chương sau <ClassicIcon name="arrow-right" class="icon" />
             </button>
           </div>
 
           <!-- Lock Banner if Login Required -->
           <div v-if="!chapter.hasAccess" class="lock-banner">
-            <div class="lock-icon">🔒</div>
+            <div class="lock-icon"><ClassicIcon name="lock" size="xl" /></div>
             <h2 class="lock-title">Yêu cầu đăng nhập tài khoản</h2>
             <p class="lock-desc">
               {{ chapter.message || 'Vui lòng đăng nhập để tiếp tục đọc chương này.' }}
