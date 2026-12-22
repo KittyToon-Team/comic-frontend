@@ -3,31 +3,22 @@
     <DashboardHeader />
     <DashboardStats />
     <div class="dashboard-content">
-      <div class="quick-actions">
+      <section class="quick-actions">
         <h3><ClassicIcon name="rocket" /> Hành Động Nhanh</h3>
         <div class="action-buttons">
-          <router-link
-            :to="{ name: 'AdminStoryNew' }"
-            class="action-btn primary"
-          >
+          <router-link :to="{ name: 'AdminStoryNew' }" class="action-btn primary">
             <ClassicIcon name="plus" /> Thêm Truyện Mới
           </router-link>
-          <router-link
-            :to="{ name: 'AdminStoryList' }"
-            class="action-btn secondary"
-          >
+          <router-link :to="{ name: 'AdminStoryList' }" class="action-btn secondary">
             <ClassicIcon name="books" /> Quản Lý Truyện
           </router-link>
-          <router-link
-            :to="{ name: 'AdminCategoryList' }"
-            class="action-btn secondary"
-          >
+          <router-link :to="{ name: 'AdminCategoryList' }" class="action-btn secondary">
             <ClassicIcon name="tag" /> Quản Lý Thể Loại
           </router-link>
         </div>
-      </div>
+      </section>
 
-      <div class="info-box">
+      <section class="info-box">
         <div class="info-icon"><ClassicIcon name="info" /></div>
         <div class="info-content">
           <h4>Thông Tin Hữu Ích</h4>
@@ -37,7 +28,7 @@
             trong menu bên trái để bắt đầu.
           </p>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </template>
@@ -49,33 +40,46 @@ import DashboardStats from "../../components/admin/DashboardStats.vue";
 
 <style scoped>
 .dashboard {
-  padding: 32px;
-  background: #fffdfa;
   min-height: 100vh;
+  padding: 32px;
+  color: var(--text-main, #352a45);
+  background: var(--page-bg, #fffdfa);
+  transition: background-color .2s ease, color .2s ease;
 }
 
 .dashboard-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 28px;
 }
 
 .quick-actions,
 .info-box {
-  background: white;
-  border: 1px solid #f5c6dc;
+  min-width: 0;
+  color: var(--text-main, #352a45);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #f5c6dc);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.05);
+  box-shadow: 0 8px 24px rgba(45, 20, 48, .07);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .quick-actions h3,
 .info-box h4 {
-  margin: 0 0 16px 0;
-  color: #a21caf;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: var(--text-main, #a21caf);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 750;
+}
+
+.quick-actions h3 :deep(svg),
+.info-icon :deep(svg) {
+  color: var(--accent, #a21caf);
 }
 
 .action-buttons {
@@ -85,58 +89,69 @@ import DashboardStats from "../../components/admin/DashboardStats.vue";
 }
 
 .action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
   padding: 12px 20px;
+  border: 1px solid transparent;
   border-radius: 12px;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 650;
   font-size: 14px;
   text-align: center;
-  transition: all 0.2s ease;
-  display: block;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
 }
 
 .action-btn.primary {
-  background: linear-gradient(135deg, #d946ef 0%, #f472b6 100%);
-  color: white;
-  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
-}
-
-.action-btn.primary:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, #c83fe0 0%, #e85eae 100%);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(207, 67, 190, .2);
 }
 
 .action-btn.secondary {
-  background: #fff5fb;
-  color: #a21caf;
-  border: 1px solid #fcd3e7;
+  color: var(--text-main, #8f287b);
+  background: var(--surface-soft, #fff5fb);
+  border-color: var(--line, #fcd3e7);
 }
 
 .action-btn.secondary:hover {
-  background: #fdf2f8;
-  border-color: #d946ef;
+  background: var(--surface-raised, #fdf2f8);
+  border-color: var(--accent, #d946ef);
 }
 
 .info-box {
   display: flex;
-  gap: 16px;
   align-items: flex-start;
+  gap: 16px;
 }
 
 .info-icon {
-  font-size: 28px;
-  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--accent, #a21caf);
+  background: var(--surface-soft, #fff5fb);
 }
 
 .info-content {
   flex: 1;
+  min-width: 0;
 }
 
 .info-content p {
   margin: 0;
+  color: var(--text-muted, #805d78);
   font-size: 14px;
-  line-height: 1.6;
-  color: #666;
+  line-height: 1.7;
 }
 
 @media (max-width: 1024px) {
@@ -147,11 +162,12 @@ import DashboardStats from "../../components/admin/DashboardStats.vue";
 
 @media (max-width: 768px) {
   .dashboard {
-    padding: 24px;
+    padding: 20px;
   }
 
   .dashboard-content {
-    gap: 20px;
+    gap: 16px;
+    margin-top: 20px;
   }
 
   .quick-actions,
