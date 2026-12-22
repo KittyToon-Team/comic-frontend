@@ -49,7 +49,7 @@
                 <ClassicIcon name="crown" size="sm" /> Trang quản trị
               </router-link>
               <button type="button" role="menuitem" class="dropdown-logout" @click="logout">
-                <ClassicIcon name="log-out" size="sm" /> Đăng xuất
+                <ClassicIcon name="logout" size="sm" /> Đăng xuất
               </button>
             </div>
           </div>
@@ -458,5 +458,14 @@ const handleSearch = () => {
 .account-dropdown .admin-entry { color: #9d239e; font-weight: 750; }
 .account-dropdown .dropdown-logout { margin-top: 5px; border-top: 1px solid #f7e3ef; border-radius: 0 0 10px 10px; color: #be345d; }
 @media (max-width: 920px) { .account-dropdown { right: auto; left: 0; } }
+
+
+:global([data-theme="dark"]) .account-dropdown { background: #281d30; border-color: #57405e; box-shadow: 0 14px 38px rgba(0,0,0,.4); }
+:global([data-theme="dark"]) .dropdown-user { border-bottom-color: #4a354f; }
+:global([data-theme="dark"]) .dropdown-user strong { color: #f6d9ff; }
+:global([data-theme="dark"]) .dropdown-user span, :global([data-theme="dark"]) .account-trigger-info small { color: #c5a9ca; }
+:global([data-theme="dark"]) .account-dropdown > a, :global([data-theme="dark"]) .account-dropdown > button { color: #f1dff4; }
+:global([data-theme="dark"]) .account-dropdown > a:hover, :global([data-theme="dark"]) .account-dropdown > button:hover { background: #45304d; color: #ff9de5; }
+:global([data-theme="dark"]) .account-dropdown .dropdown-logout { border-top-color: #4a354f; color: #ff9aaf; }
 
 </style>
