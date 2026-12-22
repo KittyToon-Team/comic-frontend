@@ -25,7 +25,7 @@
             <span class="point-value">{{ walletStore.points.toLocaleString('vi-VN') }} pt</span>
           </router-link>
           <router-link :to="{ name: 'Profile', params: { id: currentUser.id } }" class="avatar" style="text-decoration: none;">
-            <Crown class="avatar-icon" />
+            <ClassicIcon name="crown" class="avatar-icon" />
           </router-link>
           <div class="user-info">
             <strong>
@@ -45,7 +45,7 @@
         <a href="#" @click.prevent="focusSearch">Tìm truyện</a>
         <a href="#" @click.prevent="goToProfileTab('favorites')">Theo dõi</a>
         <div class="dropdown">
-          <a href="#" @click.prevent class="dropbtn">Thể loại ▾</a>
+          <a href="#" @click.prevent class="dropbtn">Thể loại <ClassicIcon name="chevron-down" size="sm" /></a>
           <div class="dropdown-content">
             <router-link :to="{ name: 'StoryFilter' }">Tất cả thể loại</router-link>
             <router-link 
@@ -67,7 +67,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { Crown } from "lucide-vue-next";
 import api from "../../api/axios";
 import { useWalletStore } from "../../stores/wallet";
 import logoUrl from "../../images/Logo.png";

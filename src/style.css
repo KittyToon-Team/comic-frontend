@@ -298,3 +298,56 @@ code {
     border-right-color: var(--border);
   }
 }
+
+
+
+/* Explicit themes override the operating-system preference. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --app-page-bg: #fffdfa;
+  --app-text: #352a45;
+  --theme-toggle-bg: #fff;
+  --theme-toggle-border: #edc6df;
+  --theme-toggle-text: #8f287b;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #d7c9df;
+  --text-h: #fff2ff;
+  --bg: #17131d;
+  --border: #49394f;
+  --code-bg: #28202f;
+  --accent: #d58be8;
+  --accent-bg: rgba(213, 139, 232, .15);
+  --accent-border: rgba(213, 139, 232, .55);
+  --social-bg: rgba(255,255,255,.06);
+  --shadow: rgba(0,0,0,.4) 0 10px 15px -3px, rgba(0,0,0,.25) 0 4px 6px -2px;
+  --app-page-bg: #17131d;
+  --app-text: #eadced;
+  --theme-toggle-bg: #30263a;
+  --theme-toggle-border: #594765;
+  --theme-toggle-text: #f0d5fa;
+}
+html[data-theme="dark"] body { background: #17131d; color: #eadced; }
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .top-header { background: #211a29; }
+html[data-theme="dark"] .main-nav { background: #49304f; }
+html[data-theme="dark"] .brand-text strong,
+html[data-theme="dark"] .user-info strong { color: #e7a4f1; }
+html[data-theme="dark"] .brand-text span,
+html[data-theme="dark"] .account-hint { color: #c9a9d2; }
+html[data-theme="dark"] .search-box { background: #30263a; border-color: #594765; }
+html[data-theme="dark"] .search-box input { color: #f5eafa; }
+html[data-theme="dark"] .point-pill { background: #382642; border-color: #79518a; color: #efc4fa; }
+html[data-theme="dark"] .profile-page { background: #17131d; }
+html[data-theme="dark"] .profile-header { background: linear-gradient(135deg,#38283b,#49304f); border-color: #594765; }
+html[data-theme="dark"] .profile-header h1,
+html[data-theme="dark"] .profile-header .email { color: #f1dff5; }
+html[data-theme="dark"] .tabs-container,
+html[data-theme="dark"] .tab-content,
+html[data-theme="dark"] .transactions-box { background: #241d2b; color: #eadced; border-color: #49394f; }
+html[data-theme="dark"] .story-card,
+html[data-theme="dark"] .tx-item { background: #2a2232; border-color: #49394f; color: #eadced; }
+html[data-theme="dark"] .dropdown-content { background: #30263a; border-color: #594765; }
+html[data-theme="dark"] .dropdown-content a { color: #eadced; }
+html[data-theme="dark"] .dropdown-content a:hover { background: #49304f; }
