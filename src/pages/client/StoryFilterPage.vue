@@ -55,7 +55,7 @@
                 </span>
               </div>
               <div class="story-meta">
-                <span class="view-count">👀 {{ story.viewCount?.toLocaleString() || 0 }}</span>
+                <span class="view-count"><ClassicIcon name="eye" size="sm" /> {{ story.viewCount?.toLocaleString() || 0 }}</span>
               </div>
             </div>
           </div>
