@@ -23,7 +23,7 @@
           <span>ℹ️</span>
           <span>
             Hệ thống đang sử dụng <strong>cổng thanh toán giả lập (MOCK)</strong> phục vụ phát triển.
-            Sau khi tạo đơn, bạn nhấn xác nhận để mô phỏng cổng thanh toán gửi callback cộng point.
+            Không có giao dịch tiền thật. Sau khi tạo đơn, bạn nhấn xác nhận để mô phỏng callback cộng point.
           </span>
         </div>
 
