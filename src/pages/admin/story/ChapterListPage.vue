@@ -1,307 +1,171 @@
 <template>
-  <div class="page-shell">
-    <div class="header-section">
-      <div class="title-block">
-        <router-link :to="{ name: 'AdminStoryList' }" class="back-link">
-          ← Quay lại danh sách truyện
-        </router-link>
-        <h2>Danh sách chương</h2>
-        <p class="subtitle">Quản lý thứ tự chương, lượt xem và quyền truy cập đọc truyện.</p>
+  <section class="chapter-page">
+    <header class="page-heading">
+      <div>
+        <router-link :to="{ name: 'AdminStoryList' }" class="back-link">← Danh sách truyện</router-link>
+        <p class="eyebrow">QUẢN LÝ NỘI DUNG</p>
+        <h1>Danh sách chương</h1>
+        <p class="subtitle">Theo dõi chương, quyền đọc và giá mở khóa bằng point.</p>
       </div>
-      <router-link
-          :to="{
-                 name: 'AdminChapterNew',
-                 params: { storyId },
-                 query: { nextChapter: chapters.length > 0 ? chapters[0].chapterNumber + 1 : 1 }
-               }"
-          class="btn-primary"
-      >
-        + Thêm chương mới
+      <router-link :to="{ name: 'AdminChapterNew', params: { storyId }, query: { nextChapter } }" class="primary-btn">
+        <span>＋</span> Thêm chương mới
       </router-link>
+    </header>
+
+    <div class="stats-grid">
+      <article class="stat-card"><span class="stat-icon violet">▤</span><div><small>Tổng số chương</small><strong>{{ chapters.length }}</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">◎</span><div><small>Chương miễn phí</small><strong>{{ freeCount }}</strong></div></article>
+      <article class="stat-card"><span class="stat-icon pink">◆</span><div><small>Chương trả point</small><strong>{{ paidCount }}</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">◉</span><div><small>Tổng lượt xem</small><strong>{{ totalViews.toLocaleString("vi-VN") }}</strong></div></article>
     </div>
 
-    <div v-if="loading" class="status-message loading">
-      <span class="spinner"></span> Đang tải danh sách chương...
-    </div>
-    <div v-else-if="errorMessage" class="status-message error">
-      ⚠️ {{ errorMessage }}
+    <div class="toolbar">
+      <label class="search-box">
+        <span>⌕</span>
+        <input v-model.trim="keyword" type="search" placeholder="Tìm theo số chương hoặc tiêu đề..." />
+      </label>
+      <button class="secondary-btn" type="button" :disabled="loading" @click="fetchChapters">↻ Làm mới</button>
     </div>
 
-    <div v-else class="table-responsive">
-      <table>
-        <thead>
-        <tr>
-          <th style="width: 120px">Số chương</th>
-          <th>Tiêu đề chương</th>
-          <th style="width: 170px">Quyền truy cập</th>
-          <th style="width: 120px">Giá (point)</th>
-          <th style="width: 130px">Lượt xem</th>
-          <th style="width: 180px">Hành động</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr v-for="c in chapters" :key="c.id">
-          <td class="font-bold text-main">Chương {{ c.chapterNumber }}</td>
-          <td class="font-semibold">{{ c.title || "(Không có tiêu đề)" }}</td>
-          <td>
-              <span v-if="c.price > 0" class="badge badge-paid">💎 Trả phí</span>
-              <span v-else-if="c.accessType === 1" class="badge badge-private">🔒 Cần đăng nhập</span>
-              <span v-else class="badge badge-public">🔓 Public</span>
-          </td>
-          <td class="font-semibold">
-            {{ c.price > 0 ? `${c.price} pt` : "Miễn phí" }}
-          </td>
-          <td class="view-count">👀 {{ c.viewCount?.toLocaleString() || 0 }}</td>
-          <td class="actions">
-            <router-link
-                :to="{ name: 'AdminChapterEdit', params: { storyId: props.storyId, id: c.id } }"
-                class="btn-action edit"
-            >
-              ✏️ Sửa
-            </router-link>
-            <button class="btn-action delete" @click="handleDelete(c.id)">
-              🗑️ Xóa
-            </button>
-          </td>
-        </tr>
-        <tr v-if="chapters.length === 0">
-          <td colspan="6" class="empty-state">
-            <div class="empty-icon">📭</div>
-            <p>Truyện này chưa có chương nào trong hệ thống.</p>
-          </td>
-        </tr>
-        </tbody>
-      </table>
+    <div v-if="loading" class="state-card"><span class="spinner"></span><strong>Đang tải danh sách chương...</strong></div>
+    <div v-else-if="errorMessage" class="state-card error-state">
+      <span class="state-icon">!</span>
+      <strong>Không tải được danh sách chương</strong>
+      <p>{{ errorMessage }}</p>
+      <button class="secondary-btn" type="button" @click="fetchChapters">Thử lại</button>
     </div>
-  </div>
+    <div v-else-if="filteredChapters.length === 0" class="state-card empty-state">
+      <span class="state-icon">▤</span>
+      <strong>{{ keyword ? "Không tìm thấy chương phù hợp" : "Truyện chưa có chương nào" }}</strong>
+      <p>{{ keyword ? "Thử thay đổi từ khóa tìm kiếm." : "Tạo chương đầu tiên để bắt đầu đăng nội dung." }}</p>
+      <router-link v-if="!keyword" :to="{ name: 'AdminChapterNew', params: { storyId }, query: { nextChapter: 1 } }" class="primary-btn">＋ Tạo chương đầu tiên</router-link>
+    </div>
+    <div v-else class="table-card">
+      <div class="table-heading"><div><strong>Nội dung truyện</strong><span>{{ filteredChapters.length }} chương</span></div><span class="sort-note">Mới nhất trước</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>CHƯƠNG</th><th>TIÊU ĐỀ</th><th>QUYỀN ĐỌC</th><th>GIÁ MỞ KHÓA</th><th>LƯỢT XEM</th><th class="actions-head">THAO TÁC</th></tr></thead>
+          <tbody>
+            <tr v-for="item in filteredChapters" :key="item.id">
+              <td><strong class="chapter-number">Chương {{ formatChapter(item.chapterNumber) }}</strong></td>
+              <td><span class="chapter-title">{{ item.title || "Chưa đặt tiêu đề" }}</span><small class="chapter-id">Mã chương #{{ item.id }}</small></td>
+              <td><span class="access-badge" :class="accessClass(item)">{{ accessLabel(item) }}</span></td>
+              <td><strong v-if="Number(item.price) > 0" class="price-value">{{ Number(item.price).toLocaleString("vi-VN") }} pt</strong><span v-else class="free-value">Miễn phí</span></td>
+              <td class="views">{{ Number(item.viewCount || 0).toLocaleString("vi-VN") }}</td>
+              <td><div class="row-actions">
+                <router-link :to="{ name: 'AdminChapterEdit', params: { storyId, id: item.id } }" class="icon-btn edit-btn" title="Sửa chương">✎</router-link>
+                <button class="icon-btn delete-btn" type="button" title="Xóa chương" :disabled="deletingId === item.id" @click="handleDelete(item)">{{ deletingId === item.id ? "…" : "×" }}</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { getChaptersByStory, deleteChapter } from "../../../api/chapterApi";
 
-const props = defineProps({
-  storyId: { type: [String, Number], required: true },
-});
-
+const props = defineProps({ storyId: { type: [String, Number], required: true } });
+const storyId = computed(() => Number(props.storyId));
 const chapters = ref([]);
 const loading = ref(false);
 const errorMessage = ref("");
+const keyword = ref("");
+const deletingId = ref(null);
 
+const nextChapter = computed(() => {
+  const highest = chapters.value.reduce((max, item) => Math.max(max, Number(item.chapterNumber) || 0), 0);
+  return highest + 1;
+});
+const freeCount = computed(() => chapters.value.filter(item => Number(item.price || 0) <= 0 && Number(item.accessType || 0) !== 1).length);
+const paidCount = computed(() => chapters.value.filter(item => Number(item.price || 0) > 0).length);
+const totalViews = computed(() => chapters.value.reduce((sum, item) => sum + Number(item.viewCount || 0), 0));
+const filteredChapters = computed(() => {
+  const q = keyword.value.toLocaleLowerCase("vi");
+  return [...chapters.value]
+    .sort((a, b) => Number(b.chapterNumber) - Number(a.chapterNumber))
+    .filter(item => !q || String(item.chapterNumber).includes(q) || String(item.title || "").toLocaleLowerCase("vi").includes(q));
+});
+
+function formatChapter(value) {
+  return Number(value).toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+}
+function accessLabel(item) {
+  if (Number(item.price || 0) > 0 || Number(item.accessType) === 2) return "Trả point";
+  return Number(item.accessType) === 1 ? "Cần đăng nhập" : "Công khai";
+}
+function accessClass(item) {
+  if (Number(item.price || 0) > 0 || Number(item.accessType) === 2) return "paid";
+  return Number(item.accessType) === 1 ? "private" : "public";
+}
+function errorText(err) {
+  const status = err.response?.status;
+  const data = err.response?.data;
+  const serverMessage = typeof data === "string" ? data : data?.message || data?.error || data?.detail;
+  if (status === 401) return "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
+  if (status === 403) return "Tài khoản hiện tại không có quyền quản lý chương (HTTP 403).";
+  if (status === 404) return "Không tìm thấy truyện hoặc API danh sách chương (HTTP 404).";
+  if (status >= 500) return serverMessage || "Backend gặp lỗi khi truy vấn dữ liệu chương. Hãy xem log Spring Boot để biết lỗi SQL cụ thể.";
+  if (!err.response) return "Không nhận được phản hồi từ backend. Kiểm tra Spring Boot và proxy Vite.";
+  return serverMessage || `Không tải được chương (HTTP ${status || "không rõ"}).`;
+}
 async function fetchChapters() {
   loading.value = true;
   errorMessage.value = "";
   try {
-    const res = await getChaptersByStory(props.storyId);
+    const res = await getChaptersByStory(storyId.value);
+    if (!Array.isArray(res.data)) throw new Error("API không trả về danh sách chương dạng mảng.");
     chapters.value = res.data;
   } catch (err) {
-    errorMessage.value = "Không thể tải được danh sách chương từ máy chủ.";
+    console.error("GET admin chapters failed:", err);
+    errorMessage.value = errorText(err);
   } finally {
     loading.value = false;
   }
 }
-
-async function handleDelete(id) {
-  if (!confirm("Xác nhận xóa chương này vĩnh viễn?")) return;
+async function handleDelete(item) {
+  if (!window.confirm(`Xóa Chương ${formatChapter(item.chapterNumber)}? Thao tác này không thể hoàn tác.`)) return;
+  deletingId.value = item.id;
   try {
-    await deleteChapter(id);
-    fetchChapters();
+    await deleteChapter(item.id);
+    chapters.value = chapters.value.filter(chapter => chapter.id !== item.id);
   } catch (err) {
-    alert(err.response?.data?.message || "Đã xảy ra lỗi khi xóa dữ liệu.");
+    const message = err.response?.data?.message || "Không thể xóa chương. Nếu chương đã có người mở khóa, hệ thống sẽ giữ lại để bảo toàn lịch sử giao dịch.";
+    window.alert(message);
+  } finally {
+    deletingId.value = null;
   }
 }
-
 onMounted(fetchChapters);
 </script>
 
 <style scoped>
-
-.page-shell {
-  padding: 32px;
-  background: #fffdfa;
-  min-height: 100%;
-  text-align: left;
-}
-
-.header-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 28px;
-  border-bottom: 2px dashed #fcd3e7;
-  padding-bottom: 20px;
-}
-
-.title-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #ec4899;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: color 0.2s;
-}
-
-.back-link:hover {
-  color: #a21caf;
-  text-decoration: underline;
-}
-
-.title-block h2 {
-  margin: 0;
-  color: #a21caf;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.title-block .subtitle {
-  margin: 6px 0 0 0;
-  color: #933f83;
-  font-size: 14px;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #d946ef 0%, #f472b6 100%);
-  color: white;
-  padding: 12px 20px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.2);
-  transition: opacity 0.2s;
-}
-
-.btn-primary:hover {
-  opacity: 0.9;
-}
-
-.table-responsive {
-  background: #ffffff;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(245, 184, 219, 0.5);
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.04);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th {
-  background: #fff0f6;
-  color: #9f1239;
-  font-weight: 700;
-  padding: 16px;
-  font-size: 14px;
-  border-bottom: 1px solid #f5c6dc;
-  text-align: left;
-}
-
-td {
-  padding: 16px;
-  border-bottom: 1px solid #fff0f6;
-  color: #4c1d32;
-  font-size: 14px;
-  text-align: left;
-  vertical-align: middle;
-}
-
-tr:hover td {
-  background: #fff9fc;
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.badge-public {
-  background: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #bbf7d0;
-}
-.badge-private {
-  background: #fff1f2;
-  color: #e11d48;
-  border: 1px solid #fecdd3;
-}
-.badge-paid {
-  background: #fae8ff;
-  color: #a21caf;
-  border: 1px solid #f0abfc;
-}
-
-.view-count {
-  font-weight: 500;
-  color: #64748b;
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.btn-action {
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  transition: all 0.2s;
-}
-
-.btn-action.edit {
-  background: #fff1f2;
-  color: #e11d48;
-}
-.btn-action.edit:hover { background: #ffe4e6; }
-
-.btn-action.delete {
-  background: #fef2f2;
-  color: #dc2626;
-}
-.btn-action.delete:hover { background: #fee2e2; }
-
-.empty-state {
-  text-align: center !important;
-  padding: 60px 20px !important;
-  color: #933f83;
-}
-
-.empty-icon {
-  font-size: 40px;
-  margin-bottom: 12px;
-}
-
-.font-bold { font-weight: 700; }
-.font-semibold { font-weight: 600; }
-.text-main { color: #a21caf; }
-
-.status-message {
-  padding: 20px;
-  border-radius: 12px;
-  font-size: 14px;
-}
-.status-message.error {
-  background: #fef2f2;
-  color: #b91c1c;
-}
-.status-message.loading {
-  color: #db2777;
-}
+.chapter-page{min-height:100%;padding:clamp(20px,3vw,38px);background:#f8f7fc;color:#242039;text-align:left}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:24px;border-bottom:1px solid #e9e5f2}
+.back-link{display:inline-block;color:#8b5cf6;text-decoration:none;font-size:13px;font-weight:700;margin-bottom:18px}
+.eyebrow{margin:0 0 7px;color:#9b8caf;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.page-heading h1{margin:0;color:#2c2140;font-size:clamp(25px,3vw,32px);font-weight:800;letter-spacing:-.7px}
+.subtitle{margin:8px 0 0;color:#82798f;font-size:14px}
+.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#d946ef);color:#fff;text-decoration:none;font-weight:750;font-size:13px;box-shadow:0 8px 20px #9b5de526;transition:transform .18s,box-shadow .18s}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px #9b5de53a}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.stat-card{display:flex;align-items:center;gap:13px;padding:17px;background:#fff;border:1px solid #eeeaf5;border-radius:16px;box-shadow:0 5px 18px #38245b08}
+.stat-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font-size:20px;font-weight:800}
+.stat-icon.violet{background:#f1eaff;color:#8051df}.stat-icon.green{background:#e8f8ef;color:#21965a}.stat-icon.pink{background:#ffedf6;color:#dc4f9a}.stat-icon.blue{background:#eaf3ff;color:#4385d8}
+.stat-card small{display:block;color:#92899f;font-size:11px;margin-bottom:4px}.stat-card strong{color:#302641;font-size:22px;font-weight:800}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 14px}
+.search-box{display:flex;align-items:center;gap:10px;width:min(440px,100%);padding:0 14px;background:#fff;border:1px solid #e9e4f1;border-radius:12px;color:#a49ab3}
+.search-box span{font-size:23px}.search-box input{width:100%;height:44px;border:0;outline:0;background:transparent;color:#302641;font:inherit;font-size:13px}
+.secondary-btn{padding:10px 15px;border:1px solid #e6e0ef;border-radius:11px;background:#fff;color:#6d5b86;font-size:12px;font-weight:750;cursor:pointer}.secondary-btn:hover{border-color:#bda5f1;color:#8051df}.secondary-btn:disabled{opacity:.6;cursor:wait}
+.table-card{overflow:hidden;background:#fff;border:1px solid #ebe7f2;border-radius:17px;box-shadow:0 8px 25px #38245b08}
+.table-heading{display:flex;justify-content:space-between;align-items:center;padding:18px 21px;border-bottom:1px solid #f0edf5}.table-heading strong{color:#342a45;font-size:14px}.table-heading span{margin-left:10px;color:#9a91a6;font-size:12px}.table-heading .sort-note{margin:0}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}thead{background:#faf9fc}th{padding:13px 17px;text-align:left;color:#958ba4;font-size:10px;letter-spacing:.7px;font-weight:800;border-bottom:1px solid #eeeaf4}td{padding:15px 17px;border-bottom:1px solid #f2eff6;color:#51465f;font-size:13px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fcfbfe}
+.chapter-number{color:#7c4bd6;font-size:13px}.chapter-title{display:block;color:#332a42;font-weight:700}.chapter-id{display:block;margin-top:4px;color:#a59cad;font-size:10px}
+.access-badge{display:inline-flex;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:750}.access-badge.public{background:#eaf8ef;color:#26834d}.access-badge.private{background:#fff4df;color:#aa741e}.access-badge.paid{background:#f3eaff;color:#8b50d6}
+.price-value{color:#8b50d6}.free-value{color:#8e8798}.views{color:#746b82;font-variant-numeric:tabular-nums}.actions-head{text-align:center}.row-actions{display:flex;justify-content:center;gap:8px}.icon-btn{width:32px;height:32px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;font-size:17px;cursor:pointer}.edit-btn{background:#f1eaff;color:#8051df;text-decoration:none}.delete-btn{background:#fff0f1;color:#d34c66}.icon-btn:disabled{opacity:.5;cursor:wait}
+.state-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:230px;padding:30px;background:#fff;border:1px solid #eeeaf5;border-radius:17px;text-align:center;color:#4a4059}.state-card p{max-width:560px;margin:0;color:#8d8499;font-size:13px;line-height:1.6}.state-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#f3eaff;color:#8b50d6;font-size:21px;font-weight:800}.error-state .state-icon{background:#fff0f1;color:#cf465f}.error-state p{color:#b24e60}.empty-state .primary-btn{margin-top:6px}.spinner{width:20px;height:20px;border:2px solid #e9ddff;border-top-color:#8b5cf6;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.chapter-page{padding:18px 14px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading .primary-btn{width:100%}.stats-grid{gap:9px}.stat-card{padding:12px;gap:9px}.stat-icon{width:36px;height:36px}.stat-card strong{font-size:19px}.toolbar{align-items:stretch;flex-direction:column}.search-box{width:auto}}
 </style>
