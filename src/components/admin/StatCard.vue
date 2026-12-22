@@ -1,13 +1,13 @@
 <template>
   <div class="stat-card">
     <div class="stat-icon" :style="{ backgroundColor: bgColor }">
-      {{ icon }}
+      <ClassicIcon :name="icon" size="xl" />
     </div>
     <div class="stat-content">
       <p class="stat-label">{{ label }}</p>
       <h3 class="stat-value">{{ value }}</h3>
     </div>
-    <div class="stat-arrow">→</div>
+    <div class="stat-arrow"><ClassicIcon name="arrow-right" /></div>
   </div>
 </template>
 
