@@ -196,9 +196,7 @@ async function fetchChapter(id) {
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (e) {
-    if (e.response?.status === 409) {
-      await fetchChapter(props.id);
-    } else if (e.response?.status === 402) {
+    if (e.response?.status === 402) {
       paywall.value = e.response.data;
       if (isLoggedIn.value) {
         walletStore.setPoints(e.response.data?.currentPoints ?? 0);
@@ -221,7 +219,9 @@ async function handleUnlock() {
     walletStore.setPoints(res.data.remainingPoints);
     await fetchChapter(props.id);
   } catch (e) {
-    if (e.response?.status === 402) {
+    if (e.response?.status === 409) {
+      await fetchChapter(props.id);
+    } else if (e.response?.status === 402) {
       paywall.value = e.response.data;
       walletStore.setPoints(e.response.data?.currentPoints ?? walletStore.points);
       unlockError.value = e.response.data?.message || "Số dư point không đủ.";
@@ -234,9 +234,14 @@ async function handleUnlock() {
 }
 
 async function saveReadingHistory(storyId, chapterId) {
-  const raw = localStorage.getItem("currentUser");
-  const user = raw ? JSON.parse(raw) : null;
-  if (!user || !user.token) return;
+  let user = null;
+  try {
+    const raw = localStorage.getItem("currentUser");
+    user = raw ? JSON.parse(raw) : null;
+  } catch {
+    return;
+  }
+  if (!user?.token) return;
 
   try {
     await api.post("/reading-history", {
