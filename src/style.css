@@ -482,3 +482,110 @@ html[data-theme="dark"] textarea { color-scheme: dark; }
 html[data-theme="dark"] :is(button, a, input, select, textarea, .story-card, .side-card, .content-left, .site-footer) {
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
+
+
+/* =========================================================
+   Admin dashboard: complete dark palette
+   Admin pages use scoped component styles with fixed light
+   colors, so explicitly override every shared admin surface.
+   ========================================================= */
+:root[data-theme="light"] {
+  --admin-page: #fffdfa;
+  --admin-panel: #ffffff;
+  --admin-panel-soft: #fff4fa;
+  --admin-ink: #4c1d32;
+  --admin-muted: #875875;
+  --admin-line: #f1cddd;
+  --admin-field: #fff8fc;
+}
+:root[data-theme="dark"] {
+  --admin-page: #17131d;
+  --admin-panel: #241d2b;
+  --admin-panel-soft: #302538;
+  --admin-ink: #f3e8f4;
+  --admin-muted: #c9afce;
+  --admin-line: #51405a;
+  --admin-field: #302638;
+}
+html[data-theme="dark"] .admin-layout,
+html[data-theme="dark"] .admin-layout .content,
+html[data-theme="dark"] .admin-layout .page-shell {
+  background: var(--admin-page) !important;
+  color: var(--admin-ink) !important;
+}
+html[data-theme="dark"] .admin-layout .sidebar {
+  background: linear-gradient(180deg,#211a29 0%,#2a1d31 100%) !important;
+  color: var(--admin-ink) !important;
+  border-right-color: var(--admin-line) !important;
+  box-shadow: 4px 0 24px rgba(0,0,0,.22) !important;
+}
+html[data-theme="dark"] .admin-layout .sidebar .brand { color:#efa8ef !important; border-bottom-color:var(--admin-line) !important; }
+html[data-theme="dark"] .admin-layout .sidebar .user-info { background:var(--admin-panel) !important; border-color:var(--admin-line) !important; }
+html[data-theme="dark"] .admin-layout .sidebar .user-avatar { background:#3a2944 !important; border-color:#60466c !important; }
+html[data-theme="dark"] .admin-layout .sidebar .role-tag { background:#49304f !important; color:#f0c8fa !important; }
+html[data-theme="dark"] .admin-layout .sidebar .username { color:var(--admin-ink) !important; }
+html[data-theme="dark"] .admin-layout .sidebar .menu a { color:#d7b5df !important; }
+html[data-theme="dark"] .admin-layout .sidebar .menu a:hover { background:#3a2944 !important; color:#ffd5f5 !important; }
+html[data-theme="dark"] .admin-layout .sidebar .menu a.router-link-exact-active { background:linear-gradient(135deg,#a832c5,#d84f9d) !important; color:#fff !important; }
+html[data-theme="dark"] .admin-layout .sidebar .logout-btn { background:#38212f !important; color:#ff9dbb !important; border-color:#704056 !important; }
+html[data-theme="dark"] .admin-layout .sidebar .logout-btn:hover { background:#4a293b !important; }
+html[data-theme="dark"] .admin-layout .page-shell,
+html[data-theme="dark"] .admin-layout .header-section,
+html[data-theme="dark"] .admin-layout .filter-section { color:var(--admin-ink) !important; }
+html[data-theme="dark"] .admin-layout .header-section { border-bottom-color:var(--admin-line) !important; }
+html[data-theme="dark"] .admin-layout .title-block h1,
+html[data-theme="dark"] .admin-layout .title-block h2,
+html[data-theme="dark"] .admin-layout .page-shell h1,
+html[data-theme="dark"] .admin-layout .page-shell h2,
+html[data-theme="dark"] .admin-layout .page-shell h3 { color:#f0b5f0 !important; }
+html[data-theme="dark"] .admin-layout .subtitle,
+html[data-theme="dark"] .admin-layout .input-label,
+html[data-theme="dark"] .admin-layout label { color:var(--admin-muted) !important; }
+html[data-theme="dark"] .admin-layout .table-responsive,
+html[data-theme="dark"] .admin-layout .table-container,
+html[data-theme="dark"] .admin-layout .admin-card,
+html[data-theme="dark"] .admin-layout .dashboard-card,
+html[data-theme="dark"] .admin-layout .stat-card {
+  background:var(--admin-panel) !important;
+  border-color:var(--admin-line) !important;
+  color:var(--admin-ink) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"] .admin-layout table { background:var(--admin-panel) !important; }
+html[data-theme="dark"] .admin-layout table thead th {
+  background:#38283e !important;
+  color:#f3d7f5 !important;
+  border-bottom-color:var(--admin-line) !important;
+}
+html[data-theme="dark"] .admin-layout table tbody td {
+  background:var(--admin-panel) !important;
+  color:var(--admin-ink) !important;
+  border-bottom-color:#3b3042 !important;
+}
+html[data-theme="dark"] .admin-layout table tbody tr:hover td { background:#302538 !important; }
+html[data-theme="dark"] .admin-layout .text-main { color:#efb1ef !important; }
+html[data-theme="dark"] .admin-layout .text-muted,
+html[data-theme="dark"] .admin-layout .text-desc { color:var(--admin-muted) !important; }
+html[data-theme="dark"] .admin-layout :is(.search-input,.modal-field input,.form-group input,.form-group textarea,.admin-layout select,.admin-layout textarea) {
+  background:var(--admin-field) !important;
+  color:var(--admin-ink) !important;
+  border-color:var(--admin-line) !important;
+}
+html[data-theme="dark"] .admin-layout :is(input,textarea)::placeholder { color:#aa91b2 !important; }
+html[data-theme="dark"] .admin-layout :is(.modal-card,.modal-box,.modal-content,.form-card) {
+  background:#292131 !important;
+  color:var(--admin-ink) !important;
+  border-color:var(--admin-line) !important;
+}
+html[data-theme="dark"] .admin-layout :is(.modal-card h3,.modal-box h3,.modal-subtitle,.modal-field label,.form-group label) { color:var(--admin-ink) !important; }
+html[data-theme="dark"] .admin-layout :is(.btn-cancel,.btn-secondary) {
+  background:#3a2b42 !important; color:#f0d9f2 !important; border-color:#62496c !important;
+}
+html[data-theme="dark"] .admin-layout .status-message.loading { color:#efb1ef !important; }
+html[data-theme="dark"] .admin-layout .empty-state { color:var(--admin-muted) !important; }
+html[data-theme="dark"] .admin-layout .cover-wrapper,
+html[data-theme="dark"] .admin-layout .no-cover { background:#38283e !important; border-color:var(--admin-line) !important; color:#dcb7e3 !important; }
+html[data-theme="dark"] .admin-layout :is(.cat-badge,.badge-private) { background:#49304f !important; color:#f0c8fa !important; border-color:#684875 !important; }
+html[data-theme="dark"] .admin-layout .badge-public { background:#173b31 !important; color:#9ce6c5 !important; border-color:#28634f !important; }
+html[data-theme="dark"] .admin-layout .badge-active { background:#49304f !important; color:#f0c8fa !important; border-color:#684875 !important; }
+html[data-theme="dark"] .admin-layout .badge-done { background:#173b31 !important; color:#9ce6c5 !important; border-color:#28634f !important; }
