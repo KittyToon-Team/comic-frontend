@@ -14,14 +14,14 @@
         <section class="story-info-card">
           <div class="cover-wrapper">
             <img v-if="story.coverImageUrl" :src="resolveImageUrl(story.coverImageUrl)" :alt="story.title" class="cover-img"/>
-            <div v-else class="cover-placeholder">📖</div>
+            <div v-else class="cover-placeholder"><ClassicIcon name="book" size="xl" /></div>
           </div>
           
           <div class="info-content">
             <h1 class="story-title">{{ story.title }}</h1>
             
             <div class="meta-row">
-              <span class="meta-item"><i class="icon">👁️</i> {{ story.viewCount || 0 }} lượt xem</span>
+              <span class="meta-item"><ClassicIcon name="eye" class="icon" /> {{ story.viewCount || 0 }} lượt xem</span>
               <span class="meta-item status-badge" v-if="story.status">{{ story.status === 'COMPLETED' ? 'Hoàn thành' : 'Đang ra' }}</span>
             </div>
 
@@ -79,12 +79,12 @@
               <div class="chapter-number-row">
                 <span class="chapter-number">Chương {{ chapter.chapterNumber }}</span>
                 <span v-if="chapter.price > 0 && !chapter.unlocked" class="access-badge paid-locked" title="Cần mở khóa bằng point">
-                  🔒 {{ chapter.price }} pt
+                  <ClassicIcon name="lock" size="sm" /> {{ chapter.price }} pt
                 </span>
                 <span v-else-if="chapter.price > 0 && chapter.unlocked" class="access-badge paid-unlocked" title="Đã mở khóa">
                   ✅ Đã mở
                 </span>
-                <span v-else-if="chapter.accessType === 1" class="access-badge" title="Cần đăng nhập">🔒</span>
+                <span v-else-if="chapter.accessType === 1" class="access-badge" title="Cần đăng nhập"><ClassicIcon name="lock" size="sm" /></span>
               </div>
               <span v-if="chapter.title" class="chapter-title">{{ chapter.title }}</span>
             </button>
