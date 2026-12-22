@@ -351,3 +351,134 @@ html[data-theme="dark"] .tx-item { background: #2a2232; border-color: #49394f; c
 html[data-theme="dark"] .dropdown-content { background: #30263a; border-color: #594765; }
 html[data-theme="dark"] .dropdown-content a { color: #eadced; }
 html[data-theme="dark"] .dropdown-content a:hover { background: #49304f; }
+
+
+/* =========================================================
+   KittyToon global theme layer
+   Keep every page, shared component and footer in sync.
+   ========================================================= */
+:root[data-theme="light"] {
+  --page-bg: #fffdfa;
+  --surface: #ffffff;
+  --surface-soft: #fff5fa;
+  --surface-raised: #fffafd;
+  --text-main: #352a45;
+  --text-muted: #805d78;
+  --line: #f0d6e5;
+  --field-bg: #fffafd;
+}
+:root[data-theme="dark"] {
+  --page-bg: #17131d;
+  --surface: #241d2b;
+  --surface-soft: #2b2233;
+  --surface-raised: #30263a;
+  --text-main: #f0e6f2;
+  --text-muted: #c6aecb;
+  --line: #49394f;
+  --field-bg: #30263a;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #app,
+html[data-theme="dark"] .app-shell {
+  min-height: 100%;
+  background: var(--page-bg) !important;
+  color: var(--text-main);
+}
+html[data-theme="dark"] body { color-scheme: dark; }
+html[data-theme="light"] body { color-scheme: light; }
+
+/* Shared client shell */
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .top-header { background: #211a29 !important; color: var(--text-main); }
+html[data-theme="dark"] .main-nav { background: #49304f !important; }
+html[data-theme="dark"] .site-footer {
+  background: #211a29 !important;
+  color: var(--text-main) !important;
+  border-top-color: var(--line) !important;
+}
+html[data-theme="dark"] .site-footer :is(p, a, h3, strong) { color: var(--text-main) !important; }
+html[data-theme="dark"] .site-footer .footer-links a { border-bottom-color: var(--line) !important; }
+html[data-theme="dark"] .site-footer .footer-brand img { background: #382642 !important; border-color: #594765 !important; }
+html[data-theme="dark"] .site-footer .social-row button { background: #30263a !important; color: #efc4fa !important; border-color: #594765 !important; }
+html[data-theme="dark"] .brand-text strong,
+html[data-theme="dark"] .user-info strong { color: #e7a4f1 !important; }
+html[data-theme="dark"] .brand-text span,
+html[data-theme="dark"] .account-hint,
+html[data-theme="dark"] .user-info a { color: #d2b6d9 !important; }
+html[data-theme="dark"] .search-box { background: #30263a !important; border-color: #594765 !important; }
+html[data-theme="dark"] .search-box input { color: #f5eafa !important; }
+html[data-theme="dark"] .point-pill { background: #382642 !important; border-color: #79518a !important; color: #efc4fa !important; }
+html[data-theme="dark"] .dropdown-content { background: #30263a !important; border-color: #594765 !important; }
+html[data-theme="dark"] .dropdown-content a { color: #eadced !important; }
+html[data-theme="dark"] .dropdown-content a:hover { background: #49304f !important; }
+
+/* Home and story catalogue pages */
+html[data-theme="dark"] :is(.home-page, .filter-page-wrapper, .filter-page, .story-detail-page, .profile-page-wrapper, .profile-page) {
+  background: var(--page-bg) !important;
+  color: var(--text-main) !important;
+}
+html[data-theme="dark"] :is(.content-left, .side-card, .notice-bar, .story-info-card, .chapter-list-section, .filter-header, .profile-header, .tabs-container, .tab-content, .transactions-box, .story-card) {
+  background: var(--surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"] :is(.story-row, .ranking-card li, .section-title, .side-heading, .section-header) { border-color: var(--line) !important; }
+html[data-theme="dark"] :is(.story-info h3, .story-info span, .story-title, .chapter-title, .story-info-card h1, .story-info-card h2, .profile-header h1, .profile-header strong, .tab-btn, .footer-brand strong) { color: var(--text-main) !important; }
+html[data-theme="dark"] :is(.story-info p, .story-meta, .story-meta small, .loading, .empty-state, .loading-state, .filter-header p, .profile-header .email, .tx-meta, .time-ago) { color: var(--text-muted) !important; }
+html[data-theme="dark"] :is(.quick-categories button, .chapter-btn, .control-group select, .filter-controls select, .btn-secondary, .chapter-item, .description-box, .empty-chapters, .tx-item) {
+  background: var(--surface-soft) !important;
+  color: var(--text-main) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] :is(.description-box h3, .description-box p, .chapter-number, .chapter-title, .story-info h3, .ranking-card span, .genre-list a, .footer-links a) { color: var(--text-main) !important; }
+html[data-theme="dark"] :is(.story-id, .category-tag, .cat-badge, .status-badge, .paid-locked, .points-badge) {
+  background: #49304f !important;
+  color: #f0c8fa !important;
+  border-color: #684875 !important;
+}
+html[data-theme="dark"] .cover-wrapper,
+html[data-theme="dark"] .story-cover,
+html[data-theme="dark"] .cover-placeholder,
+html[data-theme="dark"] .no-cover { background: #382642 !important; border-color: #594765 !important; }
+html[data-theme="dark"] .profile-header { background: linear-gradient(135deg,#38283b,#49304f) !important; }
+html[data-theme="dark"] :is(.tabs-container, .tab-content, .transactions-box) { color: var(--text-main) !important; }
+html[data-theme="dark"] .tab-btn.active { color: #fff !important; background: linear-gradient(135deg,#b43bc9,#df5aa7) !important; }
+
+/* Forms and authentication */
+html[data-theme="dark"] .auth-container { background: radial-gradient(circle at top,#49304f 0,#17131d 68%) !important; }
+html[data-theme="dark"] .auth-card { background: var(--surface) !important; color: var(--text-main) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] :is(.auth-header h2, .auth-header p, .form-group label, .auth-footer p, .security-notice, .sub-notice) { color: var(--text-main) !important; }
+html[data-theme="dark"] .input-wrapper input { background: var(--field-bg) !important; color: var(--text-main) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .input-wrapper input::placeholder { color: #b99bc3 !important; }
+html[data-theme="dark"] .guest-btn { background: var(--surface-soft) !important; color: #f0c8fa !important; border-color: var(--line) !important; }
+
+/* Reader page: use the selected theme rather than forcing dark mode always. */
+html[data-theme="light"] .chapter-reader-page { background: #fffafd !important; color: #352a45 !important; }
+html[data-theme="light"] :is(.chapter-header, .lock-banner, .paid-banner) { background: #fff3fa !important; border-color: #edc6df !important; }
+html[data-theme="light"] :is(.chapter-title, .lock-title) { color: #70265f !important; }
+html[data-theme="light"] :is(.breadcrumb, .lock-desc, .empty-images) { color: #805d78 !important; }
+html[data-theme="light"] .nav-btn { background: #fff !important; color: #8f287b !important; border-color: #edc6df !important; }
+html[data-theme="light"] .images-container { background: #f8f3f7 !important; border-color: #edc6df !important; }
+
+/* Admin pages */
+html[data-theme="dark"] .admin-layout,
+html[data-theme="dark"] .content { background: var(--page-bg) !important; color: var(--text-main) !important; }
+html[data-theme="dark"] :is(.admin-layout main, .admin-card, .stat-card, .dashboard-card, .table-container, .modal-content, .form-card) {
+  background: var(--surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] :is(.admin-layout h1, .admin-layout h2, .admin-layout h3, .admin-layout label, .admin-layout td, .admin-layout th) { color: var(--text-main) !important; }
+html[data-theme="dark"] :is(.admin-layout input, .admin-layout select, .admin-layout textarea) {
+  background: var(--field-bg) !important; color: var(--text-main) !important; border-color: var(--line) !important;
+}
+
+/* Consistent form controls and transitions */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { color-scheme: dark; }
+html[data-theme="dark"] :is(button, a, input, select, textarea, .story-card, .side-card, .content-left, .site-footer) {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
