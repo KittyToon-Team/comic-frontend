@@ -15,9 +15,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 
-const theme = ref("light");
+// Apply the saved theme before the first render to avoid a light-mode flash.
+const savedTheme = localStorage.getItem("kittytoon-theme");
+const theme = ref(savedTheme === "dark" ? "dark" : "light");
+document.documentElement.setAttribute("data-theme", theme.value);
+document.documentElement.style.colorScheme = theme.value;
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", theme.value);
@@ -30,11 +34,7 @@ function toggleTheme() {
   applyTheme();
 }
 
-onMounted(() => {
-  const savedTheme = localStorage.getItem("kittytoon-theme");
-  theme.value = savedTheme === "dark" ? "dark" : "light";
-  applyTheme();
-});
+
 </script>
 
 <style>
