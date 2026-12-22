@@ -22,71 +22,70 @@ defineProps({
 
 <style scoped>
 .stat-card {
-  background: white;
-  border: 1px solid #f5c6dc;
-  border-radius: 14px;
-  padding: 20px;
   display: flex;
   align-items: center;
   gap: 16px;
-  transition: all 0.3s ease;
-  cursor: pointer;
+  padding: 20px;
+  color: var(--text-main, #352a45);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #f5c6dc);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(45, 20, 48, .06);
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
 }
 
 .stat-card:hover {
-  border-color: #d946ef;
-  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.1);
+  border-color: var(--accent, #d946ef);
   transform: translateY(-2px);
 }
 
 .stat-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
   flex-shrink: 0;
+  color: #6e397c;
 }
 
 .stat-content {
   flex: 1;
+  min-width: 0;
 }
 
 .stat-label {
   margin: 0;
+  color: var(--text-muted, #805d78);
   font-size: 12px;
-  font-weight: 700;
-  color: #933f83;
+  font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: .5px;
 }
 
 .stat-value {
-  margin: 6px 0 0 0;
+  margin: 6px 0 0;
+  color: var(--text-main, #a21caf);
   font-size: 24px;
   font-weight: 800;
-  color: #a21caf;
 }
 
 .stat-arrow {
-  font-size: 20px;
-  color: #d946ef;
-  opacity: 0.5;
   flex-shrink: 0;
+  color: var(--accent, #d946ef);
+  opacity: .75;
 }
 
 @media (max-width: 640px) {
   .stat-card {
-    padding: 16px;
     gap: 12px;
+    padding: 16px;
   }
 
   .stat-icon {
     width: 48px;
     height: 48px;
-    font-size: 24px;
   }
 
   .stat-value {
