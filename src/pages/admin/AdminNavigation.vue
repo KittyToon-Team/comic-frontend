@@ -3,7 +3,7 @@
     <div class="brand">KittyToon Admin</div>
 
     <div class="user-info" v-if="currentUser">
-      <span class="user-avatar">👑</span>
+      <span class="user-avatar"><ClassicIcon name="crown" size="lg" /></span>
       <div class="user-text">
         <span class="role-tag">Quản trị viên</span>
         <p class="username">
@@ -13,19 +13,19 @@
     </div>
 
     <nav class="menu">
-      <router-link :to="{ name: 'AdminDashboard' }">📊 Dashboard</router-link>
+      <router-link :to="{ name: 'AdminDashboard' }"><ClassicIcon name="dashboard" /> Dashboard</router-link>
       <router-link :to="{ name: 'AdminStoryList' }"
-      >📚 Quản lý Truyện</router-link
+      ><ClassicIcon name="books" /> Quản lý Truyện</router-link
       >
       <router-link :to="{ name: 'AdminCategoryList' }"
-      >🏷️ Quản lý Thể loại</router-link
+      ><ClassicIcon name="tag" /> Quản lý Thể loại</router-link
       >
       <router-link :to="{ name: 'AdminUserList' }"
-      >👤 Quản lý Tài khoản</router-link
+      ><ClassicIcon name="users" /> Quản lý Tài khoản</router-link
       >
     </nav>
 
-    <button class="logout-btn" @click="handleLogout">🚪 Đăng xuất</button>
+    <button class="logout-btn" @click="handleLogout"><ClassicIcon name="logout" /> Đăng xuất</button>
   </aside>
 </template>
 
