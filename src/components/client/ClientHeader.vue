@@ -24,16 +24,34 @@
             <span class="point-icon"><ClassicIcon name="coin" /></span>
             <span class="point-value">{{ walletStore.points.toLocaleString('vi-VN') }} pt</span>
           </router-link>
-          <router-link :to="{ name: 'Profile', params: { id: currentUser.id } }" class="avatar" style="text-decoration: none;">
-            <ClassicIcon name="crown" class="avatar-icon" />
-          </router-link>
-          <div class="user-info">
-            <strong>
-              <router-link :to="{ name: 'Profile', params: { id: currentUser.id } }" style="color: inherit; text-decoration: none;">
-                {{ currentUser.displayName || currentUser.username }}
+
+          <div class="account-menu" v-click-outside="closeAccountMenu">
+            <button type="button" class="account-trigger" @click="accountMenuOpen = !accountMenuOpen"
+              :aria-expanded="accountMenuOpen" aria-haspopup="menu">
+              <span class="avatar"><ClassicIcon name="crown" class="avatar-icon" /></span>
+              <span class="account-trigger-info">
+                <strong>{{ currentUser.displayName || currentUser.username }}</strong>
+                <small>{{ isAdmin ? 'Quản trị viên' : 'Tài khoản của tôi' }}</small>
+              </span>
+              <ClassicIcon name="chevron-down" size="sm" />
+            </button>
+
+            <div v-if="accountMenuOpen" class="account-dropdown" role="menu">
+              <div class="dropdown-user">
+                <strong>{{ currentUser.displayName || currentUser.username }}</strong>
+                <span>{{ currentUser.email || currentUser.username }}</span>
+                <em>{{ isAdmin ? 'Quản trị viên' : 'Thành viên' }}</em>
+              </div>
+              <router-link :to="{ name: 'Profile', params: { id: currentUser.id } }" role="menuitem" @click="closeAccountMenu">
+                <ClassicIcon name="user" size="sm" /> Hồ sơ cá nhân
               </router-link>
-            </strong>
-            <a href="#" @click.prevent="logout" class="logout-link">Đăng xuất</a>
+              <router-link v-if="isAdmin" :to="{ name: 'AdminDashboard' }" role="menuitem" class="admin-entry" @click="closeAccountMenu">
+                <ClassicIcon name="crown" size="sm" /> Trang quản trị
+              </router-link>
+              <button type="button" role="menuitem" class="dropdown-logout" @click="logout">
+                <ClassicIcon name="log-out" size="sm" /> Đăng xuất
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -74,6 +92,8 @@ import logoUrl from "../../images/Logo.png";
 const router = useRouter();
 const walletStore = useWalletStore();
 const currentUser = ref(null);
+const accountMenuOpen = ref(false);
+const closeAccountMenu = () => { accountMenuOpen.value = false; };
 const isAdmin = computed(() => ["ADMIN", "ROLE_ADMIN"].includes(currentUser.value?.role));
 const searchInput = ref(null);
 const searchQuery = ref('');
@@ -98,6 +118,7 @@ const goToLogin = () => {
 };
 
 const logout = () => {
+  closeAccountMenu();
   localStorage.removeItem("currentUser");
   currentUser.value = null;
   walletStore.reset();
@@ -419,4 +440,23 @@ const handleSearch = () => {
     padding: 16px 0;
   }
 }
+
+/* Account dropdown */
+.account-menu { position: relative; }
+.account-trigger { display: flex; align-items: center; gap: 10px; border: 0; padding: 5px 8px; border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font: inherit; text-align: left; }
+.account-trigger:hover { background: rgba(217, 70, 239, .08); }
+.account-trigger-info { display: flex; flex-direction: column; min-width: 82px; }
+.account-trigger-info strong { color: #a21caf; font-size: 13px; }
+.account-trigger-info small { margin-top: 3px; color: #93627f; font-size: 11px; }
+.account-dropdown { position: absolute; top: calc(100% + 12px); right: 0; z-index: 1200; width: 240px; padding: 8px; border: 1px solid #f1c7df; border-radius: 16px; background: #fff; box-shadow: 0 14px 38px rgba(67, 22, 62, .18); }
+.dropdown-user { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-bottom: 1px solid #f7e3ef; }
+.dropdown-user strong { color: #831843; font-size: 14px; }
+.dropdown-user span { overflow: hidden; color: #98758c; font-size: 11px; text-overflow: ellipsis; }
+.dropdown-user em { width: fit-content; margin-top: 4px; padding: 3px 8px; border-radius: 999px; background: #fce7f3; color: #a21caf; font-size: 10px; font-style: normal; font-weight: 700; }
+.account-dropdown > a, .account-dropdown > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: #663653; font: inherit; font-size: 13px; text-align: left; text-decoration: none; cursor: pointer; }
+.account-dropdown > a:hover, .account-dropdown > button:hover { background: #fff1f8; color: #a21caf; }
+.account-dropdown .admin-entry { color: #9d239e; font-weight: 750; }
+.account-dropdown .dropdown-logout { margin-top: 5px; border-top: 1px solid #f7e3ef; border-radius: 0 0 10px 10px; color: #be345d; }
+@media (max-width: 920px) { .account-dropdown { right: auto; left: 0; } }
+
 </style>
