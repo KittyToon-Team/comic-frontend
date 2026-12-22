@@ -30,6 +30,10 @@
         <div v-if="statusMessage" class="alert-box" :class="statusType">
           {{ statusMessage }}
         </div>
+        <div v-if="pendingOrder?.status === 'PAID' && returnToChapter" class="return-banner">
+          <div><strong>Point đã được cộng vào ví!</strong><small>Bạn có thể quay lại chương vừa chọn để tiếp tục đọc.</small></div>
+          <button type="button" @click="router.push(returnToChapter)">Quay lại chương →</button>
+        </div>
 
         <!-- Step 1: Select Package -->
         <section class="section-card">
@@ -133,7 +137,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import ClientHeader from "../../components/client/ClientHeader.vue";
 import ClientFooter from "../../components/client/ClientFooter.vue";
 import { useWalletStore } from "../../stores/wallet";
@@ -144,6 +148,10 @@ import {
 } from "../../api/walletApi";
 
 const router = useRouter();
+const route = useRoute();
+const returnToChapter = typeof route.query.returnTo === "string" && route.query.returnTo.startsWith("/doc/")
+  ? route.query.returnTo
+  : "";
 const walletStore = useWalletStore();
 
 const packages = ref([]);
@@ -220,6 +228,7 @@ function goToHistory() {
 </script>
 
 <style scoped>
+ .return-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 19px;margin:0 0 20px;border:1px solid #ccebd8;border-radius:15px;background:#f0fbf4;color:#176b3c}.return-banner strong,.return-banner small{display:block}.return-banner strong{font-size:14px}.return-banner small{margin-top:4px;color:#4e8767;font-size:12px}.return-banner button{padding:10px 14px;border:0;border-radius:10px;background:#16834b;color:#fff;font-weight:750;cursor:pointer;white-space:nowrap}
 .topup-page-wrapper {
   min-height: 100vh;
   display: flex;
@@ -517,6 +526,8 @@ function goToHistory() {
 }
 
 @media (max-width: 768px) {
+  .return-banner{align-items:flex-start;flex-direction:column}
+  .return-banner button{width:100%}
   .topup-header {
     flex-direction: column;
     align-items: flex-start;
