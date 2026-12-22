@@ -25,7 +25,7 @@
             <span class="point-value">{{ walletStore.points.toLocaleString('vi-VN') }} pt</span>
           </router-link>
 
-          <div class="account-menu" v-click-outside="closeAccountMenu">
+          <div class="account-menu">
             <button type="button" class="account-trigger" @click="accountMenuOpen = !accountMenuOpen"
               :aria-expanded="accountMenuOpen" aria-haspopup="menu">
               <span class="avatar"><ClassicIcon name="crown" class="avatar-icon" /></span>
