@@ -27,7 +27,7 @@
         <h3>Theo dõi chúng tôi</h3>
         <div class="social-row">
           <button type="button">f</button>
-          <button type="button">💬</button>
+          <button type="button"><ClassicIcon name="comment" /></button>
         </div>
         <p>Copyright 2026 © All rights reserved</p>
       </div>
