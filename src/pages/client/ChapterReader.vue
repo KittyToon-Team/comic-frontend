@@ -47,7 +47,7 @@
             >
               {{ unlocking ? "Đang mở khóa..." : `Mở khóa bằng ${paywall.price} point` }}
             </button>
-            <button v-else class="btn-topup-prompt" @click="router.push({ name: 'Topup' })">
+            <button v-else class="btn-topup-prompt" @click="router.push({ name: 'Topup', query: { returnTo: route.fullPath } })">
               Nạp thêm point
             </button>
 
@@ -133,7 +133,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import api, { resolveImageUrl } from "../../api/axios";
 import { unlockChapter } from "../../api/walletApi";
 import { useWalletStore } from "../../stores/wallet";
@@ -145,6 +145,7 @@ const props = defineProps({
 });
 
 const router = useRouter();
+const route = useRoute();
 const walletStore = useWalletStore();
 
 const chapter = ref(null);
@@ -155,9 +156,13 @@ const unlocking = ref(false);
 const unlockError = ref("");
 
 const isLoggedIn = computed(() => {
-  const raw = localStorage.getItem("currentUser");
-  const user = raw ? JSON.parse(raw) : null;
-  return !!(user && user.token);
+  try {
+    const raw = localStorage.getItem("currentUser");
+    const user = raw ? JSON.parse(raw) : null;
+    return !!user?.token;
+  } catch {
+    return false;
+  }
 });
 
 const effectiveBalance = computed(() => {
@@ -191,7 +196,9 @@ async function fetchChapter(id) {
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (e) {
-    if (e.response?.status === 402) {
+    if (e.response?.status === 409) {
+      await fetchChapter(props.id);
+    } else if (e.response?.status === 402) {
       paywall.value = e.response.data;
       if (isLoggedIn.value) {
         walletStore.setPoints(e.response.data?.currentPoints ?? 0);
