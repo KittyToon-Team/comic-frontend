@@ -2,7 +2,7 @@
   <section class="form-page">
     <header class="form-heading">
       <div>
-        <router-link v-if="currentStoryId" :to="{ name: 'AdminChapterList', params: { storyId: currentStoryId } }" class="back-link">← Quay lại danh sách chương</router-link>
+        <router-link v-if="currentStoryId" :to="{ name: 'AdminChapterList', params: { storyId: currentStoryId } }" class="back-link"><ClassicIcon name="arrow-left" size="sm" /> Quay lại danh sách chương</router-link>
         <p class="eyebrow">QUẢN LÝ NỘI DUNG</p>
         <h1>{{ isEdit ? "Chỉnh sửa chương" : "Thêm chương mới" }}</h1>
         <p class="subtitle">Thiết lập số chương, quyền đọc, giá point và hình ảnh theo đúng thứ tự.</p>
@@ -43,7 +43,7 @@
         <div v-else class="no-images">Chưa có ảnh nào. Hãy thêm ít nhất một ảnh để lưu chương.</div>
       </section>
 
-      <div v-if="errorMessage" class="error-alert">⚠ {{ errorMessage }}</div>
+      <div v-if="errorMessage" class="error-alert"><ClassicIcon name="alert" /> {{ errorMessage }}</div>
       <footer class="form-footer">
         <router-link v-if="currentStoryId" :to="{ name: 'AdminChapterList', params: { storyId: currentStoryId } }" class="cancel-btn">Hủy</router-link>
         <button type="submit" class="save-btn" :disabled="submitting || loading">{{ submitting ? "Đang lưu..." : isEdit ? "Lưu thay đổi" : "Tạo chương" }}</button>
