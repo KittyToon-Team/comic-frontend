@@ -3,7 +3,7 @@
     <div class="auth-card">
       <div class="auth-header">
         <div class="brand-icon">
-          <UserPlus class="icon" />
+          <ClassicIcon name="users" class="icon" />
         </div>
         <h2>Đăng ký</h2>
         <p>Tạo tài khoản mới để trải nghiệm đầy đủ tính năng</p>
@@ -13,7 +13,7 @@
         <div class="form-group">
           <label>Tên đăng nhập</label>
           <div class="input-wrapper">
-            <User class="input-icon" />
+            <ClassicIcon name="user" class="input-icon" />
             <input 
               type="text" 
               v-model="username" 
@@ -26,7 +26,7 @@
         <div class="form-group">
           <label>Email đăng ký</label>
           <div class="input-wrapper">
-            <Mail class="input-icon" />
+            <ClassicIcon name="mail" class="input-icon" />
             <input 
               type="email" 
               v-model="email" 
@@ -39,7 +39,7 @@
         <div class="form-group">
           <label>Mật khẩu</label>
           <div class="input-wrapper">
-            <Lock class="input-icon" />
+            <ClassicIcon name="lock" class="input-icon" />
             <input 
               type="password" 
               v-model="password" 
@@ -71,7 +71,7 @@
 <script setup>
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { UserPlus, User, Mail, Lock } from "lucide-vue-next";
+
 import api from "../../api/axios";
 
 const router = useRouter();
