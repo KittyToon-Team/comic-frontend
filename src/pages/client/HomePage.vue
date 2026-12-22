@@ -4,7 +4,7 @@
 
     <main class="container main-content">
       <section class="notice-bar">
-        <span>💗</span>
+        <span><ClassicIcon name="heart" /></span>
         <p>
           KittyToon - Nơi đọc truyện tranh online với hàng ngàn đầu truyện hấp dẫn.
         </p>
@@ -40,7 +40,7 @@
             >
               <div class="story-cover">
                 <img v-if="story.coverImageUrl" :src="resolveImageUrl(story.coverImageUrl)" :alt="story.title" class="cover-img"/>
-                <span v-else>📖</span>
+                <span v-else><ClassicIcon name="book" /></span>
               </div>
 
               <div class="story-info">
