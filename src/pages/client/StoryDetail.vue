@@ -50,7 +50,7 @@
                 class="btn-secondary favorite-btn" 
                 @click="toggleFavorite"
               >
-                <span class="heart-icon">{{ isFavorited ? '💖' : '🤍' }}</span>
+                <span class="heart-icon"><ClassicIcon name="heart" /></span>
                 {{ isFavorited ? 'Đã yêu thích' : 'Yêu thích' }}
               </button>
             </div>
