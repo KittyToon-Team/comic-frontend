@@ -21,7 +21,7 @@
           <td>{{ u.email }}</td>
           <td>{{ formatDate(u.createdAt) }}</td>
           <td style="text-align: center">
-            <span class="badge badge-points"><ClassicIcon name="coin" size="sm" /> {{ (u.points ?? 0).toLocaleString("vi-VN") }}</span>
+            <span v-if="u.role !== 'ADMIN' && u.role !== 'ROLE_ADMIN'" class="badge badge-points"><ClassicIcon name="coin" size="sm" /> {{ (u.points ?? 0).toLocaleString("vi-VN") }}</span><span v-else class="admin-no-points">Không áp dụng</span>
           </td>
           <td style="text-align: center">
             <span class="badge" :class="u.isLocked ? 'badge-locked' : 'badge-active'">
@@ -30,7 +30,7 @@
           </td>
           <td style="text-align: center">
             <div class="action-group">
-              <button class="btn-action points" @click="$emit('adjust-points', u)">
+              <button v-if="u.role !== 'ADMIN' && u.role !== 'ROLE_ADMIN'" class="btn-action points" @click="$emit('adjust-points', u)">
                 <ClassicIcon name="coin" size="sm" /> Point
               </button>
               <button v-if="u.username !== 'admin'" class="btn-action" :class="u.isLocked ? 'unlock' : 'lock'" @click="$emit('toggle-lock', u)" :disabled="lockingId === u.id">
@@ -132,6 +132,11 @@ tr:hover td {
   background: #fef2f2;
   color: #dc2626;
   border: 1px solid #fecaca;
+}
+.admin-no-points {
+  color: var(--admin-muted, #9ca3af);
+  font-size: 12px;
+  font-style: italic;
 }
 .badge-points {
   background: #fae8ff;
