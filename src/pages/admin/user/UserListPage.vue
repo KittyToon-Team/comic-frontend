@@ -30,7 +30,49 @@
       :locking-id="lockingId"
       @toggle-role="handleToggleRole"
       @toggle-lock="handleToggleLock"
+      @adjust-points="openPointsModal"
     />
+
+    <!-- Adjust Points Modal -->
+    <div v-if="pointsModalUser" class="modal-overlay" @click.self="closePointsModal">
+      <div class="modal-card">
+        <h3>💎 Điều chỉnh Point</h3>
+        <p class="modal-subtitle">
+          Tài khoản: <strong>{{ pointsModalUser.username }}</strong>
+          (Hiện có: <strong>{{ (pointsModalUser.points ?? 0).toLocaleString("vi-VN") }} point</strong>)
+        </p>
+
+        <div class="modal-field">
+          <label for="adjustAmount">Số point (+ để cộng, - để trừ)</label>
+          <input
+            id="adjustAmount"
+            v-model.number="adjustForm.amount"
+            type="number"
+            step="1"
+            placeholder="Ví dụ: 50 hoặc -20"
+          />
+        </div>
+
+        <div class="modal-field">
+          <label for="adjustNote">Ghi chú (tùy chọn)</label>
+          <input
+            id="adjustNote"
+            v-model="adjustForm.note"
+            type="text"
+            placeholder="VD: Thưởng sự kiện, hoàn point..."
+          />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" @click="closePointsModal" :disabled="adjustingPoints">
+            Hủy
+          </button>
+          <button type="button" class="btn-save" @click="handleAdjustPoints" :disabled="adjustingPoints || !adjustForm.amount">
+            {{ adjustingPoints ? "Đang xử lý..." : "Xác nhận" }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -38,7 +80,7 @@
 import { ref, onMounted, watch } from "vue";
 import UserSearchBar from "../../../components/admin/users/UserSearchBar.vue";
 import UserTable from "../../../components/admin/users/UserTable.vue";
-import { getUsers, updateUserRole } from "../../../api/userApi";
+import { getUsers, updateUserRole, adjustUserPoints } from "../../../api/userApi";
 import api from "../../../api/axios";
 
 const users = ref([]);
@@ -47,6 +89,9 @@ const loading = ref(false);
 const errorMessage = ref("");
 const updatingId = ref(null);
 const lockingId = ref(null);
+const pointsModalUser = ref(null);
+const adjustingPoints = ref(false);
+const adjustForm = ref({ amount: 10, note: "" });
 const toast = ref(null);
 let debounceTimer = null;
 let toastTimer = null;
@@ -118,6 +163,40 @@ async function handleToggleLock(user) {
     showToast("error", err.response?.data?.message || "Không thể thực hiện thao tác này.");
   } finally {
     lockingId.value = null;
+  }
+}
+
+function openPointsModal(user) {
+  pointsModalUser.value = user;
+  adjustForm.value = { amount: 10, note: "" };
+}
+
+function closePointsModal() {
+  pointsModalUser.value = null;
+}
+
+async function handleAdjustPoints() {
+  const user = pointsModalUser.value;
+  if (!user) return;
+  const amount = Math.trunc(Number(adjustForm.value.amount));
+  if (!amount) {
+    showToast("error", "Số point điều chỉnh phải khác 0.");
+    return;
+  }
+
+  adjustingPoints.value = true;
+  try {
+    const res = await adjustUserPoints(user.id, amount, adjustForm.value.note);
+    const idx = users.value.findIndex((u) => u.id === user.id);
+    if (idx !== -1) {
+      users.value[idx].points = res.data.points;
+    }
+    showToast("success", res.data.message || "Cập nhật point thành công!");
+    closePointsModal();
+  } catch (err) {
+    showToast("error", err.response?.data?.message || "Không thể điều chỉnh point.");
+  } finally {
+    adjustingPoints.value = false;
   }
 }
 
@@ -210,5 +289,100 @@ onMounted(fetchUsers);
   to {
     transform: rotate(360deg);
   }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(51, 18, 31, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #f5c6dc;
+  box-shadow: 0 20px 40px rgba(162, 28, 175, 0.16);
+}
+
+.modal-card h3 {
+  margin: 0 0 8px;
+  color: #a21caf;
+  font-size: 20px;
+}
+
+.modal-subtitle {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #4c1d32;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.modal-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9f1239;
+}
+
+.modal-field input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #f5c6dc;
+  background: #fff5fb;
+  font-size: 14px;
+  color: #33121f;
+  outline: none;
+}
+
+.modal-field input:focus {
+  border-color: #d946ef;
+  background: #fff;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-cancel,
+.btn-save {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-cancel {
+  background: #fff1f2;
+  color: #9d174d;
+  border: 1px solid #fbcfe8;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #d946ef 0%, #f472b6 100%);
+  color: #fff;
+}
+
+.btn-save:disabled,
+.btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 </style>

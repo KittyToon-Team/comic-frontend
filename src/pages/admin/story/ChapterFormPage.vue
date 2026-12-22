@@ -34,11 +34,24 @@
 
         <div class="form-group">
           <label for="accessType">Quyền truy cập đọc</label>
-          <select id="accessType" v-model.number="form.accessType">
+          <select id="accessType" v-model.number="form.accessType" @change="handleAccessTypeChange">
             <option :value="0">🔓 Public (Miễn phí)</option>
             <option :value="1">🔒 Cần đăng nhập tài khoản</option>
             <option :value="2">💎 Trả phí (PAID)</option>
           </select>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Giá mở khóa (point)</label>
+          <input
+            id="price"
+            v-model.number="form.price"
+            type="number"
+            min="0"
+            step="1"
+            @input="handlePriceInput"
+          />
+          <span class="label-desc" style="margin-top: 4px; margin-bottom: 0;">0 = miễn phí.</span>
         </div>
       </div>
 
@@ -152,13 +165,7 @@ import {
   updateChapter,
 } from "../../../api/chapterApi";
 import { uploadMultipleFiles } from "../../../api/uploadApi";
-
-const resolveImageUrl = (url) => {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  if (url.startsWith('/')) return `http://localhost:8080${url}`;
-  return `http://localhost:8080/${url}`;
-};
+import { resolveImageUrl } from "../../../api/axios";
 
 const props = defineProps({
   id: { type: [String, Number], default: null },
@@ -183,7 +190,27 @@ const form = reactive({
   chapterNumber: nextChapterSuggest ? Number(nextChapterSuggest) : 1,
   title: "",
   accessType: 0,
+  price: 0,
 });
+
+function handleAccessTypeChange() {
+  if (form.accessType !== 2) {
+    form.price = 0;
+  } else if (!form.price || form.price <= 0) {
+    form.price = 10;
+  }
+}
+
+function handlePriceInput() {
+  if (form.price < 0 || Number.isNaN(form.price)) {
+    form.price = 0;
+  }
+  if (form.price > 0) {
+    form.accessType = 2;
+  } else if (form.accessType === 2) {
+    form.accessType = 0;
+  }
+}
 
 function formatFileSize(bytes) {
   if (bytes === 0) return "0 Bytes";
@@ -232,6 +259,7 @@ onMounted(async () => {
       form.chapterNumber = data.chapterNumber;
       form.title = data.title;
       form.accessType = data.accessType != null ? data.accessType : 0;
+      form.price = data.price != null ? Number(data.price) : 0;
 
       if (data.images && data.images.length > 0) {
         for (const img of data.images) {
@@ -290,6 +318,7 @@ async function handleSubmit() {
       ...form,
       storyId: form.storyId || currentStoryId.value,
       chapterNumber: parseFloat(form.chapterNumber),
+      price: Math.max(0, Math.floor(Number(form.price || 0))),
       imageUrls: imageUrls,
     };
 

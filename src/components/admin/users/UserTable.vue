@@ -8,9 +8,10 @@
           <th>Tên hiển thị</th>
           <th>Email</th>
           <th style="width: 130px">Ngày tạo</th>
+          <th style="width: 110px; text-align: center">Point</th>
           <th style="width: 120px; text-align: center">Trạng thái</th>
           <th style="width: 160px; text-align: center">Vai trò</th>
-          <th style="width: 140px; text-align: center">Hành động</th>
+          <th style="width: 220px; text-align: center">Hành động</th>
         </tr>
       </thead>
       <tbody>
@@ -20,6 +21,9 @@
           <td>{{ u.displayName || "—" }}</td>
           <td>{{ u.email }}</td>
           <td>{{ formatDate(u.createdAt) }}</td>
+          <td style="text-align: center">
+            <span class="badge badge-points">💎 {{ (u.points ?? 0).toLocaleString("vi-VN") }}</span>
+          </td>
           <td style="text-align: center">
             <span class="badge" :class="u.isLocked ? 'badge-locked' : 'badge-active'">
                {{ u.isLocked ? 'Bị khóa' : 'Hoạt động' }}
@@ -34,14 +38,19 @@
             />
           </td>
           <td style="text-align: center">
-            <button v-if="u.username !== 'admin'" class="btn-action" :class="u.isLocked ? 'unlock' : 'lock'" @click="$emit('toggle-lock', u)" :disabled="lockingId === u.id">
-                {{ u.isLocked ? '🔓 Mở khóa' : '🔒 Khóa lại' }}
-            </button>
+            <div class="action-group">
+              <button class="btn-action points" @click="$emit('adjust-points', u)">
+                💎 Point
+              </button>
+              <button v-if="u.username !== 'admin'" class="btn-action" :class="u.isLocked ? 'unlock' : 'lock'" @click="$emit('toggle-lock', u)" :disabled="lockingId === u.id">
+                  {{ u.isLocked ? '🔓 Mở' : '🔒 Khóa' }}
+              </button>
+            </div>
           </td>
         </tr>
 
         <tr v-if="users.length === 0">
-          <td colspan="8" class="empty-state">
+          <td colspan="9" class="empty-state">
             <div class="empty-icon">👤</div>
             <p>Không tìm thấy tài khoản nào khớp với tìm kiếm hiện tại.</p>
           </td>
@@ -59,7 +68,7 @@ defineProps({
   updatingId: { type: [Number, String, null], default: null },
   lockingId: { type: [Number, String, null], default: null },
 });
-defineEmits(["toggle-role", "toggle-lock"]);
+defineEmits(["toggle-role", "toggle-lock", "adjust-points"]);
 
 function formatDate(value) {
   if (!value) return "—";
@@ -141,6 +150,27 @@ tr:hover td {
   background: #fef2f2;
   color: #dc2626;
   border: 1px solid #fecaca;
+}
+.badge-points {
+  background: #fae8ff;
+  color: #a21caf;
+  border: 1px solid #f0abfc;
+}
+
+.action-group {
+  display: inline-flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-action.points {
+  background: #fdf4ff;
+  color: #a21caf;
+  border: 1px solid #f0abfc;
+}
+.btn-action.points:hover:not(:disabled) {
+  background: #fae8ff;
 }
 
 .btn-action {

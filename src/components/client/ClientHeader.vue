@@ -20,6 +20,10 @@
           <button type="button" @click="goToLogin">Đăng nhập</button>
         </div>
         <div class="user-profile" v-if="currentUser">
+          <router-link :to="{ name: 'Topup' }" class="point-pill" title="Bấm để nạp thêm point">
+            <span class="point-icon">💎</span>
+            <span class="point-value">{{ walletStore.points.toLocaleString('vi-VN') }} pt</span>
+          </router-link>
           <router-link :to="{ name: 'Profile', params: { id: currentUser.id } }" class="avatar" style="text-decoration: none;">
             <Crown class="avatar-icon" />
           </router-link>
@@ -65,9 +69,11 @@ import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { Crown } from "lucide-vue-next";
 import api from "../../api/axios";
+import { useWalletStore } from "../../stores/wallet";
 import logoUrl from "../../images/Logo.png";
 
 const router = useRouter();
+const walletStore = useWalletStore();
 const currentUser = ref(null);
 const searchInput = ref(null);
 const searchQuery = ref('');
@@ -77,6 +83,7 @@ onMounted(async () => {
   const raw = localStorage.getItem("currentUser");
   if (raw) {
     currentUser.value = JSON.parse(raw);
+    walletStore.fetchBalance();
   }
   try {
     const res = await api.get("/categories");
@@ -93,6 +100,7 @@ const goToLogin = () => {
 const logout = () => {
   localStorage.removeItem("currentUser");
   currentUser.value = null;
+  walletStore.reset();
   router.push("/login");
 };
 
@@ -133,7 +141,7 @@ const handleSearch = () => {
 
 .header-inner {
   display: grid;
-  grid-template-columns: 260px 1fr 270px;
+  grid-template-columns: 260px 1fr auto;
   align-items: center;
   gap: 24px;
 }
@@ -225,6 +233,33 @@ const handleSearch = () => {
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
+}
+
+.point-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff0f6 0%, #fae8ff 100%);
+  border: 1px solid #f0abfc;
+  color: #a21caf;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(217, 70, 239, 0.14);
+  transition: all 0.2s ease;
+}
+
+.point-pill:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #fce7f3 0%, #f5d0fe 100%);
+  box-shadow: 0 6px 14px rgba(217, 70, 239, 0.22);
+}
+
+.point-icon {
+  font-size: 14px;
 }
 
 .user-profile .avatar {

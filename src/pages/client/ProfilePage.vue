@@ -11,7 +11,11 @@
           <div class="user-info">
             <h1>{{ user.displayName || user.username }}</h1>
             <p class="email">{{ user.email }}</p>
-            <span class="role-badge">{{ user.role === 'ADMIN' ? 'Quản trị viên' : 'Thành viên' }}</span>
+            <div class="user-badges">
+              <span class="role-badge">{{ user.role === 'ADMIN' ? 'Quản trị viên' : 'Thành viên' }}</span>
+              <span class="points-badge">💎 {{ walletStore.points.toLocaleString('vi-VN') }} point</span>
+              <router-link :to="{ name: 'Topup' }" class="topup-link">+ Nạp point</router-link>
+            </div>
           </div>
         </div>
       </div>
@@ -31,6 +35,13 @@
         >
           <Heart class="tab-icon" /> Truyện yêu thích
         </button>
+        <button 
+          class="tab-btn" 
+          :class="{ active: activeTab === 'transactions' }"
+          @click="activeTab = 'transactions'"
+        >
+          <Wallet class="tab-icon" /> Lịch sử giao dịch
+        </button>
       </div>
 
       <div class="tab-content">
@@ -46,7 +57,7 @@
           </div>
           <div v-for="item in history" :key="item.id" class="story-card" @click="goToStory(item.story?.id)">
             <div class="cover-wrapper">
-              <img v-if="item.story?.coverImageUrl" :src="item.story.coverImageUrl" :alt="item.story?.title" />
+              <img v-if="item.story?.coverImageUrl" :src="resolveImageUrl(item.story.coverImageUrl)" :alt="item.story?.title" />
               <div v-else class="no-cover">No Pic</div>
             </div>
             <div class="story-info">
@@ -64,12 +75,36 @@
           </div>
           <div v-for="item in favorites" :key="item.id" class="story-card" @click="goToStory(item.story?.id)">
             <div class="cover-wrapper">
-              <img v-if="item.story?.coverImageUrl" :src="item.story.coverImageUrl" :alt="item.story?.title" />
+              <img v-if="item.story?.coverImageUrl" :src="resolveImageUrl(item.story.coverImageUrl)" :alt="item.story?.title" />
               <div v-else class="no-cover">No Pic</div>
             </div>
             <div class="story-info">
               <h3>{{ item.story?.title || 'Truyện không tồn tại' }}</h3>
               <p class="time-ago">Đã thêm: {{ formatDate(item.createdAt) }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div v-else-if="activeTab === 'transactions'" class="transactions-box">
+          <div v-if="transactions.length === 0" class="empty-state">
+            Chưa có giao dịch point nào.
+          </div>
+          <div v-else class="tx-list">
+            <div v-for="tx in transactions" :key="tx.id" class="tx-item">
+              <div class="tx-left">
+                <span class="tx-type" :class="tx.amount >= 0 ? 'topup' : 'spend'">
+                  {{ tx.type === 'TOPUP' ? 'Nạp / Cộng' : 'Chi tiêu / Trừ' }}
+                </span>
+                <div class="tx-note">{{ tx.note || tx.ref || 'Giao dịch point' }}</div>
+                <div class="tx-meta">
+                  <span>{{ formatDate(tx.createdAt) }}</span>
+                  <span v-if="tx.ref"> • Mã: {{ tx.ref }}</span>
+                </div>
+              </div>
+              <div class="tx-amount" :class="tx.amount >= 0 ? 'positive' : 'negative'">
+                {{ tx.amount >= 0 ? `+${tx.amount}` : tx.amount }} pt
+              </div>
             </div>
           </div>
         </div>
@@ -83,18 +118,22 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { History, Heart } from 'lucide-vue-next';
-import api from '../../api/axios';
+import { History, Heart, Wallet } from 'lucide-vue-next';
+import api, { resolveImageUrl } from '../../api/axios';
+import { getWalletTransactions } from '../../api/walletApi';
+import { useWalletStore } from '../../stores/wallet';
 import ClientHeader from '../../components/client/ClientHeader.vue';
 import ClientFooter from '../../components/client/ClientFooter.vue';
 
 const route = useRoute();
 const router = useRouter();
+const walletStore = useWalletStore();
 
 const user = ref({});
 const activeTab = ref('history');
 const history = ref([]);
 const favorites = ref([]);
+const transactions = ref([]);
 const loading = ref(true);
 
 onMounted(async () => {
@@ -112,6 +151,7 @@ onMounted(async () => {
     user.value = { displayName: 'Người dùng ẩn danh', role: 'USER' };
   }
 
+  await walletStore.fetchBalance();
   await fetchData(userId);
 });
 
@@ -124,12 +164,14 @@ watch(() => route.query.tab, (newTab) => {
 const fetchData = async (userId) => {
   loading.value = true;
   try {
-    const [histRes, favRes] = await Promise.all([
+    const [histRes, favRes, txRes] = await Promise.all([
       api.get(`/users/${userId}/reading-history`),
-      api.get(`/users/${userId}/favorites`)
+      api.get(`/users/${userId}/favorites`),
+      getWalletTransactions().catch(() => ({ data: [] }))
     ]);
     history.value = histRes.data || [];
     favorites.value = favRes.data || [];
+    transactions.value = txRes.data || [];
   } catch (error) {
     console.error("Lỗi tải dữ liệu profile:", error);
   } finally {
@@ -216,6 +258,108 @@ const goToStory = (id) => {
   font-size: 12px;
   font-weight: 700;
   border: 1px solid #fbcfe8;
+}
+
+.user-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.points-badge {
+  background: #fdf4ff;
+  color: #a21caf;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #f0abfc;
+}
+
+.topup-link {
+  background: linear-gradient(135deg, #d946ef 0%, #f472b6 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.transactions-box {
+  background: #ffffff;
+  border: 1px solid #fce7f3;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.05);
+}
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff9fc;
+  border: 1px solid #fce7f3;
+}
+
+.tx-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tx-type {
+  display: inline-block;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tx-type.topup {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.tx-type.spend {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.tx-note {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4c1d32;
+}
+
+.tx-meta {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.tx-amount {
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tx-amount.positive {
+  color: #16a34a;
+}
+
+.tx-amount.negative {
+  color: #e11d48;
 }
 
 .tabs-container {

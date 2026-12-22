@@ -33,8 +33,9 @@
         <tr>
           <th style="width: 120px">Số chương</th>
           <th>Tiêu đề chương</th>
-          <th style="width: 160px">Quyền truy cập</th>
-          <th style="width: 140px">Lượt xem</th>
+          <th style="width: 170px">Quyền truy cập</th>
+          <th style="width: 120px">Giá (point)</th>
+          <th style="width: 130px">Lượt xem</th>
           <th style="width: 180px">Hành động</th>
         </tr>
         </thead>
@@ -43,9 +44,12 @@
           <td class="font-bold text-main">Chương {{ c.chapterNumber }}</td>
           <td class="font-semibold">{{ c.title || "(Không có tiêu đề)" }}</td>
           <td>
-              <span class="badge" :class="{ 'badge-public': c.accessType === 0, 'badge-private': c.accessType !== 0 }">
-                {{ c.accessType === 0 ? "🔓 Public" : "🔒 Cần đăng nhập" }}
-              </span>
+              <span v-if="c.price > 0" class="badge badge-paid">💎 Trả phí</span>
+              <span v-else-if="c.accessType === 1" class="badge badge-private">🔒 Cần đăng nhập</span>
+              <span v-else class="badge badge-public">🔓 Public</span>
+          </td>
+          <td class="font-semibold">
+            {{ c.price > 0 ? `${c.price} pt` : "Miễn phí" }}
           </td>
           <td class="view-count">👀 {{ c.viewCount?.toLocaleString() || 0 }}</td>
           <td class="actions">
@@ -61,7 +65,7 @@
           </td>
         </tr>
         <tr v-if="chapters.length === 0">
-          <td colspan="5" class="empty-state">
+          <td colspan="6" class="empty-state">
             <div class="empty-icon">📭</div>
             <p>Truyện này chưa có chương nào trong hệ thống.</p>
           </td>
@@ -230,6 +234,11 @@ tr:hover td {
   background: #fff1f2;
   color: #e11d48;
   border: 1px solid #fecdd3;
+}
+.badge-paid {
+  background: #fae8ff;
+  color: #a21caf;
+  border: 1px solid #f0abfc;
 }
 
 .view-count {

@@ -1,7 +1,16 @@
 import axios from "axios";
 
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/+$/, "");
+
+export function resolveImageUrl(url) {
+    if (!url) return "";
+    if (url.startsWith("http://") || url.startsWith("https://")) return url;
+    if (url.startsWith("/")) return `${API_BASE_URL}${url}`;
+    return `${API_BASE_URL}/${url}`;
+}
+
 const api = axios.create({
-    baseURL: "http://localhost:8080/api",
+    baseURL: `${API_BASE_URL}/api`,
 });
 
 api.interceptors.request.use(
@@ -29,7 +38,11 @@ api.interceptors.response.use(
             localStorage.removeItem("currentUser");
             const currentPath = window.location.pathname;
             // Chỉ chuyển hướng nếu đang ở route yêu cầu quyền đăng nhập
-            if (currentPath.startsWith("/admin") || currentPath.startsWith("/profile")) {
+            if (
+                currentPath.startsWith("/admin") ||
+                currentPath.startsWith("/profile") ||
+                currentPath.startsWith("/topup")
+            ) {
                 window.location.href = "/login";
             }
         }
