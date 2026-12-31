@@ -45,8 +45,7 @@
           {{ message }}
         </div>
 
-        <button type="submit" class="submit-btn" :disabled="loading || !email || !password">
-          {{ loading ? "Đang xử lý..." : "Đăng nhập" }}
+        <button type="submit" class="submit-btn" :disabled="loading || !email || !password"><ClassicIcon :name="loading ? 'refresh' : 'login'" size="sm" /> {{ loading ? "Đang xử lý..." : "Đăng nhập" }}
         </button>
 
         <button type="button" class="guest-btn" @click="handleGuestLogin" :disabled="loading">
