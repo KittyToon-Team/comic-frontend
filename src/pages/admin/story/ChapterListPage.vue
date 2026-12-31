@@ -7,8 +7,7 @@
         <h1>Danh sách chương</h1>
         <p class="subtitle">Theo dõi chương, quyền đọc và giá mở khóa bằng point.</p>
       </div>
-      <router-link :to="{ name: 'AdminChapterNew', params: { storyId }, query: { nextChapter } }" class="primary-btn">
-        <span>＋</span> Thêm chương mới
+      <router-link :to="{ name: 'AdminChapterNew', params: { storyId }, query: { nextChapter } }" class="primary-btn"><ClassicIcon name="plus" size="sm" /> Thêm chương mới
       </router-link>
     </header>
 
@@ -38,7 +37,7 @@
       <span class="state-icon">▤</span>
       <strong>{{ keyword ? "Không tìm thấy chương phù hợp" : "Truyện chưa có chương nào" }}</strong>
       <p>{{ keyword ? "Thử thay đổi từ khóa tìm kiếm." : "Tạo chương đầu tiên để bắt đầu đăng nội dung." }}</p>
-      <router-link v-if="!keyword" :to="{ name: 'AdminChapterNew', params: { storyId }, query: { nextChapter: 1 } }" class="primary-btn">＋ Tạo chương đầu tiên</router-link>
+      <router-link v-if="!keyword" :to="{ name: 'AdminChapterNew', params: { storyId }, query: { nextChapter: 1 } }" class="primary-btn"><ClassicIcon name="plus" size="sm" /> Tạo chương đầu tiên</router-link>
     </div>
     <div v-else class="table-card">
       <div class="table-heading"><div><strong>Nội dung truyện</strong><span>{{ filteredChapters.length }} chương</span></div><span class="sort-note">Mới nhất trước</span></div>
