@@ -282,4 +282,38 @@ watch(() => props.id, (newId) => fetchChapter(newId));
 .btn-back-story{display:inline-flex;align-items:center;padding:12px 17px;border:1px solid #65517b;border-radius:11px;color:#e2d0f4;text-decoration:none;font-size:12px;font-weight:700}.btn-back-story:hover{background:#ffffff0b}
 .images-container{overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:260px;border:1px solid #332a40;border-radius:14px;background:#08070b}.empty-images{color:#a99bb9}.comic-page{display:block;width:100%;max-width:900px;height:auto;object-fit:contain;margin:0;padding:0}
 @media(max-width:600px){.main-content{width:calc(100% - 20px);padding:16px 0 38px}.chapter-header{padding:18px 14px}.nav-buttons{gap:8px}.nav-btn{padding:10px 7px;font-size:11px}.lock-banner{padding:27px 16px}.lock-actions{width:100%;flex-direction:column}.btn-login-prompt,.btn-unlock-prompt,.btn-topup-prompt,.btn-back-story{width:100%;box-sizing:border-box;justify-content:center}.wallet-status-box{font-size:12px}}
+
+/* Reader uses a calm warm-lavender canvas in both themes. */
+:global(html[data-theme="light"]) .chapter-reader-page { background:#F5F2F9 !important; color:#423B50 !important; }
+:global(html[data-theme="light"]) .chapter-header { background:#FFFFFF !important; border-color:#E8E3F0 !important; box-shadow:0 8px 24px rgba(65,53,88,.06) !important; }
+:global(html[data-theme="light"]) .breadcrumb { color:#81788F !important; }
+:global(html[data-theme="light"]) .breadcrumb a { color:#78669F !important; }
+:global(html[data-theme="light"]) .chapter-title { color:#514460 !important; }
+:global(html[data-theme="light"]) .nav-btn { background:#FFFFFF !important; color:#78669F !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .nav-btn:hover:not(:disabled) { background:#F0ECF6 !important; border-color:#BFB1D5 !important; }
+:global(html[data-theme="light"]) .images-container { background:#EAE6F0 !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .lock-banner,
+:global(html[data-theme="light"]) .paid-banner { background:#FFFFFF !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .lock-title { color:#514460 !important; }
+:global(html[data-theme="light"]) .lock-desc { color:#746B82 !important; }
+:global(html[data-theme="light"]) .lock-icon { background:#F0ECF6 !important; color:#78669F !important; }
+:global(html[data-theme="light"]) .wallet-status-box { background:#F7F4FA !important; color:#514960 !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .wallet-status-box strong { color:#6F5E91 !important; }
+:global(html[data-theme="light"]) .btn-login-prompt,
+:global(html[data-theme="light"]) .btn-unlock-prompt { background:#8976B5 !important; box-shadow:none !important; }
+:global(html[data-theme="light"]) .btn-topup-prompt { background:#A58DBE !important; box-shadow:none !important; }
+:global(html[data-theme="light"]) .btn-back-story { color:#78669F !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="dark"]) .chapter-reader-page { background:#1D1A26 !important; color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .chapter-header { background:#282333 !important; border-color:#40394E !important; }
+:global(html[data-theme="dark"]) .chapter-title { color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .nav-btn { background:#302A3C !important; color:#D6C8EB !important; border-color:#514762 !important; }
+:global(html[data-theme="dark"]) .images-container { background:#15131B !important; border-color:#40394E !important; }
+:global(html[data-theme="dark"]) .lock-banner,
+:global(html[data-theme="dark"]) .paid-banner { background:#282333 !important; border-color:#514762 !important; }
+:global(html[data-theme="dark"]) .lock-title { color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .lock-desc { color:#B6AFC2 !important; }
+:global(html[data-theme="dark"]) .btn-login-prompt,
+:global(html[data-theme="dark"]) .btn-unlock-prompt { background:#8976B5 !important; }
+:global(html[data-theme="dark"]) .btn-topup-prompt { background:#A58DBE !important; }
+
 </style>
