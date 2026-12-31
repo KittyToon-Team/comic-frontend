@@ -107,6 +107,7 @@ import { reactive, ref, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { getStory, createStory, updateStory, getCategories} from "../../../api/storyApi";
 import { uploadSingleFile } from "../../../api/uploadApi";
+import { resolveImageUrl } from "../../../api/axios";
 
 const props = defineProps({
   id: { type: [String, Number], default: null },
@@ -190,12 +191,6 @@ const handleCoverUpload = async (event) => {
   }
 };
 
-const resolveImageUrl = (url) => {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  if (url.startsWith('/')) return `http://localhost:8080${url}`;
-  return `http://localhost:8080/${url}`;
-};
 </script>
 
 <style scoped>

@@ -111,7 +111,7 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import api from "../../api/axios";
+import api, { resolveImageUrl } from "../../api/axios";
 import ClientHeader from "../../components/client/ClientHeader.vue";
 import ClientFooter from "../../components/client/ClientFooter.vue";
 import logoUrl from "../../images/Logo.png";
@@ -123,13 +123,6 @@ const categories = ref([]);
 const allStories = ref([]);
 const loading = ref(true);
 const currentUser = ref(null);
-
-const resolveImageUrl = (url) => {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  if (url.startsWith('/')) return `http://localhost:8080${url}`;
-  return `http://localhost:8080/${url}`;
-};
 
 onMounted(async () => {
   const raw = localStorage.getItem("currentUser");
