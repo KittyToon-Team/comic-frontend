@@ -60,9 +60,9 @@ import DashboardStats from "../../components/admin/DashboardStats.vue";
   color: var(--text-main, #352a45);
   background: var(--surface, #fff);
   border: 1px solid var(--line, #f5c6dc);
-  border-radius: 16px;
+  border-radius: 7px;
   padding: 24px;
-  box-shadow: 0 8px 24px rgba(45, 20, 48, .07);
+  box-shadow: 0 2px 8px rgba(35, 27, 49, .04);
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 
@@ -96,7 +96,7 @@ import DashboardStats from "../../components/admin/DashboardStats.vue";
   min-height: 46px;
   padding: 12px 20px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 5px;
   text-decoration: none;
   font-weight: 650;
   font-size: 14px;
@@ -109,9 +109,9 @@ import DashboardStats from "../../components/admin/DashboardStats.vue";
 }
 
 .action-btn.primary {
-  background: linear-gradient(135deg, #c83fe0 0%, #e85eae 100%);
+  background: #76658f;
   color: #fff;
-  box-shadow: 0 5px 16px rgba(207, 67, 190, .2);
+  box-shadow: none;
 }
 
 .action-btn.secondary {
