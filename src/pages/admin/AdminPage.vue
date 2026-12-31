@@ -1,12 +1,18 @@
 <template>
-  <div class="admin-layout">
-    <AdminNavigation />
+  <div class="admin-layout" :class="{ 'sidebar-collapsed': sidebarCollapsed, 'mobile-nav-open': mobileNavOpen }">
+    <AdminNavigation :collapsed="sidebarCollapsed" @navigate="mobileNavOpen = false" />
+    <button v-if="mobileNavOpen" class="sidebar-backdrop" type="button" aria-label="Đóng menu" @click="mobileNavOpen = false"></button>
     <main class="main-area">
       <header class="topbar">
-        <div class="breadcrumb">
+        <div class="topbar-left">
+          <button class="hamburger-btn" type="button" aria-label="Mở hoặc thu gọn menu" :aria-expanded="mobileNavOpen" @click="toggleNavigation">
+            <ClassicIcon :name="mobileNavOpen ? 'close' : 'menu'" />
+          </button>
+          <div class="breadcrumb">
           <span class="section-label">KITTYTOON</span>
           <span class="separator">/</span>
           <span class="section-current">Quản trị hệ thống</span>
+          </div>
         </div>
 
         <div class="account-area">
@@ -51,6 +57,12 @@ import AdminNavigation from "./AdminNavigation.vue";
 
 const router = useRouter();
 const menuOpen = ref(false);
+const sidebarCollapsed = ref(false);
+const mobileNavOpen = ref(false);
+function toggleNavigation() {
+  if (window.matchMedia("(max-width: 768px)").matches) mobileNavOpen.value = !mobileNavOpen.value;
+  else sidebarCollapsed.value = !sidebarCollapsed.value;
+}
 const currentUser = computed(() => {
   try {
     const raw = localStorage.getItem("currentUser");
@@ -72,7 +84,7 @@ function handleLogout() {
 </script>
 
 <style scoped>
-.admin-layout {
+.admin-layout { position:relative;
   display: flex;
   min-height: 100vh;
   background: #f7f6fa;
@@ -99,6 +111,11 @@ function handleLogout() {
   z-index: 5;
 }
 
+.topbar-left { display:flex; align-items:center; gap:18px; min-width:0; }
+.hamburger-btn { display:grid; place-items:center; width:36px; height:36px; flex:0 0 36px; border:1px solid #e8e2f0; background:#fff; color:#665583; cursor:pointer; }
+.hamburger-btn:hover { background:#f5f2f8; }
+.hamburger-btn :deep(svg) { width:18px; height:18px; }
+.sidebar-backdrop { display:none; }
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -192,7 +209,17 @@ function handleLogout() {
   min-width: 0;
   padding: 24px 32px;
 }
+@media (min-width: 769px) {
+  .sidebar-collapsed :deep(.sidebar) { flex-basis:72px; width:72px; padding-left:8px; padding-right:8px; }
+  .sidebar-collapsed :deep(.brand) { justify-content:center; padding-left:0; padding-right:0; font-size:0; }
+  .sidebar-collapsed :deep(.brand small), .sidebar-collapsed :deep(.nav-caption), .sidebar-collapsed :deep(.menu a span) { display:none; }
+  .sidebar-collapsed :deep(.menu a) { justify-content:center; padding:0; border-left:0; }
+}
 @media (max-width: 768px) {
+  .topbar-left { gap:10px; }
+  .sidebar-backdrop { display:block; position:fixed; inset:0; z-index:19; border:0; background:rgba(25,20,32,.42); }
+  :deep(.sidebar) { position:fixed; z-index:20; inset:0 auto 0 0; width:260px !important; min-height:100vh; transform:translateX(-105%); transition:transform .2s ease; box-shadow:12px 0 32px rgba(25,20,32,.14); }
+  .mobile-nav-open :deep(.sidebar) { transform:translateX(0); }
   .topbar { height: 60px; padding: 0 14px; }
   .breadcrumb { gap: 6px; }
   .section-label { display: none; }
