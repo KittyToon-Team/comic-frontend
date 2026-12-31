@@ -45,10 +45,10 @@
               :disabled="unlocking"
               @click="handleUnlock"
             >
-              <ClassicIcon name="lock" size="sm" /> {{ unlocking ? "Đang mở khóa..." : `Mở khóa bằng ${paywall.price} point` }}
+              <ClassicIcon name="lock" size="sm" /> <ClassicIcon :name="unlocking ? 'refresh' : 'lock'" size="sm" /> {{ unlocking ? "Đang mở khóa..." : `Mở khóa bằng ${paywall.price} point` }}
             </button>
             <button v-else class="btn-topup-prompt" @click="router.push({ name: 'Topup', query: { returnTo: route.fullPath } })">
-              <ClassicIcon name="wallet" size="sm" /> Nạp thêm point
+              <ClassicIcon name="wallet" size="sm" /> <ClassicIcon name="wallet" size="sm" /> Nạp thêm point
             </button>
 
             <router-link
@@ -94,7 +94,7 @@
             </p>
             <div class="lock-actions">
               <button v-if="!isLoggedIn" class="btn-login-prompt" @click="router.push('/login')">
-                Đăng nhập ngay
+                <ClassicIcon name="login" size="sm" /> Đăng nhập ngay
               </button>
             </div>
           </div>
