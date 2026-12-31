@@ -29,7 +29,7 @@
       <section class="form-section">
         <div class="section-heading"><span class="section-number">02</span><div><h2>Ảnh nội dung</h2><p>Thêm ảnh theo thứ tự hiển thị trong trình đọc truyện.</p></div></div>
         <input ref="fileInput" class="hidden-input" type="file" accept="image/*" multiple @change="handleFileSelect" />
-        <button type="button" class="drop-zone" @click="fileInput?.click()">
+        <button type="button" class="drop-zone" @click="fileInput?.click()"><ClassicIcon name="upload" size="sm" />
           <span class="upload-symbol">↑</span><strong>Chọn ảnh từ thiết bị</strong><small>Hỗ trợ JPG, PNG, WEBP · Tối đa 20 MB mỗi ảnh</small>
         </button>
         <div v-if="uploadedFiles.length" class="image-toolbar"><strong>{{ uploadedFiles.length }} ảnh trong chương</strong><small>Dùng mũi tên để sắp xếp thứ tự đọc.</small></div>
@@ -37,7 +37,7 @@
           <article v-for="(item, index) in uploadedFiles" :key="item.key" class="image-card">
             <div class="image-preview"><img :src="item.preview" :alt="`Trang ${index + 1}`" /><span>TRANG {{ index + 1 }}</span></div>
             <div class="image-meta"><strong>{{ item.name }}</strong><small>{{ item.file ? formatFileSize(item.size) : "Ảnh đã lưu" }}</small></div>
-            <div class="image-actions"><button type="button" :disabled="index === 0" @click="moveImage(index, -1)" title="Đưa lên trước">↑</button><button type="button" :disabled="index === uploadedFiles.length - 1" @click="moveImage(index, 1)" title="Đưa xuống sau">↓</button><button type="button" class="remove-image" @click="removeFile(index)" title="Xóa ảnh">×</button></div>
+            <div class="image-actions"><button type="button" :disabled="index === 0" @click="moveImage(index, -1)" title="Đưa lên trước"><ClassicIcon name="arrow-left" size="sm" /></button><button type="button" :disabled="index === uploadedFiles.length - 1" @click="moveImage(index, 1)" title="Đưa xuống sau"><ClassicIcon name="arrow-right" size="sm" /></button><button type="button" class="remove-image" @click="removeFile(index)" title="Xóa ảnh"><ClassicIcon name="trash" size="sm" /></button></div>
           </article>
         </div>
         <div v-else class="no-images">Chưa có ảnh nào. Hãy thêm ít nhất một ảnh để lưu chương.</div>
@@ -45,8 +45,8 @@
 
       <div v-if="errorMessage" class="error-alert"><ClassicIcon name="alert" /> {{ errorMessage }}</div>
       <footer class="form-footer">
-        <router-link v-if="currentStoryId" :to="{ name: 'AdminChapterList', params: { storyId: currentStoryId } }" class="cancel-btn">Hủy</router-link>
-        <button type="submit" class="save-btn" :disabled="submitting || loading">{{ submitting ? "Đang lưu..." : isEdit ? "Lưu thay đổi" : "Tạo chương" }}</button>
+        <router-link v-if="currentStoryId" :to="{ name: 'AdminChapterList', params: { storyId: currentStoryId } }" class="cancel-btn"><ClassicIcon name="close" size="sm" /> Hủy</router-link>
+        <button type="submit" class="save-btn" :disabled="submitting || loading"><ClassicIcon :name="submitting ? 'refresh' : 'check'" size="sm" /> {{ submitting ? "Đang lưu..." : isEdit ? "Lưu thay đổi" : "Tạo chương" }}</button>
       </footer>
     </form>
   </section>
