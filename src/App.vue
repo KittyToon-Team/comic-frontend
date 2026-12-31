@@ -36,7 +36,7 @@ import { ref, reactive, watch } from "vue";
 import { loadDisplaySettings, saveDisplaySettings } from "./utils/displaySettings";
 
 const panelOpen = ref(false);
-const display = reactive(loadDisplaySettings());
+const display = reactive({ brightness: 100, warmth: 0 });
 watch(display, () => saveDisplaySettings(display));
 
 function resetDisplay() {
@@ -89,7 +89,7 @@ body {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--theme-toggle-border, #edc6df);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--theme-toggle-bg, #fff);
   color: var(--theme-toggle-text, #8f287b);
   box-shadow: 0 5px 22px rgba(45, 20, 48, .16);
@@ -110,18 +110,18 @@ body {
   gap: 8px;
   padding: 14px;
   border: 1px solid var(--theme-toggle-border, #edc6df);
-  border-radius: 14px;
+  border-radius: 5px;
   background: var(--theme-toggle-bg, #fff);
   color: var(--theme-toggle-text, #8f287b);
   box-shadow: 0 8px 26px rgba(45, 20, 48, .22);
   font-size: 13px;
 }
-.display-panel button { font: inherit; cursor: pointer; border-radius: 8px; padding: 8px; border: 1px solid var(--theme-toggle-border, #edc6df); background: transparent; color: inherit; }
+.display-panel button { font: inherit; cursor: pointer; border-radius: 4px; padding: 8px; border: 1px solid var(--theme-toggle-border, #edc6df); background: transparent; color: inherit; }
 .display-panel input { width: 100%; accent-color: #8976b5; }
 .mode-row { display: flex; gap: 8px; }
 .mode-row button { flex: 1; }
 .display-panel .mode-row button.active { background: #8976b5; border-color: #8976b5; color: #fff; }
-.screen-layer { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }
+.screen-layer { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
 .dim-layer { background: #000; }
 .warm-layer { background: #ff9d3c; mix-blend-mode: multiply; }
 .theme-toggle:hover { transform: translateY(-2px); }
