@@ -14,7 +14,7 @@
             <div class="user-badges">
               <span class="role-badge">{{ user.role === 'ADMIN' ? 'Quản trị viên' : 'Thành viên' }}</span>
               <span v-if="!isAdmin" class="points-badge"><ClassicIcon name="coin" size="sm" /> {{ walletStore.points.toLocaleString('vi-VN') }} point</span>
-              <router-link v-if="!isAdmin" :to="{ name: 'Topup' }" class="topup-link">+ Nạp point</router-link>
+              <router-link v-if="!isAdmin" :to="{ name: 'Topup' }" class="topup-link"><ClassicIcon name="wallet" size="sm" /> Nạp point</router-link>
             </div>
           </div>
         </div>
@@ -26,28 +26,28 @@
           :class="{ active: activeTab === 'history' }"
           @click="activeTab = 'history'"
         >
-          <History class="tab-icon" /> Lịch sử đọc
+          <ClassicIcon name="calendar" class="tab-icon" /> Lịch sử đọc
         </button>
         <button 
           class="tab-btn" 
           :class="{ active: activeTab === 'favorites' }"
           @click="activeTab = 'favorites'"
         >
-          <Heart class="tab-icon" /> Truyện yêu thích
+          <ClassicIcon name="heart" class="tab-icon" /> Truyện yêu thích
         </button>
         <button v-if="!isAdmin"
           class="tab-btn" 
           :class="{ active: activeTab === 'transactions' }"
           @click="activeTab = 'transactions'"
         >
-          <Wallet class="tab-icon" /> Lịch sử giao dịch
+          <ClassicIcon name="wallet" class="tab-icon" /> Lịch sử giao dịch
         </button>
         <button v-if="isOwnProfile"
           class="tab-btn"
           :class="{ active: activeTab === 'password' }"
           @click="activeTab = 'password'"
         >
-          Đổi mật khẩu
+          <ClassicIcon name="key" size="sm" /> Đổi mật khẩu
         </button>
       </div>
 
@@ -73,7 +73,7 @@
               <h3>{{ item.story?.title || 'Truyện không tồn tại' }}</h3>
               <p class="chapter-info" v-if="item.chapter">Đang đọc: Chương {{ item.chapter.chapterNumber }}</p>
               <p class="time-ago">Đọc lúc: {{ formatDate(item.lastReadAt) }}</p>
-              <router-link v-if="item.chapter" :to="`/doc/${item.chapter.id}`" class="continue-link" @click.stop>Đọc tiếp →</router-link>
+              <router-link v-if="item.chapter" :to="`/doc/${item.chapter.id}`" class="continue-link" @click.stop><ClassicIcon name="book" size="sm" /> Đọc tiếp</router-link>
             </div>
           </div>
         </div>
