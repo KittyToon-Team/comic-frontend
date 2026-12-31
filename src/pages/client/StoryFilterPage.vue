@@ -6,9 +6,14 @@
       <div class="container">
         
         <div class="filter-header">
-          <h2>Danh sách truyện</h2>
+          <h2>{{ selectedAuthor ? `Truyện của ${selectedAuthor}` : selectedSort === 'hot' ? 'Bảng xếp hạng' : 'Danh sách truyện' }}</h2>
           
           <div class="filter-controls">
+            <div class="control-group">
+              <label for="searchFilter">Tìm kiếm:</label>
+              <input id="searchFilter" v-model.trim="keyword" type="search" placeholder="Tên truyện hoặc tác giả" />
+            </div>
+
             <div class="control-group">
               <label for="categoryFilter">Thể loại:</label>
               <select id="categoryFilter" v-model="selectedCategory" @change="updateRoute">
@@ -42,13 +47,13 @@
         </div>
 
         <div v-else class="grid-layout">
-          <div v-for="story in displayedStories" :key="story.id" class="story-card" @click="goToStory(story.id)">
+          <div v-for="(story, index) in displayedStories" :key="story.id" class="story-card" @click="goToStory(story.id)">
             <div class="cover-wrapper">
-              <img v-if="story.coverImageUrl" :src="story.coverImageUrl" :alt="story.title" />
+              <img v-if="story.coverImageUrl" :src="resolveImageUrl(story.coverImageUrl)" :alt="story.title" />
               <div v-else class="no-cover">No Pic</div>
             </div>
             <div class="story-info">
-              <h3>{{ story.title }}</h3>
+              <h3><span v-if="selectedSort === 'hot'">#{{ index + 1 }} </span>{{ story.title }}</h3>
               <div class="category-badges">
                 <span v-for="cat in story.categories" :key="cat.id" class="cat-badge">
                   {{ cat.name }}
@@ -71,7 +76,7 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import api from '../../api/axios';
+import api, { resolveImageUrl } from '../../api/axios';
 import ClientHeader from '../../components/client/ClientHeader.vue';
 import ClientFooter from '../../components/client/ClientFooter.vue';
 
@@ -84,6 +89,8 @@ const loading = ref(true);
 
 const selectedCategory = ref('');
 const selectedSort = ref('new');
+const keyword = ref('');
+const selectedAuthor = ref('');
 
 const fetchInitialData = async () => {
   loading.value = true;
@@ -102,6 +109,8 @@ const fetchInitialData = async () => {
 };
 
 const applyRouteQueries = () => {
+  selectedAuthor.value = String(route.query.author || '');
+
   if (route.query.cat) {
     selectedCategory.value = Number(route.query.cat);
   } else {
@@ -128,6 +137,7 @@ const updateRoute = () => {
   const query = {};
   if (selectedCategory.value) query.cat = selectedCategory.value;
   if (selectedSort.value !== 'new') query.sort = selectedSort.value;
+  if (selectedAuthor.value) query.author = selectedAuthor.value;
   
   router.push({ name: 'StoryFilter', query });
 };
@@ -135,6 +145,8 @@ const updateRoute = () => {
 const resetFilters = () => {
   selectedCategory.value = '';
   selectedSort.value = 'new';
+  keyword.value = '';
+  selectedAuthor.value = '';
   updateRoute();
 };
 
@@ -144,6 +156,15 @@ const displayedStories = computed(() => {
   // Lọc theo thể loại
   if (selectedCategory.value) {
     result = result.filter(s => s.categories && s.categories.some(c => c.id === selectedCategory.value));
+  }
+
+  if (selectedAuthor.value) {
+    result = result.filter(s => s.author === selectedAuthor.value);
+  }
+
+  if (keyword.value) {
+    const q = keyword.value.toLocaleLowerCase('vi');
+    result = result.filter(s => `${s.title || ''} ${s.author || ''}`.toLocaleLowerCase('vi').includes(q));
   }
 
   // Sắp xếp
@@ -169,6 +190,7 @@ const goToStory = (id) => {
 </script>
 
 <style scoped>
+#searchFilter { padding: 9px 12px; border-radius: 10px; border: 1px solid #c9a4d8; background: transparent; color: inherit; }
 .filter-page-wrapper {
   min-height: 100vh;
   display: flex;

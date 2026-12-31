@@ -2,6 +2,7 @@
   <div class="dashboard">
     <DashboardHeader />
     <DashboardStats />
+    <TopStories />
     <div class="dashboard-content">
       <section class="quick-actions">
         <h3><ClassicIcon name="rocket" /> Hành Động Nhanh</h3>
@@ -36,6 +37,7 @@
 <script setup>
 import DashboardHeader from "../../components/admin/DashboardHeader.vue";
 import DashboardStats from "../../components/admin/DashboardStats.vue";
+import TopStories from "../../components/admin/TopStories.vue";
 </script>
 
 <style scoped>

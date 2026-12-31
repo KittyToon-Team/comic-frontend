@@ -70,7 +70,7 @@
             </router-link>
           </div>
         </div>
-        <router-link :to="{ name: 'StoryFilter', query: { sort: 'hot' } }">Truyện hot</router-link>
+        <router-link :to="{ name: 'StoryFilter', query: { sort: 'hot' } }">Xếp hạng</router-link>
         <router-link :to="{ name: 'StoryFilter', query: { sort: 'new' } }">Truyện mới</router-link>
       </div>
     </nav>

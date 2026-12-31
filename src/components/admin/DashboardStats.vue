@@ -23,22 +23,20 @@ const loading = ref(true);
 
 onMounted(async () => {
   try {
-    const [storiesRes, catsRes] = await Promise.all([
-      api.get("/admin/stories"),
+    const [statsRes, catsRes] = await Promise.all([
+      api.get("/admin/stats"),
       api.get("/admin/categories")
     ]);
-    
-    const stories = storiesRes.data || [];
+
+    const data = statsRes.data || {};
     const categories = catsRes.data || [];
-    
-    const totalViews = stories.reduce((sum, story) => sum + (story.viewCount || 0), 0);
 
     stats.value = [
       {
         id: 1,
         icon: "books",
         label: "Tổng Truyện",
-        value: stories.length.toString(),
+        value: String(data.stories ?? 0),
         bgColor: "#fff0f6",
       },
       {
@@ -51,17 +49,19 @@ onMounted(async () => {
       {
         id: 3,
         icon: "users",
-        label: "Lượt Truy Cập",
-        value: totalViews.toString(),
+        label: "Lượt Đọc",
+        value: String(data.views ?? 0),
         bgColor: "#dbeafe",
       },
       {
         id: 4,
         icon: "comment",
         label: "Bình Luận",
-        value: "0",
+        value: String(data.comments ?? 0),
         bgColor: "#e9d5ff",
       },
+      { id: 5, icon: "user", label: "Người Dùng", value: String(data.users ?? 0), bgColor: "#dcfce7" },
+      { id: 6, icon: "books", label: "Tổng Chương", value: String(data.chapters ?? 0), bgColor: "#ffedd5" },
     ];
   } catch (err) {
     console.error("Lỗi khi tải thống kê", err);

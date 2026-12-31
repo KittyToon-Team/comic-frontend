@@ -139,6 +139,7 @@ import { unlockChapter } from "../../api/walletApi";
 import { useWalletStore } from "../../stores/wallet";
 import ClientHeader from "../../components/client/ClientHeader.vue";
 import ClientFooter from "../../components/client/ClientFooter.vue";
+import { markChapterRead } from "../../utils/readMarks";
 
 const props = defineProps({
   id: { type: [String, Number], required: true },
@@ -192,6 +193,7 @@ async function fetchChapter(id) {
     chapter.value = res.data;
 
     if (chapter.value.hasAccess) {
+      markChapterRead(id);
       saveReadingHistory(chapter.value.storyId, id);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });

@@ -31,7 +31,9 @@
       @toggle-role="handleToggleRole"
       @toggle-lock="handleToggleLock"
       @adjust-points="openPointsModal"
+      @view="(u) => (viewingId = u.id)"
     />
+    <UserDetailModal v-if="viewingId" :user-id="viewingId" @close="viewingId = null" />
 
     <!-- Adjust Points Modal -->
     <div v-if="pointsModalUser" class="modal-overlay" @click.self="closePointsModal">
@@ -82,8 +84,10 @@ import UserSearchBar from "../../../components/admin/users/UserSearchBar.vue";
 import UserTable from "../../../components/admin/users/UserTable.vue";
 import { getUsers, updateUserRole, adjustUserPoints } from "../../../api/userApi";
 import api from "../../../api/axios";
+import UserDetailModal from "../../../components/admin/users/UserDetailModal.vue";
 
 const users = ref([]);
+const viewingId = ref(null);
 const keyword = ref("");
 const loading = ref(false);
 const errorMessage = ref("");

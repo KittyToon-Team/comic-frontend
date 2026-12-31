@@ -30,6 +30,7 @@
           </td>
           <td style="text-align: center">
             <div class="action-group">
+              <button class="btn-action" @click="$emit('view', u)">Xem</button>
               <button v-if="u.role !== 'ADMIN' && u.role !== 'ROLE_ADMIN'" class="btn-action points" @click="$emit('adjust-points', u)">
                 <ClassicIcon name="coin" size="sm" /> Point
               </button>
@@ -56,7 +57,7 @@ defineProps({
   users: { type: Array, required: true },
   lockingId: { type: [Number, String, null], default: null },
 });
-defineEmits(["toggle-lock", "adjust-points"]);
+defineEmits(["toggle-lock", "adjust-points", "view"]);
 
 function formatDate(value) {
   if (!value) return "—";

@@ -37,6 +37,7 @@
           <th>Tên truyện</th>
           <th>Thể loại</th>
           <th>Tác giả</th>
+          <th>Lượt đọc</th>
           <th style="width: 140px; text-align: center">Trạng thái</th> <th style="width: 220px; text-align: center">Hành động</th>  </tr>
         </thead>
         <tbody>
@@ -63,10 +64,13 @@
 
           <td>{{ s.author }}</td>
 
+          <td>{{ (s.viewCount || 0).toLocaleString("vi-VN") }}</td>
+
           <td style="text-align: center">
             <span :class="['badge', s.status === 'Hoàn thành' ? 'badge-done' : 'badge-active']">
               {{ s.status || 'Đang ra' }}
             </span>
+            <div v-if="s.hiddenByAdmin">(Đang ẩn)</div>
           </td>
 
           <td>
@@ -79,6 +83,10 @@
                 <ClassicIcon name="books" size="sm" /> Chương
               </router-link>
 
+              <button class="btn-action edit" @click="toggleHidden(s)">
+                {{ s.hiddenByAdmin ? "Hiện" : "Ẩn" }}
+              </button>
+
               <button class="btn-action delete" @click="handleDelete(s.id)">
                 <ClassicIcon name="trash" size="sm" /> Xóa
               </button>
@@ -87,7 +95,7 @@
         </tr>
 
         <tr v-if="stories.length === 0">
-          <td colspan="7" class="empty-state">
+          <td colspan="8" class="empty-state">
             <div class="empty-icon"><ClassicIcon name="books" size="xl" /></div>
             <p>Chưa có bộ truyện nào khớp với tìm kiếm hiện tại.</p>
           </td>
@@ -101,6 +109,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { getStories, deleteStory } from "../../../api/storyApi";
+import api from "../../../api/axios";
 
 const stories = ref([]);
 const keyword = ref("");
@@ -145,6 +154,15 @@ async function fetchStories() {
 function onSearch() {
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(fetchStories, 300);
+}
+
+async function toggleHidden(story) {
+  try {
+    const res = await api.put(`/admin/stories/${story.id}/toggle-visibility`);
+    story.hiddenByAdmin = res.data.hiddenByAdmin;
+  } catch (err) {
+    alert(err.response?.data?.message || "Không thể thay đổi trạng thái hiển thị.");
+  }
 }
 
 async function handleDelete(id) {

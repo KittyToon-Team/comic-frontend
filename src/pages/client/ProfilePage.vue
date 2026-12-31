@@ -42,6 +42,13 @@
         >
           <Wallet class="tab-icon" /> Lịch sử giao dịch
         </button>
+        <button v-if="isOwnProfile"
+          class="tab-btn"
+          :class="{ active: activeTab === 'password' }"
+          @click="activeTab = 'password'"
+        >
+          Đổi mật khẩu
+        </button>
       </div>
 
       <div class="tab-content">
@@ -49,6 +56,8 @@
           <div class="spinner"></div>
           <p>Đang tải dữ liệu...</p>
         </div>
+
+        <ChangePasswordForm v-else-if="activeTab === 'password' && isOwnProfile" />
 
         <!-- History Tab -->
         <div v-else-if="activeTab === 'history'" class="grid-layout">
@@ -64,6 +73,7 @@
               <h3>{{ item.story?.title || 'Truyện không tồn tại' }}</h3>
               <p class="chapter-info" v-if="item.chapter">Đang đọc: Chương {{ item.chapter.chapterNumber }}</p>
               <p class="time-ago">Đọc lúc: {{ formatDate(item.lastReadAt) }}</p>
+              <router-link v-if="item.chapter" :to="`/doc/${item.chapter.id}`" class="continue-link" @click.stop>Đọc tiếp →</router-link>
             </div>
           </div>
         </div>
@@ -124,6 +134,7 @@ import { getWalletTransactions } from '../../api/walletApi';
 import { useWalletStore } from '../../stores/wallet';
 import ClientHeader from '../../components/client/ClientHeader.vue';
 import ClientFooter from '../../components/client/ClientFooter.vue';
+import ChangePasswordForm from '../../components/client/ChangePasswordForm.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -131,6 +142,7 @@ const walletStore = useWalletStore();
 const isAdmin = computed(() => ["ADMIN", "ROLE_ADMIN"].includes(user.value?.role));
 
 const user = ref({});
+const isOwnProfile = ref(false);
 const activeTab = ref('history');
 const history = ref([]);
 const favorites = ref([]);
@@ -148,6 +160,7 @@ onMounted(async () => {
   const localUser = JSON.parse(localStorage.getItem('currentUser'));
   if (localUser && localUser.id == userId) {
     user.value = localUser;
+    isOwnProfile.value = true;
   } else {
     user.value = { displayName: 'Người dùng ẩn danh', role: 'USER' };
   }
@@ -197,6 +210,7 @@ const goToStory = (id) => {
 </script>
 
 <style scoped>
+.continue-link { display: inline-block; margin-top: 8px; font-weight: 700; color: #c026d3; text-decoration: none; }
 .profile-page-wrapper {
   min-height: 100vh;
   display: flex;
