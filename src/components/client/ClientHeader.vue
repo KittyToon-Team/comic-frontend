@@ -450,4 +450,42 @@ const goToProfileTab = (tab) => {
 :global([data-theme="dark"]) .account-dropdown > a:hover, :global([data-theme="dark"]) .account-dropdown > button:hover { background: #45304d; color: #ff9de5; }
 :global([data-theme="dark"]) .account-dropdown .dropdown-logout { border-top-color: #4a354f; color: #ff9aaf; }
 
+
+/* Header palette refresh */
+:global(html[data-theme="light"]) .site-header { background:#FFFFFF !important; box-shadow:0 5px 22px rgba(65,53,88,.07) !important; }
+:global(html[data-theme="light"]) .top-header { background:#FFFFFF !important; }
+:global(html[data-theme="light"]) .brand-logo { background:linear-gradient(135deg,#F1EDF7,#E8E0F1) !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .brand-text strong,
+:global(html[data-theme="light"]) .account-trigger-info strong { color:#78669F !important; }
+:global(html[data-theme="light"]) .brand-text span,
+:global(html[data-theme="light"]) .account-hint { color:#81788F !important; }
+:global(html[data-theme="light"]) .search-box { background:#F8F7FC !important; border-color:#E3DCEC !important; }
+:global(html[data-theme="light"]) .search-box input { color:#423B50 !important; }
+:global(html[data-theme="light"]) .search-box button { background:#8976B5 !important; color:#fff !important; }
+:global(html[data-theme="light"]) .account-hint button { color:#6F5E91 !important; background:#F1EDF7 !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .point-pill { background:#F1EDF7 !important; border-color:#DED7E9 !important; color:#6F5E91 !important; box-shadow:none !important; }
+:global(html[data-theme="light"]) .user-profile .avatar { background:#8976B5 !important; border-color:#E8E1F0 !important; box-shadow:none !important; }
+:global(html[data-theme="light"]) .main-nav { background:#8976B5 !important; }
+:global(html[data-theme="light"]) .nav-inner a { color:#FFFFFF !important; }
+:global(html[data-theme="light"]) .nav-inner a:hover,
+:global(html[data-theme="light"]) .dropdown:hover .dropbtn { background:rgba(255,255,255,.17) !important; }
+:global(html[data-theme="light"]) .dropdown-content { background:#FFFFFF !important; border-color:#E8E3F0 !important; box-shadow:0 12px 28px rgba(65,53,88,.12) !important; }
+:global(html[data-theme="light"]) .dropdown-content a { color:#514960 !important; }
+:global(html[data-theme="light"]) .dropdown-content a:hover { background:#F4F1F8 !important; }
+:global(html[data-theme="light"]) .account-dropdown { background:#FFFFFF !important; border-color:#E8E3F0 !important; }
+:global(html[data-theme="light"]) .account-dropdown > a,
+:global(html[data-theme="light"]) .account-dropdown > button { color:#514960 !important; }
+:global(html[data-theme="light"]) .account-dropdown > a:hover,
+:global(html[data-theme="light"]) .account-dropdown > button:hover { background:#F4F1F8 !important; color:#78669F !important; }
+:global(html[data-theme="dark"]) .site-header,
+:global(html[data-theme="dark"]) .top-header { background:#282333 !important; }
+:global(html[data-theme="dark"]) .brand-text strong,
+:global(html[data-theme="dark"]) .account-trigger-info strong { color:#D6C8EB !important; }
+:global(html[data-theme="dark"]) .brand-text span,
+:global(html[data-theme="dark"]) .account-hint { color:#B6AFC2 !important; }
+:global(html[data-theme="dark"]) .main-nav { background:#514762 !important; }
+:global(html[data-theme="dark"]) .search-box { background:#302A3C !important; border-color:#514762 !important; }
+:global(html[data-theme="dark"]) .search-box input { color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .search-box button { background:#8976B5 !important; }
+
 </style>
