@@ -6,7 +6,7 @@
         <p class="subtitle">Cấu hình danh mục thể loại truyện (Nhiều - Nhiều) hiển thị ngoài trang chủ.</p>
       </div>
       <button class="btn-primary" @click="openAddModal"><ClassicIcon name="plus" size="sm" />
-        + Thêm thể loại mới
+        Thêm thể loại mới
       </button>
     </div>
 
@@ -33,11 +33,9 @@
           </td>
           <td>
             <div class="actions">
-              <button class="btn-action edit" @click="openEditModal(cat)"><ClassicIcon name="edit" size="sm" />
-                <ClassicIcon name="edit" size="sm" /> Sửa
+              <button class="btn-action edit" @click="openEditModal(cat)"><ClassicIcon name="edit" size="sm" /> Sửa
               </button>
-              <button class="btn-action" :class="cat.isHidden ? 'show' : 'hide'" @click="toggleVisibility(cat)"><ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" />
-                <ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" /> {{ cat.isHidden ? "Hiện" : "Ẩn" }}
+              <button class="btn-action" :class="cat.isHidden ? 'show' : 'hide'" @click="toggleVisibility(cat)"><ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" /> {{ cat.isHidden ? "Hiện" : "Ẩn" }}
               </button>
               <button class="btn-action remove" @click="deleteCategory(cat)"><ClassicIcon name="trash" size="sm" /> Xóa</button>
             </div>
@@ -191,6 +189,34 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.page-shell { padding:28px; background:#f5f4f7; min-height:calc(100vh - 68px); color:#302b38; }
+.header-section { align-items:center; border-bottom:1px solid #e5e1e9; padding-bottom:18px; margin-bottom:24px; }
+.title-block h2 { color:#302b38; font-size:25px; letter-spacing:-.3px; }
+.title-block .subtitle { color:#777180; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:#796895; border-radius:4px; box-shadow:none; padding:11px 16px; }
+.btn-primary:hover { background:#66547f; opacity:1; }
+.table-responsive { border:1px solid #e5e1e9; border-radius:5px; box-shadow:0 2px 8px rgba(35,29,44,.045); }
+th { background:#f0edf4; color:#51465f; border-bottom:1px solid #e5e1e9; }
+td { color:#45404b; border-bottom:1px solid #eeebf1; }
+tr:hover td { background:#faf9fb; }
+.actions { gap:6px; flex-wrap:wrap; }
+.btn-action { border-radius:3px; padding:7px 9px; gap:5px; box-shadow:none; }
+.btn-action.edit { background:#eeeaf4; color:#66547f; }
+.btn-action.edit:hover { background:#e2dceb; }
+.btn-action.show { background:#eaf3ed; color:#397c5b; }
+.btn-action.hide,.btn-action.remove { background:#f8ecee; color:#a94e5b; }
+.badge { border-radius:3px; }
+.badge-public { background:#eaf3ed; color:#397c5b; border-color:#cfe3d5; }
+.badge-private { background:#f8ecee; color:#a94e5b; border-color:#ead0d5; }
+.modal-overlay { background:rgba(24,20,30,.48); backdrop-filter:none; }
+.modal-box { border-radius:5px; border-color:#e5e1e9; box-shadow:0 12px 36px rgba(24,20,30,.18); }
+.form-group input,.form-group textarea { border-radius:4px; background:#fff; border-color:#dcd7e2; color:#302b38; }
+.form-group input:focus,.form-group textarea:focus { border-color:#796895; box-shadow:0 0 0 2px rgba(121,104,149,.12); }
+.btn-cancel,.btn-submit { border-radius:4px; box-shadow:none; }
+.btn-submit { background:#796895; }
+.btn-submit:hover { background:#66547f; opacity:1; }
+@media (max-width:900px) { .page-shell { padding:18px; } .table-responsive { overflow-x:auto; } }
+
 
 .page-shell {
   padding: 32px;
