@@ -85,7 +85,7 @@
           </div>
           <div v-for="item in favorites" :key="item.id" class="story-card" @click="goToStory(item.story?.id)">
             <div class="cover-wrapper">
-              <img v-if="item.story?.coverImageUrl" :src="resolveImageUrl(item.story.coverImageUrl)" :alt="item.story?.title" />
+              <img v-if="item.story?.coverImageUrl" :src="resolveImageUrl(item.story.coverImageUrl)" :alt="item.story?.title" @error="$event.target.style.display = 'none'" />
               <div v-else class="no-cover">No Pic</div>
             </div>
             <div class="story-info">
@@ -274,4 +274,27 @@ const goToStory = (id) => {
   .user-info h1 { font-size:18px; }
   .tx-item { align-items:flex-start; }
 }
+
+:global(html[data-theme="dark"]) .profile-page-wrapper,
+:global(html[data-theme="dark"]) .profile-page { background:#1d1a24 !important; }
+:global(html[data-theme="dark"]) .profile-header,
+:global(html[data-theme="dark"]) .tabs-container,
+:global(html[data-theme="dark"]) .story-card,
+:global(html[data-theme="dark"]) .transactions-box,
+:global(html[data-theme="dark"]) .empty-state { background:#282430 !important; border-color:#484150 !important; color:#eeeaf2 !important; }
+:global(html[data-theme="dark"]) .profile-header { border-left-color:#b7a6d1 !important; }
+:global(html[data-theme="dark"]) .user-info h1,
+:global(html[data-theme="dark"]) .story-info h3,
+:global(html[data-theme="dark"]) .tx-note { color:#eeeaf2 !important; }
+:global(html[data-theme="dark"]) .user-info .email,
+:global(html[data-theme="dark"]) .time-ago,
+:global(html[data-theme="dark"]) .tx-meta { color:#b8b1c1 !important; }
+:global(html[data-theme="dark"]) .role-badge,
+:global(html[data-theme="dark"]) .points-badge,
+:global(html[data-theme="dark"]) .tab-btn:hover,
+:global(html[data-theme="dark"]) .tab-btn.active { background:#393146 !important; color:#d7c9e8 !important; border-color:#514762 !important; }
+:global(html[data-theme="dark"]) .tab-btn { color:#c0bac8 !important; }
+:global(html[data-theme="dark"]) .cover-wrapper { background:#302b38 !important; border-color:#484150 !important; }
+:global(html[data-theme="dark"]) .tx-item { background:#302b38 !important; border-color:#484150 !important; }
+:global(html[data-theme="dark"]) .password-panel { background:#282430 !important; border-color:#484150 !important; }
 </style>
