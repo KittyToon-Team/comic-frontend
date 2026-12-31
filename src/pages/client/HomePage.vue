@@ -20,7 +20,7 @@
         >
           {{ category.name }}
         </button>
-        <button v-if="route.query.category" type="button" class="clear-btn" @click="filterByCategory(null)">Xóa lọc</button>
+        <button v-if="route.query.category" type="button" class="clear-btn" @click="filterByCategory(null)"><ClassicIcon name="close" size="sm" /> Xóa lọc</button>
       </section>
 
       <section class="layout-grid">
@@ -52,7 +52,7 @@
                 </div>
               </div>
 
-              <button type="button" class="chapter-btn" @click="goToStoryDetail(story.id)">
+              <button type="button" class="chapter-btn" @click="goToStoryDetail(story.id)"><ClassicIcon name="book" size="sm" /> 
                 Đọc ngay
               </button>
             </article>
@@ -69,7 +69,7 @@
             <p>
               Đăng nhập để lưu lịch sử đọc, truyện theo dõi và nhận thông báo chương mới.
             </p>
-            <button type="button" @click="goToLogin">Vào tủ truyện</button>
+            <button type="button" @click="goToLogin"><ClassicIcon name="login" size="sm" /> Vào tủ truyện</button>
           </div>
 
           <div class="side-card ranking-card">
