@@ -6,7 +6,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="hamburger-btn" type="button" aria-label="Mở hoặc thu gọn menu" :aria-expanded="mobileNavOpen || !sidebarCollapsed" @click="toggleNavigation">
-            <span class="hamburger-glyph" aria-hidden="true">{{ mobileNavOpen ? "×" : "☰" }}</span>
+            <ClassicIcon :name="mobileNavOpen ? 'close' : 'menu'" size="lg" />
           </button>
           <div class="breadcrumb">
           <span class="section-label">KITTYTOON</span>
@@ -17,7 +17,7 @@
 
         <div class="account-area">
           <button class="account-trigger" type="button" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen">
-            <span class="account-avatar">{{ userInitial }}</span>
+            <span class="account-avatar"><ClassicIcon name="user" size="sm" /></span>
             <span class="account-copy">
               <strong>{{ currentUser?.displayName || currentUser?.username || 'Quản trị viên' }}</strong>
               <small>Quản trị viên</small>
