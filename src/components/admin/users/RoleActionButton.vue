@@ -4,7 +4,7 @@
     class="role-locked"
     title="Tài khoản admin duy nhất của hệ thống, không thể thay đổi"
   >
-    🔒 Admin (cố định)
+    <ClassicIcon name="lock" /> Admin (cố định)
   </span>
   <button
     v-else
@@ -14,7 +14,7 @@
     @click="$emit('toggle')"
   >
     <span v-if="updating" class="spinner-sm"></span>
-    <template v-else>{{ isAdmin ? "👑 Admin — hạ xuống User" : "👤 User — nâng lên Admin" }}</template>
+    <template v-else><ClassicIcon :name="isAdmin ? 'crown' : 'user'" /> {{ isAdmin ? "Admin — hạ xuống User" : "User — nâng lên Admin" }}</template>
   </button>
 </template>
 

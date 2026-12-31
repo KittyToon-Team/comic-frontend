@@ -25,7 +25,7 @@
       <span class="spinner"></span> Đang tải danh sách truyện...
     </div>
     <div v-else-if="errorMessage" class="status-message error">
-      ⚠️ {{ errorMessage }}
+      <ClassicIcon name="alert" /> {{ errorMessage }}
     </div>
 
     <div v-else class="table-responsive">
@@ -72,15 +72,15 @@
           <td>
             <div class="actions">
               <router-link :to="{ name: 'AdminStoryEdit', params: { id: s.id } }" class="btn-action edit">
-                ✏️ Sửa
+                <ClassicIcon name="edit" size="sm" /> Sửa
               </router-link>
 
               <router-link :to="{ name: 'AdminChapterList', params: { storyId: s.id } }" class="btn-action chapter">
-                📚 Chương
+                <ClassicIcon name="books" size="sm" /> Chương
               </router-link>
 
               <button class="btn-action delete" @click="handleDelete(s.id)">
-                🗑️ Xóa
+                <ClassicIcon name="trash" size="sm" /> Xóa
               </button>
             </div>
           </td>
@@ -88,7 +88,7 @@
 
         <tr v-if="stories.length === 0">
           <td colspan="7" class="empty-state">
-            <div class="empty-icon">📚</div>
+            <div class="empty-icon"><ClassicIcon name="books" size="xl" /></div>
             <p>Chưa có bộ truyện nào khớp với tìm kiếm hiện tại.</p>
           </td>
         </tr>
@@ -115,8 +115,28 @@ async function fetchStories() {
     const res = await getStories(keyword.value);
     stories.value = res.data;
   } catch (err) {
-    errorMessage.value =
-        err.response?.data?.message || "Không thể tải được danh sách truyện từ hệ thống.";
+    console.error("GET /api/admin/stories failed:", err);
+
+    const status = err.response?.status;
+    const data = err.response?.data;
+    const serverMessage =
+      (typeof data === "string" ? data : data?.message || data?.error || data?.detail);
+
+    if (status === 401) {
+      errorMessage.value = "Phiên đăng nhập đã hết hạn. Vui lòng đăng xuất và đăng nhập lại.";
+    } else if (status === 403) {
+      errorMessage.value = "Tài khoản hiện tại không có quyền ADMIN để xem danh sách truyện (HTTP 403).";
+    } else if (status === 404) {
+      errorMessage.value = "Backend không tìm thấy API GET /api/admin/stories (HTTP 404).";
+    } else if (status >= 500) {
+      errorMessage.value = serverMessage
+        ? `Backend lỗi (${status}): ${serverMessage}`
+        : `Backend gặp lỗi nội bộ (HTTP ${status}). Xem terminal chạy Spring Boot để biết lỗi SQL/JPA cụ thể.`;
+    } else if (!err.response) {
+      errorMessage.value = "Không nhận được phản hồi từ backend. Kiểm tra backend và proxy Vite.";
+    } else {
+      errorMessage.value = serverMessage || `Không tải được danh sách truyện (HTTP ${status || "không rõ"}).`;
+    }
   } finally {
     loading.value = false;
   }

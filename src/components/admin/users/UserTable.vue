@@ -8,9 +8,9 @@
           <th>Tên hiển thị</th>
           <th>Email</th>
           <th style="width: 130px">Ngày tạo</th>
+          <th style="width: 110px; text-align: center">Point</th>
           <th style="width: 120px; text-align: center">Trạng thái</th>
-          <th style="width: 160px; text-align: center">Vai trò</th>
-          <th style="width: 140px; text-align: center">Hành động</th>
+          <th style="width: 220px; text-align: center">Hành động</th>
         </tr>
       </thead>
       <tbody>
@@ -21,28 +21,28 @@
           <td>{{ u.email }}</td>
           <td>{{ formatDate(u.createdAt) }}</td>
           <td style="text-align: center">
+            <span v-if="u.role !== 'ADMIN' && u.role !== 'ROLE_ADMIN'" class="badge badge-points"><ClassicIcon name="coin" size="sm" /> {{ (u.points ?? 0).toLocaleString("vi-VN") }}</span><span v-else class="admin-no-points">Không áp dụng</span>
+          </td>
+          <td style="text-align: center">
             <span class="badge" :class="u.isLocked ? 'badge-locked' : 'badge-active'">
                {{ u.isLocked ? 'Bị khóa' : 'Hoạt động' }}
             </span>
           </td>
           <td style="text-align: center">
-            <RoleActionButton
-              :role="u.role"
-              :username="u.username"
-              :updating="updatingId === u.id"
-              @toggle="$emit('toggle-role', u)"
-            />
-          </td>
-          <td style="text-align: center">
-            <button v-if="u.username !== 'admin'" class="btn-action" :class="u.isLocked ? 'unlock' : 'lock'" @click="$emit('toggle-lock', u)" :disabled="lockingId === u.id">
-                {{ u.isLocked ? '🔓 Mở khóa' : '🔒 Khóa lại' }}
-            </button>
+            <div class="action-group">
+              <button v-if="u.role !== 'ADMIN' && u.role !== 'ROLE_ADMIN'" class="btn-action points" @click="$emit('adjust-points', u)">
+                <ClassicIcon name="coin" size="sm" /> Point
+              </button>
+              <button v-if="u.username !== 'admin'" class="btn-action" :class="u.isLocked ? 'unlock' : 'lock'" @click="$emit('toggle-lock', u)" :disabled="lockingId === u.id">
+                  <ClassicIcon :name="u.isLocked ? 'unlock' : 'lock'" size="sm" /> {{ u.isLocked ? "Mở" : "Khóa" }}
+              </button>
+            </div>
           </td>
         </tr>
 
         <tr v-if="users.length === 0">
           <td colspan="8" class="empty-state">
-            <div class="empty-icon">👤</div>
+            <div class="empty-icon"><ClassicIcon name="user" size="xl" /></div>
             <p>Không tìm thấy tài khoản nào khớp với tìm kiếm hiện tại.</p>
           </td>
         </tr>
@@ -52,14 +52,11 @@
 </template>
 
 <script setup>
-import RoleActionButton from "./RoleActionButton.vue";
-
 defineProps({
   users: { type: Array, required: true },
-  updatingId: { type: [Number, String, null], default: null },
   lockingId: { type: [Number, String, null], default: null },
 });
-defineEmits(["toggle-role", "toggle-lock"]);
+defineEmits(["toggle-lock", "adjust-points"]);
 
 function formatDate(value) {
   if (!value) return "—";
@@ -69,10 +66,10 @@ function formatDate(value) {
 
 <style scoped>
 .table-responsive {
-  background: #ffffff;
+  background: var(--admin-panel, #ffffff);
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(245, 184, 219, 0.5);
+  border: 1px solid var(--admin-border, rgba(245, 184, 219, 0.5));
   box-shadow: 0 10px 30px rgba(236, 72, 153, 0.04);
 }
 
@@ -82,42 +79,36 @@ table {
 }
 
 th {
-  background: #fff0f6;
-  color: #9f1239;
+  background: var(--admin-table-head, #fff0f6);
+  color: var(--admin-text, #9f1239);
   font-weight: 700;
   padding: 16px;
   font-size: 14px;
-  border-bottom: 1px solid #f5c6dc;
+  border-bottom: 1px solid var(--admin-border, #f5c6dc);
   text-align: left;
 }
 
 td {
   padding: 16px;
-  border-bottom: 1px solid #fff0f6;
-  color: #4c1d32;
+  border-bottom: 1px solid var(--admin-border, #fff0f6);
+  color: var(--admin-text, #4c1d32);
   font-size: 14px;
   text-align: left;
   vertical-align: middle;
 }
 
 tr:hover td {
-  background: #fff9fc;
+  background: var(--admin-row-hover, #fff9fc);
 }
 
-.font-bold {
-  font-weight: 700;
-}
-.font-semibold {
-  font-weight: 600;
-}
-.text-main {
-  color: #a21caf;
-}
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.text-main { color: var(--admin-accent, #a21caf); }
 
 .empty-state {
   text-align: center !important;
   padding: 60px 20px !important;
-  color: #933f83;
+  color: var(--admin-muted, #933f83);
 }
 
 .empty-icon {
@@ -142,6 +133,30 @@ tr:hover td {
   color: #dc2626;
   border: 1px solid #fecaca;
 }
+.admin-no-points {
+  color: var(--admin-muted, #9ca3af);
+  font-size: 12px;
+  font-style: italic;
+}
+.badge-points {
+  background: #fae8ff;
+  color: #a21caf;
+  border: 1px solid #f0abfc;
+}
+
+.action-group {
+  display: inline-flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-action.points {
+  background: #fdf4ff;
+  color: #a21caf;
+  border: 1px solid #f0abfc;
+}
+.btn-action.points:hover:not(:disabled) { background: #fae8ff; }
 
 .btn-action {
   padding: 6px 12px;
