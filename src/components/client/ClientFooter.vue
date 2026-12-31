@@ -128,4 +128,25 @@ import logoUrl from "../../images/Logo.png";
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer palette refresh */
+:global(html[data-theme="light"]) .site-footer { background:#F1EEF7 !important; border-top-color:#E3DCEC !important; }
+:global(html[data-theme="light"]) .footer-brand img { background:#E8E1F0 !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .footer-brand strong { color:#78669F !important; }
+:global(html[data-theme="light"]) .footer-about p,
+:global(html[data-theme="light"]) .footer-social p,
+:global(html[data-theme="light"]) .footer-links a,
+:global(html[data-theme="light"]) .footer-social h3 { color:#514960 !important; }
+:global(html[data-theme="light"]) .footer-links a { border-bottom-color:#E3DCEC !important; }
+:global(html[data-theme="light"]) .footer-links a:hover { color:#8976B5 !important; }
+:global(html[data-theme="light"]) .social-row button { background:#FFFFFF !important; border-color:#DED7E9 !important; color:#78669F !important; }
+:global(html[data-theme="dark"]) .site-footer { background:#282333 !important; border-top-color:#40394E !important; }
+:global(html[data-theme="dark"]) .footer-brand strong,
+:global(html[data-theme="dark"]) .footer-social h3 { color:#D6C8EB !important; }
+:global(html[data-theme="dark"]) .footer-about p,
+:global(html[data-theme="dark"]) .footer-social p,
+:global(html[data-theme="dark"]) .footer-links a { color:#C6BFD1 !important; }
+:global(html[data-theme="dark"]) .footer-links a { border-bottom-color:#40394E !important; }
+:global(html[data-theme="dark"]) .social-row button { background:#302A3C !important; border-color:#514762 !important; color:#D6C8EB !important; }
+
 </style>
