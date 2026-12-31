@@ -404,4 +404,78 @@ const goToStory = (id) => {
     flex: 1;
   }
 }
+
+/* Filter page layout refinement */
+.filter-header {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  align-items:stretch;
+  padding:24px 26px;
+  border-color:#E8E3F0;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(65,53,88,.06);
+}
+.filter-header h2 { color:#514960; font-size:23px; }
+.filter-controls {
+  display:grid;
+  grid-template-columns:minmax(220px,1.4fr) minmax(190px,1fr) minmax(190px,1fr);
+  gap:14px;
+  width:100%;
+}
+.control-group {
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:stretch;
+  gap:7px;
+  min-width:0;
+}
+.control-group label { color:#746B82; font-size:12px; font-weight:700; }
+.control-group input,
+.control-group select {
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  box-sizing:border-box;
+  border:1px solid #DED7E9;
+  border-radius:8px;
+  background-color:#F8F7FC;
+  color:#423B50;
+  font:inherit;
+  font-size:14px;
+}
+.control-group input { padding:10px 12px; }
+.control-group input:focus,
+.control-group select:focus { outline:2px solid #B7A8D0; outline-offset:1px; }
+.control-group select { padding:10px 34px 10px 12px; }
+.empty-state {
+  max-width:100%;
+  box-sizing:border-box;
+  border-color:#DED7E9;
+  border-radius:12px;
+  background:#FFFFFF;
+}
+.empty-state p { color:#746B82; }
+.btn-reset { background:#8976B5; border-radius:8px; }
+:global(html[data-theme="dark"]) .filter-page { background:#211D2B; }
+:global(html[data-theme="dark"]) .filter-header,
+:global(html[data-theme="dark"]) .story-card,
+:global(html[data-theme="dark"]) .empty-state { background:#282333; border-color:#40394E; }
+:global(html[data-theme="dark"]) .filter-header h2,
+:global(html[data-theme="dark"]) .story-info h3 { color:#E9E3F0; }
+:global(html[data-theme="dark"]) .control-group label,
+:global(html[data-theme="dark"]) .empty-state p { color:#B6AFC2; }
+:global(html[data-theme="dark"]) .control-group input,
+:global(html[data-theme="dark"]) .control-group select { background:#302A3C; border-color:#514762; color:#E9E3F0; }
+@media (max-width:900px) {
+  .filter-controls { grid-template-columns:1fr 1fr; }
+  .control-group:first-child { grid-column:1 / -1; }
+}
+@media (max-width:600px) {
+  .filter-page { padding:24px 0; }
+  .filter-header { padding:18px; }
+  .filter-controls { grid-template-columns:1fr; }
+  .control-group:first-child { grid-column:auto; }
+}
+
 </style>
