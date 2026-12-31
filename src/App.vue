@@ -33,7 +33,7 @@
 
 <script setup>
 import { ref, reactive, watch } from "vue";
-import { loadDisplaySettings, saveDisplaySettings } from "./utils/displaySettings";
+import { saveDisplaySettings } from "./utils/displaySettings";
 
 const panelOpen = ref(false);
 const display = reactive({ brightness: 100, warmth: 0 });
