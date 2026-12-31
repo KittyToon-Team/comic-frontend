@@ -9,7 +9,7 @@
     <label>Mật khẩu mới (ít nhất 6 ký tự)<input v-model="form.newPassword" type="password" autocomplete="new-password" minlength="6" required /></label>
     <label>Nhập lại mật khẩu mới<input v-model="form.confirmPassword" type="password" autocomplete="new-password" required /></label>
     <p v-if="message" :class="ok ? 'success' : 'fail'">{{ message }}</p>
-    <button type="submit" :disabled="saving">{{ saving ? "Đang lưu..." : "Đổi mật khẩu" }}</button>
+    <button type="submit" :disabled="saving"><ClassicIcon :name="saving ? 'refresh' : 'key'" size="sm" /> {{ saving ? "Đang lưu..." : "Đổi mật khẩu" }}</button>
     </form>
   </section>
 </template>
