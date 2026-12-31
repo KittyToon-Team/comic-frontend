@@ -28,15 +28,15 @@ onMounted(() => {
 
 <style scoped>
 .dashboard-header {
-  background: linear-gradient(135deg, #d946ef 0%, #f472b6 100%);
-  color: white;
-  padding: 32px 28px;
-  border-radius: 16px;
-  margin-bottom: 28px;
+  background: #76658f;
+  color: #fff;
+  padding: 25px 26px;
+  border-radius: 6px;
+  margin-bottom: 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+  border-left: 4px solid #b9a9d2;
 }
 
 .header-content h1 {
