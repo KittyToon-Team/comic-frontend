@@ -23,7 +23,7 @@
       <div class="auth-footer">
         <p>
           Đã nhớ lại mật khẩu?
-          <router-link :to="{ name: 'Login' }">Quay lại Đăng nhập</router-link>
+          <router-link :to="{ name: 'Login' }"><ClassicIcon name="arrow-left" size="sm" /> Quay lại Đăng nhập</router-link>
         </p>
       </div>
     </div>
