@@ -52,11 +52,11 @@
                 @click="readFirstChapter" 
                 :disabled="chapters.length === 0"
               >
-                {{ chapters.length > 0 ? 'Đọc truyện' : 'Chưa có chương' }}
+                <ClassicIcon name="book" size="sm" /> {{ chapters.length > 0 ? 'Đọc truyện' : 'Chưa có chương' }}
               </button>
               
               <button v-if="lastChapter" class="btn-primary read-btn" @click="goToChapter(lastChapter.id)">
-                Đọc tiếp chương {{ lastChapter.chapterNumber }}
+                <ClassicIcon name="book" size="sm" /> Đọc tiếp chương {{ lastChapter.chapterNumber }}
               </button>
 
               <button 
