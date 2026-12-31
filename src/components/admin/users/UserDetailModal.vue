@@ -38,10 +38,14 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(0, 0, 0, .5); }
-.card { width: min(92vw, 420px); padding: 24px; border-radius: 16px; background: var(--app-page-bg, #fff); color: var(--app-text, #352a45); }
-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
-dt { font-weight: 700; }
-dd { margin: 0; overflow-wrap: anywhere; }
-button { padding: 9px 16px; border: 0; border-radius: 10px; background: #c026d3; color: #fff; cursor: pointer; }
+.overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:16px; background:rgba(24,20,30,.58); }
+.card { width:min(92vw,440px); padding:24px; border:1px solid var(--admin-border,#e5e1e9); border-radius:6px; background:var(--admin-panel,#fff); color:var(--admin-text,#302b38); box-shadow:0 18px 50px rgba(0,0,0,.18); }
+.card h3 { margin:0 0 18px; padding-bottom:14px; border-bottom:1px solid var(--admin-line,#eeebf1); color:var(--admin-text,#302b38); font-size:18px; }
+.card p { color:var(--admin-muted,#777180); font-size:13px; }
+dl { display:grid; grid-template-columns:125px minmax(0,1fr); gap:0 14px; margin:0 0 20px; }
+dt,dd { padding:9px 0; border-bottom:1px solid var(--admin-line,#eeebf1); font-size:12px; line-height:1.45; }
+dt { color:var(--admin-muted,#777180); font-weight:600; }
+dd { margin:0; color:var(--admin-text,#302b38); font-weight:600; overflow-wrap:anywhere; }
+button { min-height:34px; padding:7px 16px; border:1px solid #796895; border-radius:4px; background:#796895; color:#fff; font-size:12px; font-weight:650; cursor:pointer; }
+button:hover { background:#66547f; }
 </style>
