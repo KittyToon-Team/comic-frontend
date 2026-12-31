@@ -15,8 +15,7 @@ export function resolveImageUrl(url) {
 }
 
 const api = axios.create({
-    baseURL: API_BASE_URL ? `${API_BASE_URL}/api` : "/api",
-    timeout: 15000,
+    baseURL: "/api",
 });
 
 api.interceptors.request.use(

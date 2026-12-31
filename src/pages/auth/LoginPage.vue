@@ -114,24 +114,20 @@ const handleSubmit = async () => {
     }
   } catch (error) {
     isError.value = true;
-    const status = error.response?.status;
-    const serverMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      error.response?.data?.detail;
 
-    if (status === 400 || status === 401 || status === 403) {
-      message.value = serverMessage || "Thông tin đăng nhập không hợp lệ hoặc tài khoản không được phép truy cập.";
-    } else if (status === 404) {
-      message.value = "Không tìm thấy API đăng nhập (/api/login). Hãy kiểm tra phiên bản backend.";
-    } else if (status >= 500) {
-      message.value = serverMessage || `Máy chủ gặp lỗi (${status}). Hãy kiểm tra log backend và kết nối cơ sở dữ liệu.`;
-    } else if (error.code === "ECONNABORTED") {
-      message.value = "Máy chủ phản hồi quá lâu. Hãy kiểm tra backend và cơ sở dữ liệu.";
-    } else if (!error.response) {
-      message.value = "Không kết nối được backend tại cổng 8080. Hãy khởi động Spring Boot và kiểm tra SQL Server.";
+    if (error.response) {
+      const status = error.response.status;
+      message.value =
+        error.response.data?.message ||
+        (status === 401
+          ? "Sai email hoặc mật khẩu."
+          : status === 403
+            ? "Tài khoản không có quyền thực hiện thao tác này."
+            : "Máy chủ gặp lỗi khi xử lý đăng nhập. Vui lòng thử lại.");
+    } else if (error.code === "ERR_NETWORK") {
+      message.value = "Không thể kết nối tới máy chủ. Hãy kiểm tra backend và cấu hình API.";
     } else {
-      message.value = serverMessage || "Đăng nhập thất bại. Vui lòng thử lại.";
+      message.value = "Đã xảy ra lỗi khi đăng nhập. Vui lòng thử lại.";
     }
 
   } finally {
