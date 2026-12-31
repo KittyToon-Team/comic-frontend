@@ -32,7 +32,7 @@
         </div>
         <div v-if="pendingOrder?.status === 'PAID' && returnToChapter" class="return-banner">
           <div><strong>Point đã được cộng vào ví!</strong><small>Bạn có thể quay lại chương vừa chọn để tiếp tục đọc.</small></div>
-          <button type="button" @click="router.push(returnToChapter)">Quay lại chương <ClassicIcon name="arrow-right" /></button>
+          <button type="button" @click="router.push(returnToChapter)"><ClassicIcon name="arrow-left" size="sm" /> Quay lại chương <ClassicIcon name="arrow-right" /></button>
         </div>
 
         <!-- Step 1: Select Package -->
@@ -70,7 +70,7 @@
               :disabled="!selectedPackageId || creatingOrder"
               @click="handleCreateOrder"
             >
-              {{ creatingOrder ? "Đang tạo đơn..." : "Tạo đơn nạp" }}
+              <ClassicIcon name="wallet" size="sm" /> {{ creatingOrder ? "Đang tạo đơn..." : "Tạo đơn nạp" }}
             </button>
           </div>
         </section>
@@ -110,7 +110,7 @@
               :disabled="confirming || pendingOrder.status === 'PAID'"
               @click="handleMockConfirm"
             >
-              {{
+              <ClassicIcon name="check" size="sm" /> {{
                 confirming
                   ? "Đang xác nhận..."
                   : pendingOrder.status === "PAID"
@@ -124,7 +124,7 @@
               :disabled="confirming"
               @click="goToHistory"
             >
-              Xem lịch sử giao dịch
+              <ClassicIcon name="calendar" size="sm" /> Xem lịch sử giao dịch
             </button>
           </div>
         </section>
