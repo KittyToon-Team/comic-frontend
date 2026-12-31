@@ -21,7 +21,7 @@
       <span class="spinner"></span> Đang tải danh sách tài khoản...
     </div>
     <div v-else-if="errorMessage" class="status-message error">
-      ⚠️ {{ errorMessage }}
+      <ClassicIcon name="alert" /> {{ errorMessage }}
     </div>
     <UserTable
       v-else
@@ -36,7 +36,7 @@
     <!-- Adjust Points Modal -->
     <div v-if="pointsModalUser" class="modal-overlay" @click.self="closePointsModal">
       <div class="modal-card">
-        <h3>💎 Điều chỉnh Point</h3>
+        <h3><ClassicIcon name="coin" /> Điều chỉnh Point</h3>
         <p class="modal-subtitle">
           Tài khoản: <strong>{{ pointsModalUser.username }}</strong>
           (Hiện có: <strong>{{ (pointsModalUser.points ?? 0).toLocaleString("vi-VN") }} point</strong>)

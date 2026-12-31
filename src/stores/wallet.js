@@ -8,9 +8,15 @@ export const useWalletStore = defineStore("wallet", () => {
   const loaded = ref(false);
 
   async function fetchBalance() {
-    const raw = localStorage.getItem("currentUser");
-    const user = raw ? JSON.parse(raw) : null;
-    if (!user || !user.token) {
+    let user = null;
+    try {
+      const raw = localStorage.getItem("currentUser");
+      user = raw ? JSON.parse(raw) : null;
+    } catch {
+      reset();
+      return 0;
+    }
+    if (!user?.token) {
       reset();
       return 0;
     }

@@ -149,10 +149,16 @@ router.beforeEach((to, from, next) => {
     if (!user) {
       return next({ name: "Login" });
     }
-    if (user.role !== "ADMIN") {
+    if (!["ADMIN", "ROLE_ADMIN"].includes(user.role)) {
       return next({ name: "Home" });
     }
   }
+
+  // Admin vẫn dùng được các trang đọc truyện, nhưng không cần truy cập luồng nạp Point.
+  if (to.name === "Topup" && ["ADMIN", "ROLE_ADMIN"].includes(user?.role)) {
+    return next({ name: "Home" });
+  }
+
   next();
 });
 
