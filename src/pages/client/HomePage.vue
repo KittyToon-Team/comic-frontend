@@ -18,7 +18,7 @@
           :class="{ active: route.query.category == category.id }"
           @click="filterByCategory(category.id)"
         >
-          {{ category.name }}
+          <ClassicIcon name="tag" size="sm" /> {{ category.name }}
         </button>
         <button v-if="route.query.category" type="button" class="clear-btn" @click="filterByCategory(null)"><ClassicIcon name="close" size="sm" /> Xóa lọc</button>
       </section>
