@@ -30,7 +30,7 @@
           </td>
           <td style="text-align: center">
             <div class="action-group">
-              <button class="btn-action" @click="$emit('view', u)">Xem</button>
+              <button class="btn-action" title="Xem chi tiết" aria-label="Xem chi tiết" @click="$emit('view', u)"><ClassicIcon name="eye" size="sm" /> Xem</button>
               <button v-if="u.role !== 'ADMIN' && u.role !== 'ROLE_ADMIN'" class="btn-action points" @click="$emit('adjust-points', u)">
                 <ClassicIcon name="coin" size="sm" /> Point
               </button>
