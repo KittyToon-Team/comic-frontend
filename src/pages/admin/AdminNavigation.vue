@@ -1,177 +1,116 @@
 <template>
   <aside class="sidebar">
-    <div class="brand">KittyToon Admin</div>
-
-    <div class="user-info" v-if="currentUser">
-      <span class="user-avatar"><ClassicIcon name="crown" size="lg" /></span>
-      <div class="user-text">
-        <span class="role-tag">Quản trị viên</span>
-        <p class="username">
-          {{ currentUser.displayName || currentUser.username }}
-        </p>
-      </div>
+    <div class="brand">
+      <span class="brand-mark">K</span>
+      <span>KittyToon <small>ADMIN</small></span>
     </div>
 
+    <div class="nav-caption">TỔNG QUAN</div>
     <nav class="menu">
-      <router-link :to="{ name: 'AdminDashboard' }"><ClassicIcon name="dashboard" /> Dashboard</router-link>
-      <router-link :to="{ name: 'AdminStoryList' }"
-      ><ClassicIcon name="books" /> Quản lý Truyện</router-link
-      >
-      <router-link :to="{ name: 'AdminCategoryList' }"
-      ><ClassicIcon name="tag" /> Quản lý Thể loại</router-link
-      >
-      <router-link :to="{ name: 'AdminUserList' }"
-      ><ClassicIcon name="users" /> Quản lý Tài khoản</router-link
-      >
-      <router-link :to="{ name: 'Home' }" class="client-link">
-        <ClassicIcon name="home" /> Về trang người đọc
+      <router-link :to="{ name: 'AdminDashboard' }">
+        <ClassicIcon name="dashboard" /> <span>Dashboard</span>
       </router-link>
     </nav>
 
-    <button class="logout-btn" @click="handleLogout"><ClassicIcon name="logout" /> Đăng xuất</button>
+    <div class="nav-caption management-caption">QUẢN LÝ NỘI DUNG</div>
+    <nav class="menu">
+      <router-link :to="{ name: 'AdminStoryList' }">
+        <ClassicIcon name="books" /> <span>Quản lý truyện</span>
+      </router-link>
+      <router-link :to="{ name: 'AdminCategoryList' }">
+        <ClassicIcon name="tag" /> <span>Quản lý thể loại</span>
+      </router-link>
+      <router-link :to="{ name: 'AdminUserList' }">
+        <ClassicIcon name="users" /> <span>Quản lý tài khoản</span>
+      </router-link>
+    </nav>
   </aside>
 </template>
 
-<script setup>
-import { computed } from "vue";
-import { useRouter } from "vue-router";
-
-const router = useRouter();
-
-const currentUser = computed(() => {
-  const raw = localStorage.getItem("currentUser");
-  return raw ? JSON.parse(raw) : null;
-});
-
-function handleLogout() {
-  localStorage.removeItem("currentUser");
-  router.push({ name: "Login" });
-}
-</script>
-
 <style scoped>
 .sidebar {
-  width: 250px;
-  background: linear-gradient(180deg, #fff5fb 0%, #ffe6f0 100%);
-  color: #4c1d32;
-  padding: 24px 16px;
+  flex: 0 0 236px;
+  width: 236px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 22px 14px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgba(245, 184, 219, 0.6);
-  box-shadow: 4px 0 20px rgba(236, 72, 153, 0.05);
+  background: #fff;
+  border-right: 1px solid #e9e6ef;
+  color: #50495b;
 }
-
 .brand {
-  font-size: 22px;
-  font-weight: 800;
-  color: #a21caf;
-  margin-bottom: 24px;
-  letter-spacing: 0.5px;
-  border-bottom: 2px dashed #fcd3e7;
-  padding-bottom: 14px;
-}
-
-.user-info {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 12px;
-  border-radius: 14px;
-  margin-bottom: 24px;
-  border: 1px solid #f5c6dc;
+  gap: 10px;
+  padding: 0 4px 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #eeeaf2;
+  color: #665583;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.3px;
 }
-
-.user-avatar {
-  font-size: 20px;
-  background: #fff0f6;
-  padding: 6px;
-  border-radius: 10px;
-  border: 1px solid #ffd6e6;
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #eee9f6;
+  color: #77649b;
+  font-size: 16px;
+  font-weight: 800;
 }
-
-.user-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+.brand small {
+  display: block;
+  margin-top: 1px;
+  color: #a29aaa;
+  font-size: 9px;
+  letter-spacing: 1.2px;
 }
-
-.role-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: #db2777;
-  background: #fdf2f8;
-  padding: 2px 6px;
-  border-radius: 6px;
+.nav-caption {
+  padding: 0 10px;
+  color: #a19aa9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .9px;
+  margin-bottom: 8px;
 }
-
-.username {
-  margin: 4px 0 0 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #33121f;
-  word-break: break-all;
-}
-
+.management-caption { margin-top: 26px; }
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  flex: 1;
+  gap: 3px;
 }
-
 .menu a {
-  color: #933f83;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-left: 3px solid transparent;
+  color: #686172;
   text-decoration: none;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-  transition: all 0.2s ease;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .15s ease, color .15s ease;
 }
-
+.menu a :deep(svg) { width: 16px; height: 16px; color: #91889e; }
 .menu a:hover {
-  background: #fff0f6;
-  color: #db2777;
-  padding-left: 18px;
+  background: #f7f5fa;
+  color: #665583;
 }
-
 .menu a.router-link-exact-active {
-  background: linear-gradient(135deg, #d946ef 0%, #f472b6 100%);
-  color: white;
+  background: #f0ecf6;
+  border-left-color: #8875ad;
+  color: #655181;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
 }
-
-.menu a.client-link {
-  margin-top: 12px;
-  border: 1px solid #d8cbea;
-  background: #f5f1fb;
-  color: #725b9e;
+.menu a.router-link-exact-active :deep(svg) { color: #77639d; }
+@media (max-width: 768px) {
+  .sidebar { flex-basis: 190px; width: 190px; padding: 16px 8px; }
+  .brand { font-size: 14px; }
+  .menu a { font-size: 12px; }
 }
-
-.menu a.client-link:hover {
-  background: #ebe3f7;
-  color: #59417f;
-}
-
-.logout-btn {
-  margin-top: auto;
-  padding: 12px;
-  background: #fff1f2;
-  color: #e11d48;
-  border: 1px solid #fecdd3;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.logout-btn:hover {
-  background: #ffe4e6;
-  color: #be185d;
-}
-</style>
