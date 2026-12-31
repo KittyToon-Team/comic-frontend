@@ -81,4 +81,48 @@ button:disabled { opacity:.6; cursor:not-allowed; }
   .password-form { max-width:none; }
   button { width:100%; }
 }
+
+/* Theme-aware password form: keep the panel and its form on one surface. */
+.password-panel {
+  background:var(--kt-surface, #fff) !important;
+  color:var(--kt-text, #302b38) !important;
+  border-color:var(--kt-border, #e5e1e9) !important;
+}
+.panel-heading { border-bottom-color:var(--kt-line, #eeebf1) !important; }
+.panel-heading h2 { color:var(--kt-text, #302b38) !important; opacity:1 !important; }
+.panel-heading p { color:var(--kt-muted, #777180) !important; }
+.password-form {
+  width:100% !important;
+  max-width:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  color:var(--kt-text, #302b38) !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.password-form label { color:var(--kt-text, #302b38) !important; }
+.password-form input {
+  background:var(--kt-field, #fff) !important;
+  color:var(--kt-text, #302b38) !important;
+  border-color:var(--kt-border, #dcd7e3) !important;
+}
+.password-form input::placeholder { color:var(--kt-subtle, #96909d) !important; }
+:global(html[data-theme="dark"]) .password-panel {
+  background:#282430 !important;
+  color:#eeeaf2 !important;
+  border-color:#484150 !important;
+}
+:global(html[data-theme="dark"]) .panel-heading h2,
+:global(html[data-theme="dark"]) .password-form label { color:#eeeaf2 !important; }
+:global(html[data-theme="dark"]) .panel-heading p { color:#c0bac8 !important; }
+:global(html[data-theme="dark"]) .password-form input {
+  background:#332e3b !important;
+  color:#eeeaf2 !important;
+  border-color:#484150 !important;
+}
+:global(html[data-theme="dark"]) .password-form input:-webkit-autofill {
+  -webkit-text-fill-color:#eeeaf2 !important;
+  box-shadow:0 0 0 1000px #332e3b inset !important;
+}
 </style>
