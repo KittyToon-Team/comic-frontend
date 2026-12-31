@@ -67,10 +67,10 @@
 
         <div class="modal-actions">
           <button type="button" class="btn-cancel" @click="closePointsModal" :disabled="adjustingPoints">
-            Hủy
+            <ClassicIcon name="close" size="sm" /> Hủy
           </button>
           <button type="button" class="btn-save" @click="handleAdjustPoints" :disabled="adjustingPoints || !adjustForm.amount">
-            {{ adjustingPoints ? "Đang xử lý..." : "Xác nhận" }}
+            <ClassicIcon :name="adjustingPoints ? 'refresh' : 'check'" size="sm" /> {{ adjustingPoints ? "Đang xử lý..." : "Xác nhận" }}
           </button>
         </div>
       </div>
