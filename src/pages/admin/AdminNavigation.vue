@@ -23,6 +23,9 @@
       <router-link :to="{ name: 'AdminUserList' }"
       ><ClassicIcon name="users" /> Quản lý Tài khoản</router-link
       >
+      <router-link :to="{ name: 'Home' }" class="client-link">
+        <ClassicIcon name="home" /> Về trang người đọc
+      </router-link>
     </nav>
 
     <button class="logout-btn" @click="handleLogout"><ClassicIcon name="logout" /> Đăng xuất</button>
@@ -140,6 +143,18 @@ function handleLogout() {
   color: white;
   font-weight: 700;
   box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
+}
+
+.menu a.client-link {
+  margin-top: 12px;
+  border: 1px solid #d8cbea;
+  background: #f5f1fb;
+  color: #725b9e;
+}
+
+.menu a.client-link:hover {
+  background: #ebe3f7;
+  color: #59417f;
 }
 
 .logout-btn {
