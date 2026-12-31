@@ -5,8 +5,8 @@
     <main class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="hamburger-btn" type="button" aria-label="Mở hoặc thu gọn menu" :aria-expanded="mobileNavOpen" @click="toggleNavigation">
-            <ClassicIcon :name="mobileNavOpen ? 'close' : 'menu'" />
+          <button class="hamburger-btn" type="button" aria-label="Mở hoặc thu gọn menu" :aria-expanded="mobileNavOpen || !sidebarCollapsed" @click="toggleNavigation">
+            <span class="hamburger-glyph" aria-hidden="true">{{ mobileNavOpen ? "×" : "☰" }}</span>
           </button>
           <div class="breadcrumb">
           <span class="section-label">KITTYTOON</span>
@@ -114,7 +114,7 @@ function handleLogout() {
 .topbar-left { display:flex; align-items:center; gap:18px; min-width:0; }
 .hamburger-btn { display:grid; place-items:center; width:36px; height:36px; flex:0 0 36px; border:1px solid #e8e2f0; background:#fff; color:#665583; cursor:pointer; }
 .hamburger-btn:hover { background:#f5f2f8; }
-.hamburger-btn :deep(svg) { width:18px; height:18px; }
+.hamburger-glyph { font-size:20px; line-height:1; }
 .sidebar-backdrop { display:none; }
 .breadcrumb {
   display: flex;
