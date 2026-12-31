@@ -32,7 +32,7 @@
         </div>
         <div v-if="pendingOrder?.status === 'PAID' && returnToChapter" class="return-banner">
           <div><strong>Point đã được cộng vào ví!</strong><small>Bạn có thể quay lại chương vừa chọn để tiếp tục đọc.</small></div>
-          <button type="button" @click="router.push(returnToChapter)"><ClassicIcon name="arrow-left" size="sm" /> Quay lại chương <ClassicIcon name="arrow-right" /></button>
+          <button type="button" @click="router.push(returnToChapter)"><ClassicIcon name="arrow-left" size="sm" /> Quay lại chương</button>
         </div>
 
         <!-- Step 1: Select Package -->
@@ -50,7 +50,7 @@
               :class="{ selected: selectedPackageId === pkg.id }"
               @click="selectPackage(pkg.id)"
             >
-              <span v-if="pkg.bonusPercent > 0" class="bonus-badge">
+              <ClassicIcon v-if="selectedPackageId === pkg.id" name="check" size="sm" /><span v-if="pkg.bonusPercent > 0" class="bonus-badge">
                 +{{ pkg.bonusPercent }}% thưởng
               </span>
               <div class="pkg-name">{{ pkg.name }}</div>
