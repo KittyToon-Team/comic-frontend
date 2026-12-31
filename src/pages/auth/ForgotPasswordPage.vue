@@ -3,14 +3,14 @@
     <div class="auth-card">
       <div class="auth-header">
         <div class="brand-icon">
-          <KeyRound class="icon" />
+          <ClassicIcon name="key" class="icon" />
         </div>
         <h2>Quên Mật Khẩu</h2>
         <p>Tính năng đặt lại mật khẩu</p>
       </div>
 
       <div class="security-notice">
-        <div class="notice-icon">🛡️</div>
+        <div class="notice-icon"><ClassicIcon name="shield" size="xl" /></div>
         <h3>Thông báo bảo mật</h3>
         <p>
           Để đảm bảo an toàn tuyệt đối cho tài khoản độc giả, tính năng đặt lại mật khẩu tự động không cần xác thực email đã được vô hiệu hóa.
@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-import { KeyRound } from "lucide-vue-next";
+
 </script>
 
 <style scoped>

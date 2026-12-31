@@ -36,7 +36,7 @@
         </div>
 
         <div v-else-if="displayedStories.length === 0" class="empty-state">
-          <div class="empty-icon">🔍</div>
+          <div class="empty-icon"><ClassicIcon name="search" size="xl" /></div>
           <p>Không tìm thấy truyện nào phù hợp với bộ lọc hiện tại.</p>
           <button @click="resetFilters" class="btn-reset">Xóa bộ lọc</button>
         </div>
@@ -55,7 +55,7 @@
                 </span>
               </div>
               <div class="story-meta">
-                <span class="view-count">👀 {{ story.viewCount?.toLocaleString() || 0 }}</span>
+                <span class="view-count"><ClassicIcon name="eye" size="sm" /> {{ story.viewCount?.toLocaleString() || 0 }}</span>
               </div>
             </div>
           </div>

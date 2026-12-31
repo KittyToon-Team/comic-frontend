@@ -36,28 +36,28 @@ onMounted(async () => {
     stats.value = [
       {
         id: 1,
-        icon: "📚",
+        icon: "books",
         label: "Tổng Truyện",
         value: stories.length.toString(),
         bgColor: "#fff0f6",
       },
       {
         id: 2,
-        icon: "🏷️",
+        icon: "tag",
         label: "Tổng Thể Loại",
         value: categories.length.toString(),
         bgColor: "#fef3c7",
       },
       {
         id: 3,
-        icon: "👥",
+        icon: "users",
         label: "Lượt Truy Cập",
         value: totalViews.toString(),
         bgColor: "#dbeafe",
       },
       {
         id: 4,
-        icon: "💬",
+        icon: "comment",
         label: "Bình Luận",
         value: "0",
         bgColor: "#e9d5ff",
@@ -66,10 +66,10 @@ onMounted(async () => {
   } catch (err) {
     console.error("Lỗi khi tải thống kê", err);
     stats.value = [
-      { id: 1, icon: "📚", label: "Tổng Truyện", value: "0", bgColor: "#fff0f6" },
-      { id: 2, icon: "🏷️", label: "Tổng Thể Loại", value: "0", bgColor: "#fef3c7" },
-      { id: 3, icon: "👥", label: "Lượt Truy Cập", value: "0", bgColor: "#dbeafe" },
-      { id: 4, icon: "💬", label: "Bình Luận", value: "0", bgColor: "#e9d5ff" },
+      { id: 1, icon: "books", label: "Tổng Truyện", value: "0", bgColor: "#fff0f6" },
+      { id: 2, icon: "tag", label: "Tổng Thể Loại", value: "0", bgColor: "#fef3c7" },
+      { id: 3, icon: "users", label: "Lượt Truy Cập", value: "0", bgColor: "#dbeafe" },
+      { id: 4, icon: "comment", label: "Bình Luận", value: "0", bgColor: "#e9d5ff" },
     ];
   } finally {
     loading.value = false;

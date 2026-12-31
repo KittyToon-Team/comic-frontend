@@ -6,6 +6,7 @@ import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.vue";
 import HomePage from "../pages/client/HomePage.vue";
 import StoryDetail from "../pages/client/StoryDetail.vue";
 import ProfilePage from "../pages/client/ProfilePage.vue";
+import TopupPage from "../pages/client/TopupPage.vue";
 import StoryFilterPage from "../pages/client/StoryFilterPage.vue";
 import AdminPage from "../pages/admin/AdminPage.vue";
 import AdminDashboardPage from "../pages/admin/AdminDashboardPage.vue";
@@ -57,6 +58,12 @@ const routes = [
     path: "/profile/:id",
     name: "Profile",
     component: ProfilePage,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: "/topup",
+    name: "Topup",
+    component: TopupPage,
     meta: { requiresAuth: true },
   },
   {
@@ -142,10 +149,16 @@ router.beforeEach((to, from, next) => {
     if (!user) {
       return next({ name: "Login" });
     }
-    if (user.role !== "ADMIN") {
+    if (!["ADMIN", "ROLE_ADMIN"].includes(user.role)) {
       return next({ name: "Home" });
     }
   }
+
+  // Admin vẫn dùng được các trang đọc truyện, nhưng không cần truy cập luồng nạp Point.
+  if (to.name === "Topup" && ["ADMIN", "ROLE_ADMIN"].includes(user?.role)) {
+    return next({ name: "Home" });
+  }
+
   next();
 });
 

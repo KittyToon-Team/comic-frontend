@@ -14,14 +14,14 @@
         <section class="story-info-card">
           <div class="cover-wrapper">
             <img v-if="story.coverImageUrl" :src="resolveImageUrl(story.coverImageUrl)" :alt="story.title" class="cover-img"/>
-            <div v-else class="cover-placeholder">📖</div>
+            <div v-else class="cover-placeholder"><ClassicIcon name="book" size="xl" /></div>
           </div>
           
           <div class="info-content">
             <h1 class="story-title">{{ story.title }}</h1>
             
             <div class="meta-row">
-              <span class="meta-item"><i class="icon">👁️</i> {{ story.viewCount || 0 }} lượt xem</span>
+              <span class="meta-item"><ClassicIcon name="eye" class="icon" /> {{ story.viewCount || 0 }} lượt xem</span>
               <span class="meta-item status-badge" v-if="story.status">{{ story.status === 'COMPLETED' ? 'Hoàn thành' : 'Đang ra' }}</span>
             </div>
 
@@ -50,7 +50,7 @@
                 class="btn-secondary favorite-btn" 
                 @click="toggleFavorite"
               >
-                <span class="heart-icon">{{ isFavorited ? '💖' : '🤍' }}</span>
+                <span class="heart-icon"><ClassicIcon name="heart" /></span>
                 {{ isFavorited ? 'Đã yêu thích' : 'Yêu thích' }}
               </button>
             </div>
@@ -78,8 +78,13 @@
             >
               <div class="chapter-number-row">
                 <span class="chapter-number">Chương {{ chapter.chapterNumber }}</span>
-                <span v-if="chapter.accessType === 1" class="access-badge" title="Cần đăng nhập">🔒</span>
-                <span v-else-if="chapter.accessType === 2" class="access-badge" title="Trả phí">💎</span>
+                <span v-if="chapter.price > 0 && !chapter.unlocked" class="access-badge paid-locked" title="Cần mở khóa bằng point">
+                  <ClassicIcon name="lock" size="sm" /> {{ chapter.price }} pt
+                </span>
+                <span v-else-if="chapter.price > 0 && chapter.unlocked" class="access-badge paid-unlocked" title="Đã mở khóa">
+                  ✅ Đã mở
+                </span>
+                <span v-else-if="chapter.accessType === 1" class="access-badge" title="Cần đăng nhập"><ClassicIcon name="lock" size="sm" /></span>
               </div>
               <span v-if="chapter.title" class="chapter-title">{{ chapter.title }}</span>
             </button>
@@ -95,7 +100,7 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import api from "../../api/axios";
+import api, { resolveImageUrl } from "../../api/axios";
 import ClientHeader from "../../components/client/ClientHeader.vue";
 import ClientFooter from "../../components/client/ClientFooter.vue";
 
@@ -108,13 +113,6 @@ const chapters = ref([]);
 const loading = ref(true);
 const loadingChapters = ref(true);
 const isFavorited = ref(false);
-
-const resolveImageUrl = (url) => {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  if (url.startsWith('/')) return `http://localhost:8080${url}`;
-  return `http://localhost:8080/${url}`;
-};
 
 const currentUser = computed(() => {
   const raw = localStorage.getItem("currentUser");
@@ -451,7 +449,25 @@ const toggleFavorite = async () => {
 }
 
 .access-badge {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.paid-locked {
+  color: #a21caf;
+  background: #fae8ff;
+  border: 1px solid #f0abfc;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.paid-unlocked {
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
 }
 
 .chapter-title {

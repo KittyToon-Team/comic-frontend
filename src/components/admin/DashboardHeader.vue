@@ -1,7 +1,7 @@
 <template>
   <div class="dashboard-header">
     <div class="header-content">
-      <h1>📊 Dashboard</h1>
+      <h1><ClassicIcon name="dashboard" size="lg" /> Dashboard</h1>
       <p class="subtitle">Chào mừng đến trang quản trị KittyToon</p>
     </div>
     <div class="header-meta">

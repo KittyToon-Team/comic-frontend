@@ -2,9 +2,9 @@
   <div class="page-shell">
     <div class="header-section">
       <router-link :to="{ name: 'AdminStoryList' }" class="back-link">
-        ← Quay lại danh sách truyện
+        <ClassicIcon name="arrow-left" size="sm" /> Quay lại danh sách truyện
       </router-link>
-      <h2>{{ isEdit ? "✏️ Chỉnh sửa truyện" : "✨ Thêm bộ truyện mới" }}</h2>
+      <h2><ClassicIcon :name="isEdit ? 'edit' : 'plus'" /> {{ isEdit ? "Chỉnh sửa truyện" : "Thêm bộ truyện mới" }}</h2>
     </div>
 
     <div v-if="loading" class="status-message loading">
@@ -80,14 +80,14 @@
       <div class="form-group">
         <label for="status">Trạng thái phát hành</label>
         <select id="status" v-model="form.status">
-          <option value="Đang ra">📖 Đang ra</option>
+          <option value="Đang ra">Đang ra</option>
           <option value="Hoàn thành">✅ Hoàn thành</option>
           <option value="Tạm ngưng">⏳ Tạm ngưng</option>
         </select>
       </div>
 
       <div v-if="errorMessage" class="status-message error">
-        ⚠️ {{ errorMessage }}
+        <ClassicIcon name="alert" /> {{ errorMessage }}
       </div>
 
       <div class="form-actions">

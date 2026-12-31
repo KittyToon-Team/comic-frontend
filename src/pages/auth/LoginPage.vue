@@ -3,7 +3,7 @@
     <div class="auth-card">
       <div class="auth-header">
         <div class="brand-icon">
-          <KeyRound class="icon" />
+          <ClassicIcon name="key" class="icon" />
         </div>
         <h2>Đăng nhập</h2>
         <p>Sử dụng email của bạn để đăng nhập vào hệ thống</p>
@@ -13,7 +13,7 @@
         <div class="form-group">
           <label>Email hoặc Tên đăng nhập</label>
           <div class="input-wrapper">
-            <User class="input-icon" />
+            <ClassicIcon name="user" class="input-icon" />
             <input 
               type="text" 
               v-model="email" 
@@ -27,7 +27,7 @@
         <div class="form-group">
           <label>Mật khẩu</label>
           <div class="input-wrapper">
-            <Lock class="input-icon" />
+            <ClassicIcon name="lock" class="input-icon" />
             <input 
               type="password" 
               v-model="password" 
@@ -50,7 +50,7 @@
         </button>
 
         <button type="button" class="guest-btn" @click="handleGuestLogin" :disabled="loading">
-          <User class="guest-icon" />
+          <ClassicIcon name="user" class="guest-icon" />
           Tiếp tục dưới quyền Khách
         </button>
       </form>
@@ -68,7 +68,7 @@
 <script setup>
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { Mail, Lock, KeyRound, User } from "lucide-vue-next";
+
 import api from "../../api/axios";
 
 const router = useRouter();
@@ -120,19 +120,16 @@ const handleSubmit = async () => {
       message.value =
         error.response.data?.message ||
         (status === 401
-          ? "Tài khoản hoặc mật khẩu không chính xác."
+          ? "Sai email hoặc mật khẩu."
           : status === 403
-            ? "Tài khoản không có quyền đăng nhập."
-            : status === 404
-              ? "Không tìm thấy API đăng nhập (/api/login)."
-              : `Máy chủ trả về lỗi (HTTP ${status}). Vui lòng kiểm tra log backend.`);
-    } else if (error.code === "ECONNABORTED") {
-      message.value = "Máy chủ phản hồi quá lâu. Vui lòng thử lại.";
-    } else if (error.request || error.code === "ERR_NETWORK") {
-      message.value = "Không nhận được phản hồi từ API. Kiểm tra backend tại cổng 8080 và cấu hình Vite proxy.";
+            ? "Tài khoản không có quyền thực hiện thao tác này."
+            : "Máy chủ gặp lỗi khi xử lý đăng nhập. Vui lòng thử lại.");
+    } else if (error.code === "ERR_NETWORK") {
+      message.value = "Không thể kết nối tới máy chủ. Hãy kiểm tra backend và cấu hình API.";
     } else {
-      message.value = error.message || "Đã xảy ra lỗi khi đăng nhập.";
+      message.value = "Đã xảy ra lỗi khi đăng nhập. Vui lòng thử lại.";
     }
+
   } finally {
     loading.value = false;
   }
