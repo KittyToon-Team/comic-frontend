@@ -866,7 +866,6 @@ a { text-underline-offset:3px; }
   border-left-color:var(--kt-accent) !important;
   box-shadow:none !important;
 }
-.admin-layout .sidebar .menu a :deep(svg) { color:currentColor !important; }
 .admin-layout .topbar {
   background:var(--kt-surface) !important;
   border-bottom:1px solid var(--kt-border) !important;
