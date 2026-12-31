@@ -168,4 +168,37 @@ onMounted(fetchChapters);
 .price-value{color:#8b50d6}.free-value{color:#8e8798}.views{color:#746b82;font-variant-numeric:tabular-nums}.actions-head{text-align:center}.row-actions{display:flex;justify-content:center;gap:8px}.icon-btn{width:32px;height:32px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;font-size:17px;cursor:pointer}.edit-btn{background:#f1eaff;color:#8051df;text-decoration:none}.delete-btn{background:#fff0f1;color:#d34c66}.icon-btn:disabled{opacity:.5;cursor:wait}
 .state-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:230px;padding:30px;background:#fff;border:1px solid #eeeaf5;border-radius:17px;text-align:center;color:#4a4059}.state-card p{max-width:560px;margin:0;color:#8d8499;font-size:13px;line-height:1.6}.state-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#f3eaff;color:#8b50d6;font-size:21px;font-weight:800}.error-state .state-icon{background:#fff0f1;color:#cf465f}.error-state p{color:#b24e60}.empty-state .primary-btn{margin-top:6px}.spinner{width:20px;height:20px;border:2px solid #e9ddff;border-top-color:#8b5cf6;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.chapter-page{padding:18px 14px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading .primary-btn{width:100%}.stats-grid{gap:9px}.stat-card{padding:12px;gap:9px}.stat-icon{width:36px;height:36px}.stat-card strong{font-size:19px}.toolbar{align-items:stretch;flex-direction:column}.search-box{width:auto}}
+
+/* Theme-aware chapter list: avoid mixed light panels and dark controls. */
+:global(html[data-theme="dark"] .chapter-page) { background:#1d1a26 !important; color:#e9e3f0 !important; }
+:global(html[data-theme="dark"] .page-heading) { border-bottom-color:#40394e !important; }
+:global(html[data-theme="dark"] .page-heading h1) { color:#eee8f5 !important; }
+:global(html[data-theme="dark"] .eyebrow),
+:global(html[data-theme="dark"] .subtitle) { color:#b8aec6 !important; }
+:global(html[data-theme="dark"] .stat-card),
+:global(html[data-theme="dark"] .table-card),
+:global(html[data-theme="dark"] .state-card) { background:#282333 !important; border-color:#40394e !important; color:#e9e3f0 !important; box-shadow:none !important; }
+:global(html[data-theme="dark"] .stat-card small),
+:global(html[data-theme="dark"] .table-heading span),
+:global(html[data-theme="dark"] .state-card p) { color:#b8aec6 !important; }
+:global(html[data-theme="dark"] .stat-card strong),
+:global(html[data-theme="dark"] .table-heading strong),
+:global(html[data-theme="dark"] .chapter-title) { color:#eee8f5 !important; }
+:global(html[data-theme="dark"] .search-box) { background:#332d40 !important; border-color:#514762 !important; color:#b8aec6 !important; }
+:global(html[data-theme="dark"] .search-box input) { background:transparent !important; color:#f0ebf6 !important; }
+:global(html[data-theme="dark"] .search-box input::placeholder) { color:#a99eb8 !important; }
+:global(html[data-theme="dark"] .secondary-btn) { background:#332d40 !important; border-color:#514762 !important; color:#e5dcef !important; }
+:global(html[data-theme="dark"] .table-heading) { border-bottom-color:#40394e !important; }
+:global(html[data-theme="dark"] .table-card table thead) { background:#383047 !important; }
+:global(html[data-theme="dark"] .table-card table th) { background:#383047 !important; color:#d8cce8 !important; border-bottom-color:#514762 !important; }
+:global(html[data-theme="dark"] .table-card table td) { background:#282333 !important; color:#e9e3f0 !important; border-bottom-color:#40394e !important; }
+:global(html[data-theme="dark"] .table-card table tbody tr:hover td) { background:#332d40 !important; }
+:global(html[data-theme="dark"] .chapter-id) { color:#b8aec6 !important; }
+:global(html[data-theme="dark"] .access-badge.public) { background:#20392f !important; color:#a9e2c0 !important; }
+:global(html[data-theme="dark"] .access-badge.private) { background:#443824 !important; color:#f0d29a !important; }
+:global(html[data-theme="dark"] .access-badge.paid) { background:#3a2d4c !important; color:#d7c1fa !important; }
+:global(html[data-theme="dark"] .edit-btn) { background:#3a2d4c !important; color:#d7c1fa !important; }
+:global(html[data-theme="dark"] .delete-btn) { background:#422832 !important; color:#ffc1ca !important; }
+:global(html[data-theme="dark"] .state-icon) { background:#3a2d4c !important; color:#d7c1fa !important; }
+
 </style>
