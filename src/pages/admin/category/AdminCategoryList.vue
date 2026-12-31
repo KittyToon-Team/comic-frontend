@@ -18,7 +18,7 @@
           <th style="width: 200px">Tên thể loại</th>
           <th>Mô tả chi tiết</th>
           <th style="width: 140px; text-align: center">Trạng thái</th>
-          <th style="width: 140px; text-align: center">Hành động</th>
+          <th style="width: 240px; text-align: center">Hành động</th>
         </tr>
         </thead>
         <tbody>
@@ -33,9 +33,13 @@
           </td>
           <td>
             <div class="actions">
+              <button class="btn-action edit" @click="openEditModal(cat)">
+                <ClassicIcon name="edit" size="sm" /> Sửa
+              </button>
               <button class="btn-action" :class="cat.isHidden ? 'show' : 'hide'" @click="toggleVisibility(cat)">
                 <ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" /> {{ cat.isHidden ? "Hiện" : "Ẩn" }}
               </button>
+              <button class="btn-action remove" @click="deleteCategory(cat)">Xóa</button>
             </div>
           </td>
         </tr>
@@ -112,6 +116,24 @@ const openAddModal = () => {
   form.name = '';
   form.description = '';
   showModal.value = true;
+};
+
+const openEditModal = (cat) => {
+  isEdit.value = true;
+  currentId.value = cat.id;
+  form.name = cat.name;
+  form.description = cat.description || '';
+  showModal.value = true;
+};
+
+const deleteCategory = async (cat) => {
+  if (!confirm(`Xóa hẳn thể loại "${cat.name}"? Không khôi phục được.`)) return;
+  try {
+    await api.delete(`/admin/categories/${cat.id}`);
+    fetchCategories();
+  } catch (err) {
+    alert(err.response?.data?.message || 'Không thể xóa thể loại này.');
+  }
 };
 
 const closeModal = () => {
@@ -425,4 +447,7 @@ tr:hover td {
 .btn-submit:hover {
   opacity: 0.9;
 }
+.actions { display: flex; gap: 8px; justify-content: center; }
+.btn-action.edit { background: #f3e8ff; color: #7c3aed; }
+.btn-action.remove { background: #fee2e2; color: #b91c1c; }
 </style>
