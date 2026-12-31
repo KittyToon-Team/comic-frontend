@@ -24,7 +24,8 @@
       <ClassicIcon :name="theme === 'dark' ? 'moon' : 'sun'" size="md" />
       <span>Hiển thị</span>
     </button>
-
+    <div class="screen-layer dim-layer" :style="{ opacity: (100 - display.brightness) / 100 }"></div>
+    <div class="screen-layer warm-layer" :style="{ opacity: display.warmth / 100 }"></div>
   </div>
 </template>
 
@@ -118,6 +119,9 @@ body {
 .mode-row { display: flex; gap: 8px; }
 .mode-row button { flex: 1; }
 .display-panel .mode-row button.active { background: #8976b5; border-color: #8976b5; color: #fff; }
+.screen-layer { position: fixed; inset: 0; z-index: 1900; pointer-events: none; }
+.dim-layer { background: #000; }
+.warm-layer { background: #ff9d3c; mix-blend-mode: multiply; }
 .theme-toggle:hover { transform: translateY(-2px); }
 .theme-toggle:focus-visible { outline: 3px solid #c65bd8; outline-offset: 3px; }
 @media (max-width: 600px) {
