@@ -584,4 +584,13 @@ const goToStoryDetail = (id) => {
 :global(html[data-theme="dark"]) .user-card img { background:#353044 !important; border-color:#514762 !important; }
 :global(html[data-theme="dark"]) .genre-list a { color:#C8B8E5 !important; }
 
+
+/* Keep the hot-stories ranking inside its sidebar card. */
+.sidebar, .ranking-card { min-width:0; width:100%; box-sizing:border-box; }
+.ranking-card ol { width:100%; min-width:0; box-sizing:border-box; }
+.ranking-card li { grid-template-columns:28px minmax(0,1fr); align-items:start; min-width:0; box-sizing:border-box; }
+.ranking-card li > div { min-width:0; overflow:hidden; }
+.ranking-card span { white-space:normal; overflow-wrap:anywhere; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.ranking-card small { display:block; margin-top:4px; }
+
 </style>
