@@ -529,4 +529,66 @@ const goToStoryDetail = (id) => {
     justify-self: flex-start;
   }
 }
+
+/* Direct page-level theme overrides (the original scoped rules use hard-coded colors). */
+:global(html[data-theme="light"]) .home-page { background: radial-gradient(circle at 10% 0%, #EEE9F6 0, transparent 32%), linear-gradient(180deg,#F8F7FC 0%,#F8F7FC 100%) !important; color:#423B50 !important; }
+:global(html[data-theme="light"]) .notice-bar,
+:global(html[data-theme="light"]) .content-left,
+:global(html[data-theme="light"]) .side-card { background:#FFFFFF !important; border-color:#E8E3F0 !important; box-shadow:0 10px 28px rgba(65,53,88,.07) !important; }
+:global(html[data-theme="light"]) .notice-bar p,
+:global(html[data-theme="light"]) .user-card p { color:#746B82 !important; }
+:global(html[data-theme="light"]) .quick-categories button { background:#FFFFFF !important; color:#74658F !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .quick-categories button:hover { background:#F1EDF7 !important; }
+:global(html[data-theme="light"]) .quick-categories button.active,
+:global(html[data-theme="light"]) .user-card button { background:#8976B5 !important; color:#FFFFFF !important; border-color:#8976B5 !important; }
+:global(html[data-theme="light"]) .quick-categories button.clear-btn { background:#F1EEF5 !important; color:#655D70 !important; border-color:#E2DDE9 !important; }
+:global(html[data-theme="light"]) .section-title,
+:global(html[data-theme="light"]) .side-heading,
+:global(html[data-theme="light"]) .story-row,
+:global(html[data-theme="light"]) .ranking-card li { border-color:#EEEAF3 !important; }
+:global(html[data-theme="light"]) .section-title h2,
+:global(html[data-theme="light"]) .side-heading h3,
+:global(html[data-theme="light"]) .user-card h3 { color:#62527F !important; }
+:global(html[data-theme="light"]) .section-title span,
+:global(html[data-theme="light"]) .side-heading span,
+:global(html[data-theme="light"]) .loading,
+:global(html[data-theme="light"]) .empty-state { color:#898194 !important; }
+:global(html[data-theme="light"]) .story-info h3,
+:global(html[data-theme="light"]) .ranking-card span { color:#423B50 !important; }
+:global(html[data-theme="light"]) .story-info p,
+:global(html[data-theme="light"]) .story-meta,
+:global(html[data-theme="light"]) .ranking-card small { color:#81788F !important; }
+:global(html[data-theme="light"]) .story-id { color:#78669F !important; background:#F0ECF6 !important; }
+:global(html[data-theme="light"]) .chapter-btn { color:#6F5E91 !important; background:#F1EDF7 !important; border:1px solid #DED7E9 !important; }
+:global(html[data-theme="light"]) .story-cover,
+:global(html[data-theme="light"]) .user-card img { background:linear-gradient(135deg,#F1EDF7,#E4DCEC) !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .ranking-card li > strong { background:#A18DBF !important; }
+:global(html[data-theme="light"]) .genre-list a { color:#78669F !important; }
+:global(html[data-theme="dark"]) .home-page { background:linear-gradient(180deg,#1D1A26,#211D2B) !important; color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .notice-bar,
+:global(html[data-theme="dark"]) .content-left,
+:global(html[data-theme="dark"]) .side-card { background:#282333 !important; border-color:#40394E !important; box-shadow:0 10px 28px rgba(0,0,0,.16) !important; }
+:global(html[data-theme="dark"]) .notice-bar p,
+:global(html[data-theme="dark"]) .user-card p,
+:global(html[data-theme="dark"]) .story-info p,
+:global(html[data-theme="dark"]) .story-meta,
+:global(html[data-theme="dark"]) .ranking-card small { color:#B6AFC2 !important; }
+:global(html[data-theme="dark"]) .quick-categories button { background:#302A3C !important; color:#D0C5E2 !important; border-color:#494158 !important; }
+:global(html[data-theme="dark"]) .quick-categories button.active,
+:global(html[data-theme="dark"]) .user-card button { background:#8976B5 !important; color:#fff !important; }
+:global(html[data-theme="dark"]) .section-title h2,
+:global(html[data-theme="dark"]) .side-heading h3,
+:global(html[data-theme="dark"]) .user-card h3 { color:#D6C8EB !important; }
+:global(html[data-theme="dark"]) .story-info h3,
+:global(html[data-theme="dark"]) .ranking-card span { color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .section-title,
+:global(html[data-theme="dark"]) .side-heading,
+:global(html[data-theme="dark"]) .story-row,
+:global(html[data-theme="dark"]) .ranking-card li { border-color:#40394E !important; }
+:global(html[data-theme="dark"]) .story-id { color:#D6C8EB !important; background:#383047 !important; }
+:global(html[data-theme="dark"]) .chapter-btn { color:#E0D5F0 !important; background:#383047 !important; border:1px solid #514762 !important; }
+:global(html[data-theme="dark"]) .story-cover,
+:global(html[data-theme="dark"]) .user-card img { background:#353044 !important; border-color:#514762 !important; }
+:global(html[data-theme="dark"]) .genre-list a { color:#C8B8E5 !important; }
+
 </style>
