@@ -7,25 +7,29 @@
 
     <div class="nav-caption">TỔNG QUAN</div>
     <nav class="menu">
-      <router-link :to="{ name: 'AdminDashboard' }">
+      <router-link :to="{ name: 'AdminDashboard' }" @click="$emit('navigate')">
         <ClassicIcon name="dashboard" /> <span>Dashboard</span>
       </router-link>
     </nav>
 
     <div class="nav-caption management-caption">QUẢN LÝ NỘI DUNG</div>
     <nav class="menu">
-      <router-link :to="{ name: 'AdminStoryList' }">
+      <router-link :to="{ name: 'AdminStoryList' }" @click="$emit('navigate')">
         <ClassicIcon name="books" /> <span>Quản lý truyện</span>
       </router-link>
-      <router-link :to="{ name: 'AdminCategoryList' }">
+      <router-link :to="{ name: 'AdminCategoryList' }" @click="$emit('navigate')">
         <ClassicIcon name="tag" /> <span>Quản lý thể loại</span>
       </router-link>
-      <router-link :to="{ name: 'AdminUserList' }">
+      <router-link :to="{ name: 'AdminUserList' }" @click="$emit('navigate')">
         <ClassicIcon name="users" /> <span>Quản lý tài khoản</span>
       </router-link>
     </nav>
   </aside>
 </template>
+
+<script setup>
+defineEmits(["navigate"]);
+</script>
 
 <style scoped>
 .sidebar {
