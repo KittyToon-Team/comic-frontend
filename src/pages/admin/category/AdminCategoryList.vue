@@ -5,7 +5,7 @@
         <h2><ClassicIcon name="tag" /> Quản lý Thể loại</h2>
         <p class="subtitle">Cấu hình danh mục thể loại truyện (Nhiều - Nhiều) hiển thị ngoài trang chủ.</p>
       </div>
-      <button class="btn-primary" @click="openAddModal">
+      <button class="btn-primary" @click="openAddModal"><ClassicIcon name="plus" size="sm" />
         + Thêm thể loại mới
       </button>
     </div>
@@ -33,13 +33,13 @@
           </td>
           <td>
             <div class="actions">
-              <button class="btn-action edit" @click="openEditModal(cat)">
+              <button class="btn-action edit" @click="openEditModal(cat)"><ClassicIcon name="edit" size="sm" />
                 <ClassicIcon name="edit" size="sm" /> Sửa
               </button>
-              <button class="btn-action" :class="cat.isHidden ? 'show' : 'hide'" @click="toggleVisibility(cat)">
+              <button class="btn-action" :class="cat.isHidden ? 'show' : 'hide'" @click="toggleVisibility(cat)"><ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" />
                 <ClassicIcon :name="cat.isHidden ? 'eye' : 'eye-off'" size="sm" /> {{ cat.isHidden ? "Hiện" : "Ẩn" }}
               </button>
-              <button class="btn-action remove" @click="deleteCategory(cat)">Xóa</button>
+              <button class="btn-action remove" @click="deleteCategory(cat)"><ClassicIcon name="trash" size="sm" /> Xóa</button>
             </div>
           </td>
         </tr>
@@ -79,8 +79,8 @@
         </div>
 
         <div class="modal-actions">
-          <button class="btn-cancel" @click="closeModal">Hủy bỏ</button>
-          <button class="btn-submit" @click="handleSubmit">Lưu lại</button>
+          <button class="btn-cancel" @click="closeModal"><ClassicIcon name="close" size="sm" /> Hủy bỏ</button>
+          <button class="btn-submit" @click="handleSubmit"><ClassicIcon name="check" size="sm" /> Lưu lại</button>
         </div>
       </div>
     </div>
