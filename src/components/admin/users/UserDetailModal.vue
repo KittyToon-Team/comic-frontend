@@ -13,7 +13,7 @@
         <dt>Trạng thái</dt><dd>{{ user.isLocked ? "Bị khóa" : "Hoạt động" }}</dd>
         <dt>Ngày tạo</dt><dd>{{ user.createdAt ? new Date(user.createdAt).toLocaleString("vi-VN") : "—" }}</dd>
       </dl>
-      <button type="button" @click="$emit('close')">Đóng</button>
+      <button type="button" @click="$emit('close')"><ClassicIcon name="close" size="sm" /> Đóng</button>
     </div>
   </div>
 </template>
