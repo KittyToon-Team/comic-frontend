@@ -37,7 +37,7 @@
 
           <div class="lock-actions">
             <button v-if="!isLoggedIn" class="btn-login-prompt" @click="router.push('/login')">
-              Đăng nhập để mở khóa
+              <ClassicIcon name="login" size="sm" /> Đăng nhập để mở khóa
             </button>
             <button
               v-else-if="hasEnoughPoints"
@@ -45,10 +45,10 @@
               :disabled="unlocking"
               @click="handleUnlock"
             >
-              {{ unlocking ? "Đang mở khóa..." : `Mở khóa bằng ${paywall.price} point` }}
+              <ClassicIcon name="lock" size="sm" /> {{ unlocking ? "Đang mở khóa..." : `Mở khóa bằng ${paywall.price} point` }}
             </button>
             <button v-else class="btn-topup-prompt" @click="router.push({ name: 'Topup', query: { returnTo: route.fullPath } })">
-              Nạp thêm point
+              <ClassicIcon name="wallet" size="sm" /> Nạp thêm point
             </button>
 
             <router-link
@@ -117,10 +117,10 @@
           <!-- Bottom Navigation -->
           <div class="nav-buttons bottom-nav">
             <button class="nav-btn" :disabled="!chapter.prevChapterId" @click="goToChapter(chapter.prevChapterId)">
-              <span class="icon">⬅️</span> Chương trước
+              <ClassicIcon name="arrow-left" size="sm" /> Chương trước
             </button>
             <button class="nav-btn" :disabled="!chapter.nextChapterId" @click="goToChapter(chapter.nextChapterId)">
-              Chương sau <span class="icon">➡️</span>
+              Chương sau <ClassicIcon name="arrow-right" size="sm" />
             </button>
           </div>
         </div>
