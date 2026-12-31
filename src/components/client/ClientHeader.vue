@@ -430,7 +430,7 @@ const goToProfileTab = (tab) => {
 .account-trigger-info { display: flex; flex-direction: column; min-width: 82px; }
 .account-trigger-info strong { color: #a21caf; font-size: 13px; }
 .account-trigger-info small { margin-top: 3px; color: #93627f; font-size: 11px; }
-.account-dropdown { position: absolute; top: calc(100% + 12px); right: 0; z-index: 1200; width: 240px; padding: 8px; border: 1px solid #f1c7df; border-radius: 16px; background: #fff; box-shadow: 0 14px 38px rgba(67, 22, 62, .18); }
+.account-dropdown { position: absolute; top: calc(100% + 10px); right: 0; z-index: 2200; width: 260px; padding: 8px; border: 1px solid #f1c7df; border-radius: 14px; background: #fff; box-shadow: 0 16px 40px rgba(48, 38, 65, .18); }
 .dropdown-user { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-bottom: 1px solid #f7e3ef; }
 .dropdown-user strong { color: #831843; font-size: 14px; }
 .dropdown-user span { overflow: hidden; color: #98758c; font-size: 11px; text-overflow: ellipsis; }
@@ -472,7 +472,12 @@ const goToProfileTab = (tab) => {
 :global(html[data-theme="light"]) .dropdown-content { background:#FFFFFF !important; border-color:#E8E3F0 !important; box-shadow:0 12px 28px rgba(65,53,88,.12) !important; }
 :global(html[data-theme="light"]) .dropdown-content a { color:#514960 !important; }
 :global(html[data-theme="light"]) .dropdown-content a:hover { background:#F4F1F8 !important; }
-:global(html[data-theme="light"]) .account-dropdown { background:#FFFFFF !important; border-color:#E8E3F0 !important; }
+:global(html[data-theme="light"]) .account-dropdown { background:#FFFFFF !important; border-color:#E8E3F0 !important; box-shadow:0 16px 40px rgba(48,38,65,.16) !important; }
+:global(html[data-theme="light"]) .dropdown-user { border-bottom-color:#EEEAF3 !important; }
+:global(html[data-theme="light"]) .dropdown-user strong { color:#514960 !important; }
+:global(html[data-theme="light"]) .dropdown-user span { color:#898194 !important; }
+:global(html[data-theme="light"]) .dropdown-user em { background:#F1EDF7 !important; color:#78669F !important; }
+:global(html[data-theme="light"]) .account-dropdown .dropdown-logout { border-top-color:#EEEAF3 !important; color:#8C6170 !important; }
 :global(html[data-theme="light"]) .account-dropdown > a,
 :global(html[data-theme="light"]) .account-dropdown > button { color:#514960 !important; }
 :global(html[data-theme="light"]) .account-dropdown > a:hover,
