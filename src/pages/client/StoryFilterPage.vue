@@ -43,7 +43,7 @@
         <div v-else-if="displayedStories.length === 0" class="empty-state">
           <div class="empty-icon"><ClassicIcon name="search" size="xl" /></div>
           <p>Không tìm thấy truyện nào phù hợp với bộ lọc hiện tại.</p>
-          <button @click="resetFilters" class="btn-reset">Xóa bộ lọc</button>
+          <button @click="resetFilters" class="btn-reset"><ClassicIcon name="close" size="sm" /> Xóa bộ lọc</button>
         </div>
 
         <div v-else class="grid-layout">
