@@ -4,7 +4,7 @@
 
     <form v-if="loggedIn" class="comment-form" @submit.prevent="submit">
       <textarea v-model="content" rows="3" maxlength="1000" placeholder="Viết bình luận của bạn..."></textarea>
-      <button type="submit" :disabled="sending || !content.trim()">{{ sending ? "Đang gửi..." : "Gửi bình luận" }}</button>
+      <button type="submit" :disabled="sending || !content.trim()"><ClassicIcon :name="sending ? 'refresh' : 'comment'" size="sm" /> {{ sending ? "Đang gửi..." : "Gửi bình luận" }}</button>
     </form>
     <p v-else><router-link to="/login">Đăng nhập</router-link> để bình luận.</p>
 
