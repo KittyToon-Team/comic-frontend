@@ -115,8 +115,28 @@ async function fetchStories() {
     const res = await getStories(keyword.value);
     stories.value = res.data;
   } catch (err) {
-    errorMessage.value =
-        err.response?.data?.message || "Không thể tải được danh sách truyện từ hệ thống.";
+    console.error("GET /api/admin/stories failed:", err);
+
+    const status = err.response?.status;
+    const data = err.response?.data;
+    const serverMessage =
+      (typeof data === "string" ? data : data?.message || data?.error || data?.detail);
+
+    if (status === 401) {
+      errorMessage.value = "Phiên đăng nhập đã hết hạn. Vui lòng đăng xuất và đăng nhập lại.";
+    } else if (status === 403) {
+      errorMessage.value = "Tài khoản hiện tại không có quyền ADMIN để xem danh sách truyện (HTTP 403).";
+    } else if (status === 404) {
+      errorMessage.value = "Backend không tìm thấy API GET /api/admin/stories (HTTP 404).";
+    } else if (status >= 500) {
+      errorMessage.value = serverMessage
+        ? `Backend lỗi (${status}): ${serverMessage}`
+        : `Backend gặp lỗi nội bộ (HTTP ${status}). Xem terminal chạy Spring Boot để biết lỗi SQL/JPA cụ thể.`;
+    } else if (!err.response) {
+      errorMessage.value = "Không nhận được phản hồi từ backend. Kiểm tra backend và proxy Vite.";
+    } else {
+      errorMessage.value = serverMessage || `Không tải được danh sách truyện (HTTP ${status || "không rõ"}).`;
+    }
   } finally {
     loading.value = false;
   }
