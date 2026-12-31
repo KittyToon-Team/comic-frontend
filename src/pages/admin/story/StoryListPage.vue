@@ -6,7 +6,7 @@
         <p class="subtitle">Xem, thêm mới và quản lý danh sách các bộ truyện trong hệ thống.</p>
       </div>
       <router-link :to="{ name: 'AdminStoryNew' }" class="btn-primary">
-        + Thêm truyện mới
+        <ClassicIcon name="plus" size="sm" /> Thêm truyện mới
       </router-link>
     </div>
 
@@ -84,7 +84,7 @@
               </router-link>
 
               <button class="btn-action edit" @click="toggleHidden(s)">
-                {{ s.hiddenByAdmin ? "Hiện" : "Ẩn" }}
+                <ClassicIcon :name="s.hiddenByAdmin ? 'eye' : 'eye-off'" size="sm" /> {{ s.hiddenByAdmin ? "Hiện" : "Ẩn" }}
               </button>
 
               <button class="btn-action delete" @click="handleDelete(s.id)">
