@@ -53,8 +53,7 @@
           {{ message }}
         </div>
 
-        <button type="submit" class="submit-btn" :disabled="loading || !email || !password || !username">
-          {{ loading ? "Đang xử lý..." : "Đăng ký tài khoản" }}
+        <button type="submit" class="submit-btn" :disabled="loading || !email || !password || !username"><ClassicIcon :name="loading ? 'refresh' : 'user'" size="sm" /> {{ loading ? "Đang xử lý..." : "Đăng ký tài khoản" }}
         </button>
       </form>
 
