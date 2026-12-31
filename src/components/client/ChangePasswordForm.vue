@@ -1,11 +1,17 @@
 <template>
-  <form class="password-form" @submit.prevent="submit">
+  <section class="password-panel">
+    <div class="panel-heading">
+      <h2>Đổi mật khẩu</h2>
+      <p>Cập nhật mật khẩu để bảo vệ tài khoản của bạn.</p>
+    </div>
+    <form class="password-form" @submit.prevent="submit">
     <label>Mật khẩu hiện tại<input v-model="form.oldPassword" type="password" autocomplete="current-password" required /></label>
     <label>Mật khẩu mới (ít nhất 6 ký tự)<input v-model="form.newPassword" type="password" autocomplete="new-password" minlength="6" required /></label>
     <label>Nhập lại mật khẩu mới<input v-model="form.confirmPassword" type="password" autocomplete="new-password" required /></label>
     <p v-if="message" :class="ok ? 'success' : 'fail'">{{ message }}</p>
     <button type="submit" :disabled="saving">{{ saving ? "Đang lưu..." : "Đổi mật khẩu" }}</button>
-  </form>
+    </form>
+  </section>
 </template>
 
 <script setup>
@@ -40,10 +46,39 @@ async function submit() {
 </script>
 
 <style scoped>
-.password-form { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
-label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
-input { padding: 10px 12px; border-radius: 10px; border: 1px solid #c9a4d8; background: transparent; color: inherit; }
-button { padding: 11px; border: 0; border-radius: 10px; background: #c026d3; color: #fff; font-weight: 700; cursor: pointer; }
-.success { color: #16a34a; }
-.fail { color: #e11d48; }
+.password-panel {
+  width:min(100%, 680px);
+  margin:0 auto;
+  padding:26px 30px 30px;
+  background:#fff;
+  border:1px solid #e5e1e9;
+  border-radius:5px;
+  box-shadow:0 2px 8px rgba(35,29,44,.045);
+}
+.panel-heading { padding-bottom:18px; margin-bottom:22px; border-bottom:1px solid #eeebf1; }
+.panel-heading h2 { margin:0 0 6px; color:#302b38; font-size:19px; font-weight:750; }
+.panel-heading p { margin:0; color:#777180; font-size:13px; line-height:1.5; }
+.password-form { display:flex; flex-direction:column; gap:17px; width:100%; max-width:520px; }
+label { display:flex; flex-direction:column; gap:7px; color:#514a5d; font-size:13px; font-weight:650; }
+input {
+  width:100%; min-height:42px; padding:10px 12px; box-sizing:border-box;
+  border:1px solid #dcd7e3; border-radius:4px; background:#fff; color:#302b38;
+  font-size:14px; outline:none;
+}
+input:focus { border-color:#8875ad; box-shadow:0 0 0 2px rgba(136,117,173,.12); }
+button {
+  align-self:flex-start; min-width:160px; padding:11px 18px;
+  border:1px solid #796895; border-radius:4px; background:#796895; color:#fff;
+  font-size:13px; font-weight:700; cursor:pointer;
+}
+button:hover:not(:disabled) { background:#66547f; }
+button:disabled { opacity:.6; cursor:not-allowed; }
+.success,.fail { margin:0; padding:10px 12px; border-radius:4px; font-size:13px; }
+.success { background:#edf6f0; color:#397c5b; border:1px solid #d7e9dd; }
+.fail { background:#fbf0f1; color:#a94e5b; border:1px solid #efd9dc; }
+@media (max-width:600px) {
+  .password-panel { padding:20px 16px; }
+  .password-form { max-width:none; }
+  button { width:100%; }
+}
 </style>
