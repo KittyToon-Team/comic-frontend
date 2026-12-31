@@ -514,4 +514,40 @@ const toggleFavorite = async () => {
     width: 100%;
   }
 }
+
+/* Story detail palette refresh */
+:global(html[data-theme="light"]) .story-detail-page { background:linear-gradient(180deg,#F8F7FC,#F5F2F9) !important; color:#423B50 !important; }
+:global(html[data-theme="light"]) .story-info-card,
+:global(html[data-theme="light"]) .chapter-list-section { background:#FFFFFF !important; border-color:#E8E3F0 !important; box-shadow:0 10px 28px rgba(65,53,88,.07) !important; }
+:global(html[data-theme="light"]) .story-title,
+:global(html[data-theme="light"]) .section-header h2 { color:#62527F !important; }
+:global(html[data-theme="light"]) .meta-item { color:#746B82 !important; }
+:global(html[data-theme="light"]) .status-badge,
+:global(html[data-theme="light"]) .category-tag,
+:global(html[data-theme="light"]) .paid-locked { background:#F0ECF6 !important; color:#78669F !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .description-box { background:#F7F4FA !important; border-color:#DED7E9 !important; }
+:global(html[data-theme="light"]) .description-box h3 { color:#62527F !important; }
+:global(html[data-theme="light"]) .description-box p { color:#625B70 !important; }
+:global(html[data-theme="light"]) .btn-primary { background:#8976B5 !important; color:#fff !important; box-shadow:0 5px 14px rgba(137,118,181,.22) !important; }
+:global(html[data-theme="light"]) .btn-secondary { background:#F4F1F8 !important; color:#78669F !important; border:1px solid #DED7E9 !important; }
+:global(html[data-theme="light"]) .chapter-list-section .section-header { border-bottom-color:#EEEAF3 !important; }
+:global(html[data-theme="light"]) .chapter-item { background:#FBFAFD !important; border-color:#E8E3F0 !important; }
+:global(html[data-theme="light"]) .chapter-item:hover { background:#F1EDF7 !important; border-color:#CFC3E0 !important; }
+:global(html[data-theme="light"]) .chapter-number,
+:global(html[data-theme="light"]) .chapter-title { color:#62527F !important; }
+:global(html[data-theme="dark"]) .story-detail-page { background:linear-gradient(180deg,#1D1A26,#211D2B) !important; color:#E9E3F0 !important; }
+:global(html[data-theme="dark"]) .story-info-card,
+:global(html[data-theme="dark"]) .chapter-list-section { background:#282333 !important; border-color:#40394E !important; }
+:global(html[data-theme="dark"]) .story-title,
+:global(html[data-theme="dark"]) .section-header h2 { color:#D6C8EB !important; }
+:global(html[data-theme="dark"]) .description-box,
+:global(html[data-theme="dark"]) .chapter-item { background:#302A3C !important; border-color:#494158 !important; }
+:global(html[data-theme="dark"]) .description-box h3,
+:global(html[data-theme="dark"]) .chapter-number,
+:global(html[data-theme="dark"]) .chapter-title { color:#D6C8EB !important; }
+:global(html[data-theme="dark"]) .description-box p,
+:global(html[data-theme="dark"]) .meta-item { color:#C6BFD1 !important; }
+:global(html[data-theme="dark"]) .btn-primary { background:#8976B5 !important; }
+:global(html[data-theme="dark"]) .btn-secondary { background:#302A3C !important; color:#D6C8EB !important; border-color:#514762 !important; }
+
 </style>
