@@ -24,7 +24,7 @@
         <span><ClassicIcon name="search" /></span>
         <input v-model.trim="keyword" type="search" placeholder="Tìm theo số chương hoặc tiêu đề..." />
       </label>
-      <button class="secondary-btn" type="button" :disabled="loading" @click="fetchChapters">↻ Làm mới</button>
+      <button class="secondary-btn" type="button" :disabled="loading" @click="fetchChapters"><ClassicIcon name="refresh" size="sm" /> Làm mới</button>
     </div>
 
     <div v-if="loading" class="state-card"><span class="spinner"></span><strong>Đang tải danh sách chương...</strong></div>
@@ -32,7 +32,7 @@
       <span class="state-icon">!</span>
       <strong>Không tải được danh sách chương</strong>
       <p>{{ errorMessage }}</p>
-      <button class="secondary-btn" type="button" @click="fetchChapters">Thử lại</button>
+      <button class="secondary-btn" type="button" @click="fetchChapters"><ClassicIcon name="refresh" size="sm" /> Thử lại</button>
     </div>
     <div v-else-if="filteredChapters.length === 0" class="state-card empty-state">
       <span class="state-icon">▤</span>
@@ -53,8 +53,8 @@
               <td><strong v-if="Number(item.price) > 0" class="price-value">{{ Number(item.price).toLocaleString("vi-VN") }} pt</strong><span v-else class="free-value">Miễn phí</span></td>
               <td class="views">{{ Number(item.viewCount || 0).toLocaleString("vi-VN") }}</td>
               <td><div class="row-actions">
-                <router-link :to="{ name: 'AdminChapterEdit', params: { storyId, id: item.id } }" class="icon-btn edit-btn" title="Sửa chương">✎</router-link>
-                <button class="icon-btn delete-btn" type="button" title="Xóa chương" :disabled="deletingId === item.id" @click="handleDelete(item)">{{ deletingId === item.id ? "…" : "×" }}</button>
+                <router-link :to="{ name: 'AdminChapterEdit', params: { storyId, id: item.id } }" class="icon-btn edit-btn" title="Sửa chương"><ClassicIcon name="edit" size="sm" /></router-link>
+                <button class="icon-btn delete-btn" type="button" title="Xóa chương" :disabled="deletingId === item.id" @click="handleDelete(item)"><ClassicIcon :name="deletingId === item.id ? 'refresh' : 'trash'" size="sm" /></button>
               </div></td>
             </tr>
           </tbody>
