@@ -1148,3 +1148,82 @@ a { text-underline-offset:3px; }
   .auth-container { padding:16px !important; }
   .auth-card { padding:28px 22px !important; }
 }
+
+
+/* Shared component coverage for user management, comments and account forms. */
+.admin-layout .filter-section { background:transparent !important; border:0 !important; }
+.admin-layout .input-label { color:var(--kt-muted) !important; }
+.admin-layout .search-input { background:var(--kt-field) !important; color:var(--kt-text) !important; border-color:var(--kt-border) !important; }
+.admin-layout .table-responsive { overflow-x:auto; }
+.admin-layout .empty-icon { background:var(--kt-accent-soft) !important; color:var(--kt-accent) !important; }
+.admin-layout :is(.badge,.badge-active,.badge-locked,.badge-points,.admin-no-points) {
+  border-radius:3px !important;
+  border:1px solid var(--kt-border) !important;
+}
+.admin-layout .badge-active { background:#e8f3ec !important; color:#397c5b !important; }
+html[data-theme="dark"] .admin-layout .badge-active { background:#263b31 !important; color:#a9d9b8 !important; }
+.admin-layout .badge-locked { background:#f7e9eb !important; color:#a94e5b !important; }
+html[data-theme="dark"] .admin-layout .badge-locked { background:#482d35 !important; color:#f0b2bc !important; }
+.admin-layout .badge-points { background:var(--kt-accent-soft) !important; color:var(--kt-accent) !important; }
+.admin-layout .action-group { gap:6px !important; }
+.admin-layout .btn-action {
+  border:1px solid var(--kt-border) !important;
+  border-radius:3px !important;
+  box-shadow:none !important;
+}
+.admin-layout .overlay {
+  background:rgba(15,12,20,.62) !important;
+  backdrop-filter:blur(2px);
+}
+.admin-layout .overlay .card {
+  background:var(--kt-surface) !important;
+  color:var(--kt-text) !important;
+  border:1px solid var(--kt-border) !important;
+  border-radius:6px !important;
+  box-shadow:0 18px 55px rgba(0,0,0,.22) !important;
+}
+.admin-layout .overlay .card :is(h1,h2,h3,p,label,span) { color:inherit; }
+.admin-layout .overlay .card input,
+.admin-layout .overlay .card select,
+.admin-layout .overlay .card textarea {
+  background:var(--kt-field) !important;
+  color:var(--kt-text) !important;
+  border-color:var(--kt-border) !important;
+  border-radius:4px !important;
+}
+.comments {
+  background:var(--kt-surface) !important;
+  color:var(--kt-text) !important;
+  border-color:var(--kt-border) !important;
+}
+.comments :is(h2,h3,strong) { color:var(--kt-text) !important; }
+.comments :is(p,small,time,.comment-meta) { color:var(--kt-muted) !important; }
+.comments .comment {
+  background:var(--kt-surface-alt) !important;
+  border:1px solid var(--kt-border) !important;
+  border-radius:5px !important;
+}
+.comments :is(input,textarea) {
+  background:var(--kt-field) !important;
+  color:var(--kt-text) !important;
+  border:1px solid var(--kt-border) !important;
+  border-radius:4px !important;
+}
+.comments button {
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.password-form {
+  background:var(--kt-surface) !important;
+  color:var(--kt-text) !important;
+  border-color:var(--kt-border) !important;
+}
+.password-form :is(h2,h3,label) { color:var(--kt-text) !important; }
+.password-form :is(input,select,textarea) {
+  background:var(--kt-field) !important;
+  color:var(--kt-text) !important;
+  border-color:var(--kt-border) !important;
+  border-radius:4px !important;
+}
+.password-form .success { color:var(--kt-success) !important; }
+.password-form .fail { color:var(--kt-danger) !important; }
