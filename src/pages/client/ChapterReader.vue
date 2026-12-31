@@ -100,7 +100,11 @@
           </div>
 
           <!-- Image Viewer (Only render when hasAccess is true) -->
-          <div v-else class="images-container">
+          <div
+            v-else
+            class="images-container"
+            :style="{ filter: `brightness(${readerSettings.brightness}%) sepia(${readerSettings.warmth}%)` }"
+          >
             <div v-if="!chapter.images || chapter.images.length === 0" class="empty-images">
               Chương này chưa có ảnh.
             </div>
@@ -127,6 +131,8 @@
       </template>
     </main>
 
+    <ReaderSettings v-if="chapter?.hasAccess" v-model="readerSettings" />
+
     <ClientFooter />
   </div>
 </template>
@@ -139,6 +145,8 @@ import { unlockChapter } from "../../api/walletApi";
 import { useWalletStore } from "../../stores/wallet";
 import ClientHeader from "../../components/client/ClientHeader.vue";
 import ClientFooter from "../../components/client/ClientFooter.vue";
+import ReaderSettings from "../../components/client/ReaderSettings.vue";
+import { loadReaderSettings, saveReaderSettings } from "../../utils/readerSettings";
 import { markChapterRead } from "../../utils/readMarks";
 
 const props = defineProps({
@@ -148,6 +156,9 @@ const props = defineProps({
 const router = useRouter();
 const route = useRoute();
 const walletStore = useWalletStore();
+
+const readerSettings = ref(loadReaderSettings());
+watch(readerSettings, saveReaderSettings);
 
 const chapter = ref(null);
 const paywall = ref(null);
