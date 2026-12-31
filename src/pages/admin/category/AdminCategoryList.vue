@@ -476,4 +476,28 @@ tr:hover td {
 .actions { display: flex; gap: 8px; justify-content: center; }
 .btn-action.edit { background: #f3e8ff; color: #7c3aed; }
 .btn-action.remove { background: #fee2e2; color: #b91c1c; }
+.page-shell { background:#f5f4f7; color:#302b38; }
+.header-section { align-items:center; border-bottom:1px solid #e5e1e9; }
+.title-block h2 { color:#302b38; }
+.title-block .subtitle { color:#777180; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:#796895; border-radius:4px; box-shadow:none; }
+.btn-primary:hover { background:#66547f; opacity:1; }
+.table-responsive { border:1px solid #e5e1e9; border-radius:5px; box-shadow:0 2px 8px rgba(35,29,44,.045); }
+th { background:#f0edf4; color:#51465f; border-bottom:1px solid #e5e1e9; }
+td { color:#45404b; border-bottom:1px solid #eeebf1; }
+tr:hover td { background:#faf9fb; }
+.actions { gap:6px; flex-wrap:wrap; }
+.btn-action { border-radius:3px; padding:7px 9px; gap:5px; }
+.btn-action.edit { background:#eeeaf4; color:#66547f; }
+.btn-action.show { background:#eaf3ed; color:#397c5b; }
+.btn-action.hide,.btn-action.remove { background:#f8ecee; color:#a94e5b; }
+.badge { border-radius:3px; }
+.badge-public { background:#eaf3ed; color:#397c5b; border-color:#cfe3d5; }
+.badge-private { background:#f8ecee; color:#a94e5b; border-color:#ead0d5; }
+.modal-overlay { background:rgba(24,20,30,.48); backdrop-filter:none; }
+.modal-box { border-radius:5px; border-color:#e5e1e9; }
+.form-group input,.form-group textarea { border-radius:4px; background:#fff; border-color:#dcd7e2; color:#302b38; }
+.btn-cancel,.btn-submit { border-radius:4px; box-shadow:none; }
+.btn-submit { background:#796895; }
+
 </style>
