@@ -45,7 +45,7 @@
         <label for="cover">Đường dẫn ảnh bìa (URL)</label>
         <div class="upload-wrapper">
           <input type="file" accept="image/*" @change="handleCoverUpload" ref="coverFileInput" style="display: none;" />
-          <button type="button" class="btn-upload" @click="$refs.coverFileInput.click()" :disabled="uploadingCover">
+          <button type="button" class="btn-upload" @click="$refs.coverFileInput.click()" :disabled="uploadingCover"><ClassicIcon name="upload" size="sm" />
             {{ uploadingCover ? 'Đang tải lên...' : 'Tải ảnh lên từ máy' }}
           </button>
           <input
@@ -91,7 +91,7 @@
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn-submit" :disabled="submitting">
+        <button type="submit" class="btn-submit" :disabled="submitting"><ClassicIcon :name="submitting ? 'refresh' : 'check'" size="sm" /> 
           {{ submitting ? "Đang xử lý..." : isEdit ? "Cập nhật dữ liệu" : "Tạo truyện mới" }}
         </button>
         <router-link :to="{ name: 'AdminStoryList' }" class="btn-cancel">
