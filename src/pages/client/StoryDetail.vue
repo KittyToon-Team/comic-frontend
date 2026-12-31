@@ -22,8 +22,17 @@
             
             <div class="meta-row">
               <span class="meta-item"><ClassicIcon name="eye" class="icon" /> {{ story.viewCount || 0 }} lượt xem</span>
-              <span class="meta-item status-badge" v-if="story.status">{{ story.status === 'COMPLETED' ? 'Hoàn thành' : 'Đang ra' }}</span>
+              <span class="meta-item status-badge" v-if="story.status">{{ ['COMPLETED', 'Hoàn thành'].includes(story.status) ? 'Hoàn thành' : 'Đang ra' }}</span>
             </div>
+
+            <p v-if="story.author" class="author-line">
+              Tác giả:
+              <router-link :to="{ name: 'StoryFilter', query: { author: story.author } }">{{ story.author }}</router-link>
+            </p>
+
+            <p v-if="stats" class="stats-line">
+              {{ stats.chapters }} chương · {{ stats.favorites }} lượt yêu thích · {{ stats.comments }} bình luận
+            </p>
 
             <div class="categories-list">
               <span v-for="category in story.categories" :key="category.id" class="category-tag">
@@ -46,6 +55,10 @@
                 {{ chapters.length > 0 ? 'Đọc truyện' : 'Chưa có chương' }}
               </button>
               
+              <button v-if="lastChapter" class="btn-primary read-btn" @click="goToChapter(lastChapter.id)">
+                Đọc tiếp chương {{ lastChapter.chapterNumber }}
+              </button>
+
               <button 
                 class="btn-secondary favorite-btn" 
                 @click="toggleFavorite"
@@ -74,10 +87,12 @@
               v-for="chapter in chapters" 
               :key="chapter.id" 
               class="chapter-item"
+              :class="{ 'is-read': readIds.has(chapter.id) }"
               @click="goToChapter(chapter.id)"
             >
               <div class="chapter-number-row">
                 <span class="chapter-number">Chương {{ chapter.chapterNumber }}</span>
+                <span v-if="readIds.has(chapter.id)" class="read-mark">Đã đọc</span>
                 <span v-if="chapter.price > 0 && !chapter.unlocked" class="access-badge paid-locked" title="Cần mở khóa bằng point">
                   <ClassicIcon name="lock" size="sm" /> {{ chapter.price }} pt
                 </span>
@@ -90,6 +105,8 @@
             </button>
           </div>
         </section>
+
+        <StoryComments :story-id="storyId" @posted="loadStats" />
       </div>
     </main>
 
@@ -103,6 +120,8 @@ import { useRoute, useRouter } from "vue-router";
 import api, { resolveImageUrl } from "../../api/axios";
 import ClientHeader from "../../components/client/ClientHeader.vue";
 import ClientFooter from "../../components/client/ClientFooter.vue";
+import StoryComments from "../../components/client/StoryComments.vue";
+import { getReadChapterIds } from "../../utils/readMarks";
 
 const route = useRoute();
 const router = useRouter();
@@ -113,6 +132,28 @@ const chapters = ref([]);
 const loading = ref(true);
 const loadingChapters = ref(true);
 const isFavorited = ref(false);
+const stats = ref(null);
+const lastChapter = ref(null);
+const readIds = getReadChapterIds();
+
+const loadStats = async () => {
+  try {
+    stats.value = (await api.get(`/stories/${storyId}/stats`)).data;
+  } catch {
+    stats.value = null;
+  }
+};
+
+const loadLastChapter = async () => {
+  if (!currentUser.value?.token) return;
+  try {
+    const res = await api.get(`/users/${currentUser.value.id}/reading-history`);
+    const item = (res.data || []).find((h) => h.story?.id === Number(storyId));
+    lastChapter.value = item?.chapter || null;
+  } catch {
+    lastChapter.value = null;
+  }
+};
 
 const currentUser = computed(() => {
   const raw = localStorage.getItem("currentUser");
@@ -156,6 +197,8 @@ onMounted(() => {
   loadStoryDetails();
   loadChapters();
   checkFavoriteStatus();
+  loadStats();
+  loadLastChapter();
 });
 
 const readFirstChapter = () => {
@@ -188,6 +231,9 @@ const toggleFavorite = async () => {
 </script>
 
 <style scoped>
+.chapter-item.is-read { opacity: .65; }
+.read-mark { font-size: 11px; font-weight: 700; }
+.author-line, .stats-line { margin: 6px 0; }
 .story-detail-page {
   min-height: 100vh;
   background:
