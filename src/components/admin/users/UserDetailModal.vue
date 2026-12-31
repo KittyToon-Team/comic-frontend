@@ -45,7 +45,7 @@ onMounted(async () => {
 dl { display:grid; grid-template-columns:minmax(112px, 34%) minmax(0,1fr); column-gap:16px; margin:0 0 20px; }
 dt,dd { min-width:0; box-sizing:border-box; padding:10px 0; border-bottom:1px solid var(--admin-line,#eeebf1); font-size:13px; line-height:1.5; }
 dt { color:var(--admin-muted,#777180); font-weight:600; }
-dd { margin:0; color:#FFFFFF !important; opacity:1 !important; visibility:visible !important; filter:none !important; text-shadow:none !important; font-weight:700; overflow-wrap:anywhere; word-break:break-word; }
+dd { margin:0; color:#292333 !important; opacity:1 !important; visibility:visible !important; filter:none !important; text-shadow:none !important; font-weight:700; overflow-wrap:anywhere; word-break:break-word; }
 .card button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 16px; border-radius:5px; }
 :global(html[data-theme="dark"]) .card { background:#241D23; border-color:#493B43; color:#F1E8EC; }
 :global(html[data-theme="dark"]) .card h3 { color:#F1DDE5; border-bottom-color:#493B43; }
