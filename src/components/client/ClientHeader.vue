@@ -12,7 +12,7 @@
 
         <div class="account-hint" v-if="!currentUser">
           <span>Tạo tài khoản để yêu thích truyện và nhận thông báo</span>
-          <button type="button" @click="goToLogin">Đăng nhập</button>
+          <button type="button" @click="goToLogin"><ClassicIcon name="login" size="sm" /> Đăng nhập</button>
         </div>
         <div class="user-profile" v-if="currentUser">
           <router-link v-if="!isAdmin" :to="{ name: 'Topup' }" class="point-pill" title="Bấm để nạp thêm point">
